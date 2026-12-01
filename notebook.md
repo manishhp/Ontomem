@@ -121,3 +121,24 @@ quoted from files under `results/`; the file is named next to each.
     Spans took 26 s for 20 calls, including model load.
   - 2 of the 10 probed questions qualified. Most spans were whole clauses not found verbatim in
     their turn. The prompts were not changed.
+
+## 2026-12-01 (cont.): PersonaMem replaces PERMA as the public evaluation set
+
+- Decision (Harsh): PersonaMem is the public check. The PERMA profile (`results/perma_profile.md`) stays as a
+  finding: its preferences mostly coexist rather than get revised.
+- Source: HF `bowen-upenn/PersonaMem` @ `a8076d5608c93ba2a28983cd78aa99b01a163ae7`, licence MIT on the
+  dataset card. Only `questions_32k.csv` and `shared_contexts_32k.jsonl` were downloaded (`data/MANIFEST.json`).
+- `results/personamem_inspection.md`:
+  - 20 personas, 37 shared contexts, 589 questions with 4 options each.
+  - Sessions start at each `role: system` message: 4–7 per context. 3,363 user turns in total, 2,192
+    distinct texts.
+  - There is **no `question_type` for "acknowledge latest user preferences"**. The seven types present
+    are listed in the report. `recall_user_shared_facts` is the nearest candidate by option structure,
+    but that is not a documented mapping.
+  - `track_full_preference_evolution`: each wrong option changes one step of the narrated history.
+    Some of those changes make an older stance look current; the data doesn't mark which.
+  - "Picked the outdated preference" can't be counted from the release as it stands. Only a
+    cue-word heuristic is possible, and it misses 1 of 3 hand-read examples. A reliable count needs
+    the option roles labelled.
+  - Estimated calls: 20,178 ingestion calls per model (6 per-turn systems), × 2 models = 40,356;
+    answering 11,780.

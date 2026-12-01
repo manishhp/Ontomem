@@ -1,6 +1,8 @@
 """Download the two public datasets into data/ (gitignored).
 
 - PERMA: Hugging Face dataset ustclsc/PERMA (Apache-2.0) -> data/perma/
+- PersonaMem (32k only): Hugging Face dataset bowen-upenn/PersonaMem (MIT),
+  files questions_32k.csv and shared_contexts_32k.jsonl -> data/personamem/
 - LongMemEval oracle file: the source the official README
   (github.com/xiaowu0162/LongMemEval) links, Hugging Face dataset
   xiaowu0162/longmemeval-cleaned, file longmemeval_oracle.json -> data/longmemeval/
@@ -41,6 +43,11 @@ DATASETS = {
         "local_dir": DATA / "longmemeval",
         "allow_patterns": ["longmemeval_oracle.json"],
         "readme": "https://github.com/xiaowu0162/LongMemEval (README, Setup section)",
+    },
+    "personamem": {
+        "repo_id": "bowen-upenn/PersonaMem",
+        "local_dir": DATA / "personamem",
+        "allow_patterns": ["questions_32k.csv", "shared_contexts_32k.jsonl"],
     },
 }
 
