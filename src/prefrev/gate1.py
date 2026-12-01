@@ -35,8 +35,8 @@ BUDGET = 1200           # characters, public corpora (§6, p. 5)
 MAX_SPAN_TOKENS = 10    # App. E, p. 14
 N_STORE_KEYS = 10       # App. E, p. 14
 SPAN_NUM_PREDICT = 32   # App. F, p. 15
-KEY_NUM_PREDICT = 48    # as instructed for Gate 1. NB App. F (p. 15) gives 48 for controlled-benchmark keys
-                        # and "at most 32 tokens for an open-domain key" for §7.4; see notebook.md
+KEY_NUM_PREDICT = 32    # App. F, p. 15: "at most 32 tokens for an open-domain key" (§7.4); 48 is the
+                        # controlled-benchmark key cap and does not apply here
 INVALID_FLAG = 0.05
 
 # Paper Table 4 (p. 7), copied from docs/PAPER-CARD-PFM.md §3.
