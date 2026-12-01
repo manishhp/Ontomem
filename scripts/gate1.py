@@ -8,10 +8,12 @@ cassette after an interruption.
   python scripts/gate1.py --replay            # offline; fails on anything unrecorded
   python scripts/gate1.py --fake              # scripted fake model, writes to a temp folder
   python scripts/gate1.py --limit 20 --out D  # first 20 calls per stage only (timing probe)
+  python scripts/gate1.py --revision 2        # run 2 (revised prompts) -> results/gate1-run2/
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import tempfile
@@ -22,11 +24,12 @@ from prefrev import gate1 as g
 from prefrev.ask import RunStats
 from prefrev.lme import build_corpus, load_oracle
 from prefrev.llm import DEFAULT_NUM_CTX, SEED, TEMPERATURE, FakeModel, OllamaClient
+from prefrev.prompts import PROMPT_DIR
 from prefrev.recorder import DEFAULT_CASSETTE_DIR, Recorder
 from prefrev.runinfo import write_summary
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results" / "gate1"
+RESULTS_DIRS = {1: ROOT / "results" / "gate1", 2: ROOT / "results" / "gate1-run2"}
 
 
 def make_recorders(args, cassette_dir: Path) -> tuple[Recorder, Recorder]:
@@ -59,15 +62,19 @@ def main() -> int:
     mode.add_argument("--fake", action="store_true")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--limit", type=int, help="at most N model calls per stage (probe runs)")
+    ap.add_argument("--revision", type=int, choices=sorted(g.PROMPT_SETS), default=1,
+                    help="Gate 1 run: 1 = original prompts (results/gate1), 2 = the one revision (results/gate1-run2)")
     args = ap.parse_args()
 
-    out = args.out or (Path(tempfile.mkdtemp(prefix="gate1-fake-")) if args.fake else RESULTS)
+    out = args.out or (Path(tempfile.mkdtemp(prefix="gate1-fake-")) if args.fake else RESULTS_DIRS[args.revision])
     if args.fake and out.resolve().is_relative_to((ROOT / "results").resolve()):
         sys.exit("--fake must not write under results/")
     out.mkdir(parents=True, exist_ok=True)
-    cassette_dir = DEFAULT_CASSETTE_DIR if out.resolve() == RESULTS.resolve() else out / "cassettes"
+    in_results = out.resolve().is_relative_to((ROOT / "results").resolve())
+    cassette_dir = DEFAULT_CASSETTE_DIR if in_results else out / "cassettes"
     started = datetime.now(timezone.utc)
-    print(f"out={out}  cassettes={cassette_dir}  mode={'fake' if args.fake else 'replay' if args.replay else 'record'}")
+    print(f"out={out}  cassettes={cassette_dir}  revision={args.revision}  "
+          f"mode={'fake' if args.fake else 'replay' if args.replay else 'record'}")
 
     questions = load_oracle()
     turns, corpus = build_corpus(questions, seed=7)
@@ -75,7 +82,7 @@ def main() -> int:
     print(f"corpus: {corpus['user_turns']} user turns")
 
     span_rec, key_rec = make_recorders(args, cassette_dir)
-    r = g.run(questions, turns, span_rec, key_rec, limit=args.limit, model_name=args.model)
+    r = g.run(questions, turns, span_rec, key_rec, limit=args.limit, model_name=args.model, revision=args.revision)
     labels, keys, stats, timing, gate, tbl = r["labels"], r["keys"], r["stats"], r["timing"], r["gate"], r["table"]
     write_jsonl(out / "keys_stateless.jsonl", g.to_jsonable(keys["stateless"].values()))
     write_jsonl(out / "keys_storekeys.jsonl", g.to_jsonable(keys["storekeys"].values()))
@@ -93,7 +100,11 @@ def main() -> int:
     write_summary(out, model=[span_rec.description, key_rec.description], seed=7, stats=combined, started_at=started,
                   extra={"stages": {k: v.as_dict() for k, v in stats.items()}, "timing": timing,
                          "limit": args.limit, "mode": "fake" if args.fake else "replay" if args.replay else "record",
-                         "gate_passed": all(x["pass"] for x in gate)})
+                         "gate_passed": all(x["pass"] for x in gate), "revision": args.revision,
+                         "prompts": {k: {"file": f"docs/prompts/{v}.md",
+                                         "sha256": hashlib.sha256((PROMPT_DIR / f"{v}.md").read_bytes()).hexdigest()}
+                                     for k, v in r["prompts"].items()},
+                         "fidelity": r["fidelity"]})
     print()
     print(tbl)
     print(f"\ncomplete={combined.complete}  wrote {out}")

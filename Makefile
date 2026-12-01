@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay
 
 test:
 	.venv/bin/pytest -q
@@ -16,3 +16,10 @@ gate1-replay:
 # Dry run with the scripted fake model; writes to a temporary folder, never results/.
 gate1-fake:
 	$(PY) scripts/gate1.py --fake
+
+# Gate 1 run 2: the one permitted revision (prompts *_v2). Final for Gate 1.
+gate1-run2:
+	$(PY) scripts/gate1.py --model qwen2:7b --revision 2
+
+gate1-run2-replay:
+	$(PY) scripts/gate1.py --model qwen2:7b --revision 2 --replay

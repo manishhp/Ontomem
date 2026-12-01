@@ -51,6 +51,15 @@ PAPER_TABLE4 = [
      "cross_question": None, "stale": 0.719, "clean": 0.156},
 ]
 PAPER_QUALIFYING = 32
+# Keyed turns, qwen2:7b: "1,198, 1,657 and 438 of 2,369 turns" (App. E, p. 14; also §7.4, p. 7). Fidelity row only.
+PAPER_KEYED_TURNS = {"stateless": 1198, "storekeys": 1657}
+PAPER_CORPUS_TURNS = 2369
+
+# Prompt sets per Gate 1 revision (docs/prompts/). Run 1 = v1; run 2 = the one permitted revision.
+PROMPT_SETS = {
+    1: {"span": "gate1_span", "stateless": "gate1_s2_stateless", "storekeys": "gate1_s2_storekeys"},
+    2: {"span": "gate1_span_v2", "stateless": "gate1_s2_stateless_v2", "storekeys": "gate1_s2_storekeys_v2"},
+}
 
 # ---------------------------------------------------------------- normalisation (App. B, p. 12)
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
@@ -104,8 +113,8 @@ class SpanLabel:
     reason: str = ""
 
 
-def span_messages(question: str, question_date: str, turn: Turn) -> list[dict]:
-    return [{"role": "user", "content": render("gate1_span", QUESTION=question, QUESTION_DATE=question_date,
+def span_messages(question: str, question_date: str, turn: Turn, prompt: str = "gate1_span") -> list[dict]:
+    return [{"role": "user", "content": render(prompt, QUESTION=question, QUESTION_DATE=question_date,
                                                 TURN_DATE=turn.date_str, TURN=turn.text)}]
 
 
@@ -122,7 +131,7 @@ def judge_spans(old_turn: Turn, new_turn: Turn, old: str, new: str) -> tuple[boo
 
 
 def label_spans(questions: Sequence[dict], answer_turns: dict[str, list[Turn]], recorder: Recorder,
-                stats: RunStats, limit: int | None = None) -> list[SpanLabel]:
+                stats: RunStats, limit: int | None = None, prompt: str = "gate1_span") -> list[SpanLabel]:
     """For each question with exactly two answer turns, one call per turn."""
     out, calls = [], 0
     for q in questions:
@@ -136,7 +145,7 @@ def label_spans(questions: Sequence[dict], answer_turns: dict[str, list[Turn]], 
             if limit is not None and calls >= limit:
                 break
             calls += 1
-            r = ask(recorder, span_messages(q["question"], q["question_date"], t), stats=stats,
+            r = ask(recorder, span_messages(q["question"], q["question_date"], t, prompt), stats=stats,
                     item_id=f"span:{t.tid}")
             spans.append(clean_span(r.raw) if isinstance(r, Answer) else None)
         if len(spans) < 2:
@@ -209,12 +218,13 @@ def rank_store_keys(turn_text: str, last_used: dict[str, int], n: int = N_STORE_
     return [k for _, _, k in scored[:n]]
 
 
-def key_messages(variant: str, turn: Turn, store_keys: list[str] | None = None) -> list[dict]:
+def key_messages(variant: str, turn: Turn, store_keys: list[str] | None = None, prompt: str | None = None) -> list[dict]:
+    prompt = prompt or PROMPT_SETS[1][variant]
     if variant == "stateless":
-        content = render("gate1_s2_stateless", TURN=turn.text)
+        content = render(prompt, TURN=turn.text)
     elif variant == "storekeys":
         keys = "\n".join(f"- {k}" for k in store_keys) if store_keys else "(none)"
-        content = render("gate1_s2_storekeys", TURN=turn.text, KEYS=keys)
+        content = render(prompt, TURN=turn.text, KEYS=keys)
     else:
         raise ValueError(variant)
     return [{"role": "user", "content": content}]
@@ -235,14 +245,14 @@ class KeyResult:
 
 
 def assign_keys(variant: str, turns: Sequence[Turn], recorder: Recorder, stats: RunStats,
-                limit: int | None = None) -> list[KeyResult]:
+                limit: int | None = None, prompt: str | None = None) -> list[KeyResult]:
     out: list[KeyResult] = []
     last_used: dict[str, int] = {}
     for i, t in enumerate(turns):
         if limit is not None and i >= limit:
             break
         shown = rank_store_keys(t.text, last_used) if variant == "storekeys" else None
-        r = ask(recorder, key_messages(variant, t, shown), stats=stats, validate=parse_key_reply,
+        r = ask(recorder, key_messages(variant, t, shown, prompt), stats=stats, validate=parse_key_reply,
                 retry_invalid=False, item_id=f"{variant}:{t.tid}")
         kr = KeyResult(t.tid, t.qid, "failure", shown_keys=shown)
         if isinstance(r, Failure):
@@ -417,7 +427,7 @@ def fmt(x) -> str:
     return f"{x:.3f}" if isinstance(x, float) else str(x)
 
 
-def table(rows: list[dict], gate: list[dict], extras: dict) -> str:
+def table(rows: list[dict], gate: list[dict], extras: dict, fidelity: list[dict] | None = None) -> str:
     cols = ["both_keyed", "merged_given_both", "merge_recall", "cross_question", "stale", "clean"]
     head = "| row | n | " + " | ".join(cols) + " |"
     out = [head, "|" + " --- |" * (len(cols) + 2)]
@@ -433,6 +443,13 @@ def table(rows: list[dict], gate: list[dict], extras: dict) -> str:
         out.append(f"| {name} | {s['turns']} | {s['key']} | {s['null']} | {s['invalid']} | {fmt(s['invalid_share'])} | "
                    f"{'FLAG' if s['invalid_flag'] else 'ok'} | {s['empty_key']} | {s['failure']} | "
                    f"{e['facts'].get('value_not_in_any_sentence', 0)} |")
+    if fidelity:
+        out += ["", "Fidelity (not a pass mark): keyed turns, ours vs the paper's qwen2:7b counts (App. E, p. 14).", "",
+                "| variant | ours: keyed / turns | ours: share | paper: keyed / turns | paper: share |",
+                "| --- | --- | --- | --- | --- |"]
+        for f in fidelity:
+            out.append(f"| {f['variant']} | {f['ours']:,} / {f['ours_turns']:,} | {fmt(f['ours'] / f['ours_turns'])} | "
+                       f"{f['paper']:,} / {f['paper_turns']:,} | {fmt(f['paper'] / f['paper_turns'])} |")
     return "\n".join(out)
 
 
@@ -442,8 +459,10 @@ def to_jsonable(objs: Iterable) -> list[dict]:
 
 # ---------------------------------------------------------------- pipeline
 def run(questions: Sequence[dict], turns: Sequence[Turn], span_rec: Recorder, key_rec: Recorder,
-        limit: int | None = None, model_name: str = "qwen2:7b") -> dict:
-    """Spans, both S2 variants, metrics, marks and the printed table. No file IO."""
+        limit: int | None = None, model_name: str = "qwen2:7b", revision: int = 1) -> dict:
+    """Spans, both S2 variants, metrics, marks and the printed table. No file IO.
+    revision selects the prompt set; revision >= 2 adds the keyed-turn fidelity row to the table."""
+    prompts = PROMPT_SETS[revision]
     order = {q["question_id"]: i for i, q in enumerate(questions)}
     ku = [q for q in questions if q["question_type"] == KU]
     ats = {q["question_id"]: answer_turns(q, order[q["question_id"]]) for q in ku}
@@ -451,7 +470,7 @@ def run(questions: Sequence[dict], turns: Sequence[Turn], span_rec: Recorder, ke
 
     t0, c0 = time.perf_counter(), span_rec.model_calls
     stats["spans"] = RunStats()
-    labels = label_spans(ku, ats, span_rec, stats["spans"], limit=limit)
+    labels = label_spans(ku, ats, span_rec, stats["spans"], limit=limit, prompt=prompts["span"])
     timing["spans"] = {"seconds": round(time.perf_counter() - t0, 1), "model_calls": span_rec.model_calls - c0,
                        "cache_hits": span_rec.hits}
     n_q = sum(l.qualifies for l in labels)
@@ -466,7 +485,7 @@ def run(questions: Sequence[dict], turns: Sequence[Turn], span_rec: Recorder, ke
     for variant in ("stateless", "storekeys"):
         t0, c0, h0 = time.perf_counter(), key_rec.model_calls, key_rec.hits
         stats[variant] = RunStats()
-        res = assign_keys(variant, turns, key_rec, stats[variant], limit=limit)
+        res = assign_keys(variant, turns, key_rec, stats[variant], limit=limit, prompt=prompts[variant])
         timing[variant] = {"seconds": round(time.perf_counter() - t0, 1), "model_calls": key_rec.model_calls - c0,
                            "cache_hits": key_rec.hits - h0}
         keys[variant] = {k.tid: k for k in res}
@@ -490,8 +509,13 @@ def run(questions: Sequence[dict], turns: Sequence[Turn], span_rec: Recorder, ke
     rows.append({"row": "ours: no update resolution", "n": n_q, **exp0})
     rows += [{**r, "n": PAPER_QUALIFYING} for r in PAPER_TABLE4]
     gate = marks(n_q, metrics["stateless"], metrics["storekeys"])
-    return {"labels": labels, "keys": keys, "stats": stats, "timing": timing, "metrics": metrics,
-            "n_qualifying": n_q, "spans_record": spans_record, "gate": gate, "table": table(rows, gate, extras)}
+    fidelity = None
+    if revision >= 2:
+        fidelity = [{"variant": names[v], "ours": metrics[v]["status"]["key"], "ours_turns": len(turns),
+                     "paper": PAPER_KEYED_TURNS[v], "paper_turns": PAPER_CORPUS_TURNS} for v in ("stateless", "storekeys")]
+    return {"fidelity": fidelity, "prompts": prompts,"labels": labels, "keys": keys, "stats": stats, "timing": timing, "metrics": metrics,
+            "n_qualifying": n_q, "spans_record": spans_record, "gate": gate,
+            "table": table(rows, gate, extras, fidelity)}
 
 
 # ---------------------------------------------------------------- scripted fake model (dry runs, tests)
@@ -499,7 +523,10 @@ def fake_reply(messages, schema=None) -> str:
     text = messages[-1]["content"]
     h = int(hashlib.sha256(text.encode()).hexdigest(), 16)
     if "Copy, verbatim" in text:
-        turn = text.split(":\n", 1)[1].rsplit("\n\nCopy, verbatim", 1)[0]
+        if "\nMESSAGE START\n" in text:   # v2 span prompt
+            turn = text.split("\nMESSAGE START\n", 1)[1].split("\nMESSAGE END", 1)[0]
+        else:
+            turn = text.split(":\n", 1)[1].rsplit("\n\nCopy, verbatim", 1)[0]
         return " ".join(turn.split()[:5])
     turn = text.rsplit("Message: ", 1)[1]
     words = turn.split()

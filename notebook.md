@@ -169,3 +169,35 @@ quoted from files under `results/`; the file is named next to each.
   - Some spans run past the eight-word limit. A few are a different sentence of the turn altogether.
 - **Store-keys has 7.9% invalid key replies,** above the 5% flag, which lowers its "both keyed".
 - Prompts and code are unchanged, as the rule requires. These first-run results are the ones kept.
+
+## 2026-12-01 (cont.): Gate 1 revision 1 (run 2: the only revision, final whatever it shows)
+
+- Run 1 is tagged **`gate1-run1`** (`e6b6e54`). `make gate1-replay` reproduces it offline:
+  `corpus.json`, `spans.json`, both `keys_*.jsonl` and `table.md` are byte-identical, and
+  `metrics.json` is identical apart from `timing`. That still holds after the run-2 code changes.
+- Run 2 uses new prompt files (`docs/prompts/*_v2.md`, selected by `--revision 2`) and writes to
+  `results/gate1-run2/`. The run-1 prompt files and results are untouched. The matching rules, pass
+  marks, corpus, model and options are unchanged.
+
+### Change 1: S2 prompts (stateless and store-keys) no longer offer "return null"
+- **Reason.** The paper describes the model returning an entity, attribute and value for each turn
+  (App. E, p. 14), with no "null" option. It reports 1,198 keyed turns (stateless) and 1,657
+  (store-keys) for qwen2:7b ("1,198, 1,657 and 438 of 2,369 turns", App. E, p. 14; "For qwen2:7b,
+  1,198 turns receive keys", §7.4, p. 7). These counts are in the text, not the Table 4 caption.
+  Run 1 keyed 358 and 1,018 of 2,587. Offering null was our addition, and it under-keyed the corpus.
+- **Change.** The sentence "If the message states no property, return null." is deleted; nothing
+  else changes. A `null`, empty or unparseable reply still leaves the turn unkeyed. The parser is
+  unchanged.
+- **Added.** A fidelity row in run 2's table compares keyed turns, ours vs the paper's. It is not a
+  pass mark.
+
+### Change 2: the span prompt presents the turn as quoted source text
+- **Reason.** In run 1 the model often replied to the user's message instead of copying from it.
+  For example, "You need 5,000 miles for a one-way economy ticket to LA from DC." is an answer to the
+  user's question (`results/gate1/span_failures.md`). The paper asks the model to copy a span
+  (App. E, p. 14); presenting the turn as a chat message invites a reply.
+- **Change.** The turn now sits between lines "MESSAGE START" and "MESSAGE END", inside an
+  instruction that calls it quoted source text to copy from, not reply to. The question follows.
+  The paper's sentence "Copy, verbatim and in at most eight words, the span that answered the
+  question at that time." is kept verbatim. Our closing line becomes "Reply with the span only,
+  taken from the quoted message." Matching rules are unchanged: no punctuation stripping.

@@ -253,3 +253,51 @@ def test_fake_reply_shapes():
     span = g.fake_reply([{"role": "user", "content": render("gate1_span", QUESTION="q", QUESTION_DATE="d",
                                                                     TURN_DATE="d", TURN="one two three four five six")}])
     assert span == "one two three four five"
+
+
+# ---------------------------------------------------------------- revision 2 (Gate 1 run 2)
+PAPER_SENTENCE = "Copy, verbatim and in at most eight words, the span that answered the question at that time."
+
+
+def test_v2_key_prompts_have_no_null_option_and_differ_only_there():
+    for v in ("stateless", "storekeys"):
+        v1, v2 = load(g.PROMPT_SETS[1][v]), load(g.PROMPT_SETS[2][v])
+        assert "null" in v1 and "null" not in v2
+        assert v1.replace(" If the message states no property, return null.", "") == v2
+
+
+def test_v2_span_prompt_quotes_turn_and_keeps_paper_sentence():
+    msg = render("gate1_span_v2", QUESTION="Q?", QUESTION_DATE="d1", TURN_DATE="d0", TURN="line one\nline two")
+    assert PAPER_SENTENCE in msg
+    assert "MESSAGE START\nline one\nline two\nMESSAGE END" in msg
+    assert msg.index("MESSAGE END") < msg.index("Question (asked on d1): Q?") < msg.index(PAPER_SENTENCE)
+    assert PAPER_SENTENCE in load("gate1_span")
+
+
+def test_fake_reply_handles_v2_span():
+    msg = render("gate1_span_v2", QUESTION="q", QUESTION_DATE="d", TURN_DATE="d", TURN="one two three four five six")
+    assert g.fake_reply([{"role": "user", "content": msg}]) == "one two three four five"
+
+
+def test_revision_selects_prompts_and_fidelity_row(mini_questions, tmp_path):
+    turns, _ = build_corpus(mini_questions, n=2)
+    seen = []
+
+    def script(messages, schema):
+        seen.append(messages[0]["content"])
+        return '"27:12"' if "Copy, verbatim" in messages[0]["content"] else "null"
+    opts = lambda n: {"num_predict": n, "temperature": 0, "seed": 7, "num_ctx": 4096}
+    r1 = g.run(mini_questions, turns, Recorder(FakeModel(script, options=opts(32)), cassette_dir=tmp_path / "a"),
+               Recorder(FakeModel(script, options=opts(48)), cassette_dir=tmp_path / "a"), revision=1)
+    assert r1["fidelity"] is None and "Fidelity" not in r1["table"]
+    assert all("MESSAGE START" not in s for s in seen) and any("return null" in s for s in seen)
+    seen.clear()
+    r2 = g.run(mini_questions, turns, Recorder(FakeModel(script, options=opts(32)), cassette_dir=tmp_path / "b"),
+               Recorder(FakeModel(script, options=opts(48)), cassette_dir=tmp_path / "b"), revision=2)
+    spans = [s for s in seen if "Copy, verbatim" in s]
+    keys = [s for s in seen if "Copy, verbatim" not in s]
+    assert spans and all("MESSAGE START" in s for s in spans)
+    assert keys and all("return null" not in s for s in keys)
+    assert [f["paper"] for f in r2["fidelity"]] == [1198, 1657]
+    assert all(f["paper_turns"] == 2369 and f["ours_turns"] == len(turns) for f in r2["fidelity"])
+    assert "Fidelity (not a pass mark)" in r2["table"] and "1,198 / 2,369" in r2["table"]
