@@ -1,0 +1,102 @@
+{
+  "model": [
+    {
+      "backend": "ollama",
+      "tag": "qwen2:7b",
+      "digest": "dd314f039b9d54d5553002c906ce50c9fe7242f73f0680abd04f01c8ecbd2755",
+      "quantisation": "Q4_0",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 32,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "backend": "ollama",
+      "tag": "qwen2:7b",
+      "digest": "dd314f039b9d54d5553002c906ce50c9fe7242f73f0680abd04f01c8ecbd2755",
+      "quantisation": "Q4_0",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 32,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    }
+  ],
+  "git": {
+    "commit": "c9c860f6596516029c5b6b10e39a6221a94bf44c",
+    "dirty": false
+  },
+  "seed": 7,
+  "started_at": "2026-12-01T19:26:53+00:00",
+  "finished_at": "2026-12-01T20:28:42+00:00",
+  "complete": true,
+  "calls": {
+    "asked": 5310,
+    "answered": 5071,
+    "failed": 0,
+    "retried": 0,
+    "transport_errors": 0,
+    "invalid_replies": 239,
+    "complete": true,
+    "failures": []
+  },
+  "stages": {
+    "spans": {
+      "asked": 136,
+      "answered": 136,
+      "failed": 0,
+      "retried": 0,
+      "transport_errors": 0,
+      "invalid_replies": 0,
+      "complete": true,
+      "failures": []
+    },
+    "stateless": {
+      "asked": 2587,
+      "answered": 2553,
+      "failed": 0,
+      "retried": 0,
+      "transport_errors": 0,
+      "invalid_replies": 34,
+      "complete": true,
+      "failures": []
+    },
+    "storekeys": {
+      "asked": 2587,
+      "answered": 2382,
+      "failed": 0,
+      "retried": 0,
+      "transport_errors": 0,
+      "invalid_replies": 205,
+      "complete": true,
+      "failures": []
+    }
+  },
+  "timing": {
+    "spans": {
+      "seconds": 113.8,
+      "model_calls": 136,
+      "cache_hits": 0
+    },
+    "stateless": {
+      "seconds": 1180.7,
+      "model_calls": 2381,
+      "cache_hits": 206
+    },
+    "storekeys": {
+      "seconds": 2413.2,
+      "model_calls": 2516,
+      "cache_hits": 71
+    }
+  },
+  "limit": null,
+  "mode": "record",
+  "gate_passed": false
+}

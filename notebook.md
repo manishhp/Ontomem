@@ -153,3 +153,19 @@ quoted from files under `results/`; the file is named next to each.
   - *Controls:* `suggest_new_ideas`, `generalizing_to_new_scenarios`,
     `provide_preference_aligned_recommendations`, `recalling_facts_mentioned_by_the_user`.
 - **Model.** PersonaMem runs use qwen2.5:7b only.
+
+## 2026-12-01 (cont.): Gate 1, first real run (qwen2:7b), result
+
+- `make gate1` ran from 19:26 to 20:28. Its `summary.json` records `complete: true`, 0 connection failures and
+  git `c9c860f`. 5,033 model calls, plus cache hits for repeated turn texts. Results are in
+  `results/gate1/table.md`; the cassette is `results/cassettes/qwen2_7b-dd314f039b9d.jsonl`.
+- **Gate 1 fails 2 of 5 card §5 marks:**
+  - qualifying questions are outside 25–40;
+  - stateless "both keyed" is outside 0.438 ± 0.16.
+  The three merge marks pass. The numbers are in `table.md`.
+- **Why questions didn't qualify** (`results/gate1/span_failures.md`):
+  - Most of qwen2:7b's spans aren't copied verbatim from the turn. Some are stitched together from
+    turn words in a different order; some contain words the turn doesn't have.
+  - Some spans run past the eight-word limit. A few are a different sentence of the turn altogether.
+- **Store-keys has 7.9% invalid key replies,** above the 5% flag, which lowers its "both keyed".
+- Prompts and code are unchanged, as the rule requires. These first-run results are the ones kept.
