@@ -1,0 +1,9 @@
+data/
+.venv/
+cache/
+.env
+*:Zone.Identifier
+papers/
+__pycache__/
+.pytest_cache/
+*.egg-info/
