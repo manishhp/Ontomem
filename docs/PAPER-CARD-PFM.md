@@ -15,6 +15,10 @@ Read in full from the arXiv HTML on 11 Nov 2026. Numbers below are copied from t
   - A query is an unfinished message that stops just before the value, so **each query asks about one slot**.
   - Pairs of people with the same first name create wrong-person competitors: 40–50 ambiguous queries per instance.
 - **Rewritten corpus (§7.2, App. B).** qwen2:7b rewrote the chain messages for seeds 7, 11 and 13. 1,012 of 1,268 rewrites were accepted; a rewrite is accepted only if every name and value survives. All key assigners see this corpus.
+- **LongMemEval corpus (§7.4, App. E).**
+  - Turns ingested: "The corpus the store ingests is every user turn of those 78 questions plus every user turn of 160 further questions drawn at random from the other five question types, which serve as distractors." "Assistant turns are not ingested: the memory is of what the user said." (App. E, p. 14).
+  - Stored units are sentences: the public-corpus stores use "a rule that keeps every sentence" (2.75 sentences per turn), and "the normalized (entity, attribute) pair becomes the key for the sentence carrying that value" (App. E, p. 14).
+  - Ours: in the cleaned oracle file, 68 of the 78 knowledge-update questions mark exactly two answer turns (`results/data_inspection.md`). Drawing the 160 distractors with `random.Random(7)` from the 422 other questions gives 2,587 user turns, the §8 figure (`results/gate1/corpus.json`).
 - **Retrieval (§6, App. A).**
   - The PFM ranker scores facts with BM25F, field weights text 1.0, entities 2.5, participants 2.0, k₁ 1.2, b 0.75.
   - It adds recency (half-life 30 days, floor 0.15), usage and a one-hop graph term.
@@ -25,7 +29,7 @@ Read in full from the arXiv HTML on 11 Nov 2026. Numbers below are copied from t
   - **Rule keys:** a key is assigned when a sentence names a gazetteer entity, a slot noun and a value of that slot's type.
   - **Model keys:** for each message the model returns entity, attribute and value, and "reuse[s] the same wording when a property recurs". The normalised (entity, attribute) pair is the key. Models: llama3.2:3b, qwen2:7b, qwen2.5:7b, qwen2.5:14b.
   - **Store-keys variant:** adds the ten existing keys with the largest token overlap and asks the model to copy an existing pair when appropriate.
-  - **Model updates (Mem0-shaped):** a model decision over the five most similar active facts.
+  - **Model updates (Mem0-shaped):** a model decision over "the five highest-scoring active facts by PFM's own ranking" (App. B, p. 12).
   - **[GAP]** No verbatim prompt is published.
     - *PDF check (2026-12-01): still not published.* The only verbatim prompt in the PDF is the response-level prompt (App. C, p. 13). The key prompt is described in words only: "For each turn the model returns an entity, attribute, and value and is instructed to reuse the same wording when a property recurs" (App. E, p. 14). The Mem0-shaped path: "the model-resolved path shows the model the five highest-scoring active facts by PFM's own ranking" (App. B, p. 12). Token caps: "at most 80 tokens for a rewrite, 48 for a key, and 8 for an update decision" and, for §7.4, "at most 32 tokens for an open-domain key and 32 for a label span" (App. F, p. 15).
 
