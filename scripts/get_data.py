@@ -68,7 +68,7 @@ def fetch(name: str, spec: dict, api: HfApi) -> dict:
     )
     files = []
     for p in sorted(local_dir.rglob("*")):
-        if p.is_file() and ".cache" not in p.relative_to(local_dir).parts:
+        if p.is_file() and ".cache" not in p.relative_to(local_dir).parts and p.name != "SOURCE.json":
             files.append({
                 "path": str(p.relative_to(DATA)),
                 "bytes": p.stat().st_size,
