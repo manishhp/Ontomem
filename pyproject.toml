@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prefrev"
+version = "0.0.1"
+description = "Which stored preference should a new preference statement replace? Research code."
+requires-python = ">=3.11,<3.12"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not ollama'"
+markers = ["ollama: needs a running Ollama server (opt in with -m ollama)"]

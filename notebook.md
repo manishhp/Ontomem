@@ -50,3 +50,8 @@ quoted from files under `results/`; the file is named next to each.
   - **Preference annotations.** They are strings `Domain-Attribute-Value`, comma-separated, on each
     dialogue in `raw_dialogues_*.json` (`preferences`, `new_preferences`, `event_type` ∈
     {preference_emergence, preference_supplement}, `date`).
+
+### Skeleton
+- Python 3.11.14 (uv-managed) venv in `.venv/`. Direct pins are in `requirements.txt`, the
+  full set in `requirements.lock`. sentence-transformers is left out on purpose, because it
+  pulls in torch.
