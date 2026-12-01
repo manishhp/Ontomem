@@ -142,3 +142,14 @@ quoted from files under `results/`; the file is named next to each.
     the option roles labelled.
   - Estimated calls: 20,178 ingestion calls per model (6 per-turn systems), × 2 models = 40,356;
     answering 11,780.
+
+### PersonaMem reporting plan (decided 2026-12-01, before any PersonaMem run)
+- **Metric.** Accuracy by question type. There is no "outdated option" breakdown, because the
+  release doesn't label option roles (`results/personamem_inspection.md`).
+- **Groups, fixed now:**
+  - *Update-related:* `track_full_preference_evolution`, `recalling_the_reasons_behind_previous_updates`.
+  - *Reported separately:* `recall_user_shared_facts`. It may hold the "acknowledge latest user
+    preferences" questions; this is unconfirmed.
+  - *Controls:* `suggest_new_ideas`, `generalizing_to_new_scenarios`,
+    `provide_preference_aligned_recommendations`, `recalling_facts_mentioned_by_the_user`.
+- **Model.** PersonaMem runs use qwen2.5:7b only.
