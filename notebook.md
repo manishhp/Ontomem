@@ -55,3 +55,13 @@ quoted from files under `results/`; the file is named next to each.
 - Python 3.11.14 (uv-managed) venv in `.venv/`. Direct pins are in `requirements.txt`, the
   full set in `requirements.lock`. sentence-transformers is left out on purpose, because it
   pulls in torch.
+
+### Model plumbing (`src/prefrev/llm.py`, `recorder.py`, `ask.py`, `runinfo.py`)
+- Cache identity is sha256 of {tag, digest, options, messages, schema}. Cassettes go in
+  `results/cassettes/<tag ':'→'_'>-<digest12>.jsonl`. Each request has an ordered list of replies,
+  and ask() try n uses reply n. Under temperature 0 a retry of the identical request would get
+  the same reply, so the retry has to be a recorded second reply, which replay then reproduces.
+- Transport errors (timeouts, connection refused, HTTP error status) are never written to a
+  cassette. Malformed or invalid replies are. A re-run retries outages.
+- `pytest -q`: 38 passed offline. `pytest -m ollama`: 1 passed against qwen2.5:7b, with its
+  cassette in a temporary folder.
