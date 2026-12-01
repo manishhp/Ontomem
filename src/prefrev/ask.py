@@ -5,6 +5,12 @@ reply does not pass `validate`. After the second failure ask() returns a
 Failure and records it in RunStats, which marks the run incomplete. It never
 substitutes a default answer.
 
+With retry_invalid=False an invalid reply is final: ask() returns Invalid at
+once (no retry: at temperature 0 the same request repeats the same reply),
+counts it in stats.invalid_replies, and does NOT mark the run incomplete. The
+caller decides what an invalid reply means (e.g. "no key"). Transport errors
+still retry once and then fail the run.
+
 UnrecordedRequest (replay of something never recorded) is not a model failure;
 it is a reproducibility error and propagates.
 """
@@ -33,6 +39,12 @@ class Failure:
     reasons: tuple[str, ...]
     raw: str | None        # last reply text, when one came back
     tries: int
+
+
+@dataclass(frozen=True)
+class Invalid:
+    reason: str            # "invalid: …"
+    raw: str
 
 
 @dataclass
@@ -66,7 +78,8 @@ def parse_json(reply: str) -> Any:
 
 
 def ask(recorder: Recorder, messages: Sequence[Message], *, stats: RunStats, schema: dict | None = None,
-        validate: Callable[[str], Any] | None = None, item_id: str | None = None) -> Answer | Failure:
+        validate: Callable[[str], Any] | None = None, item_id: str | None = None,
+        retry_invalid: bool = True) -> Answer | Invalid | Failure:
     """`validate(reply) -> value` raises ValueError on an unacceptable reply.
     Default: JSON-parse when a schema is given, otherwise accept the text."""
     if validate is None:
@@ -90,6 +103,8 @@ def ask(recorder: Recorder, messages: Sequence[Message], *, stats: RunStats, sch
             value = validate(raw)
         except ValueError as e:
             stats.invalid_replies += 1
+            if not retry_invalid:
+                return Invalid(reason=f"invalid: {e}", raw=raw)
             reasons.append(f"invalid: {e}")
             continue
         stats.answered += 1

@@ -73,14 +73,25 @@ class Recorder:
                         self._replies.setdefault(rec["key"], []).append(rec["response"])
 
     @classmethod
-    def offline(cls, tag: str, cassette_dir: Path | str = DEFAULT_CASSETTE_DIR, digest: str | None = None) -> "Recorder":
-        """Replay without any server: the model description is read from the cassette."""
+    def offline(cls, tag: str, cassette_dir: Path | str = DEFAULT_CASSETTE_DIR, digest: str | None = None,
+                options: dict | None = None) -> "Recorder":
+        """Replay without any server: the model description is read from the cassette.
+        One cassette can hold calls made with different options (e.g. num_predict);
+        pass `options` to pick the description recorded with exactly those options."""
         prefix = tag.replace(":", "_").replace("/", "_") + "-" + (digest[:12] if digest else "")
         matches = sorted(Path(cassette_dir).glob(prefix + "*.jsonl"))
         if len(matches) != 1:
             raise UnrecordedRequest(f"need exactly one cassette for {tag!r} in {cassette_dir}, found {len(matches)}")
+        description = None
         with matches[0].open() as f:
-            description = json.loads(f.readline())["model"]
+            for line in f:
+                if line.strip():
+                    model = json.loads(line)["model"]
+                    if options is None or model["options"] == options:
+                        description = model
+                        break
+        if description is None:
+            raise UnrecordedRequest(f"no call recorded with options {options} in {matches[0]}")
         return cls(None, mode="replay", cassette_dir=cassette_dir, description=description)
 
     def recorded(self, messages: Sequence[Message], schema: dict | None = None) -> int:

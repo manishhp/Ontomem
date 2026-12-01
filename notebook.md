@@ -85,3 +85,39 @@ quoted from files under `results/`; the file is named next to each.
   turns.
 - PERMA has 10 users, so the "20 random user timelines" are 20 (user, topic) timelines sampled with
   random.Random(0).
+
+## 2026-12-01 (cont.): Gate 1 set-up (order of work 2)
+
+### Corpus
+- Rule from App. E (p. 14): user turns of the 78 KU questions, plus user turns of 160 questions
+  drawn from the other five types. Draw: `random.Random(7).sample(422 non-KU questions in file
+  order, 160)`.
+- That gives 915 + 1,672 = **2,587 user turns, exactly the paper's §8 figure** (p. 8). This is
+  evidence, not proof, that the paper used the same draw. Table 4's caption says 2,369.
+- Stored units are **sentences** (App. E, p. 14). A key attaches to the first sentence containing
+  the returned value. If no sentence contains it, the whole turn becomes one keyed fact; these
+  are counted.
+
+### Decided before the first real run (logged deviations / choices)
+- No keyless Jaccard absorption (p. 4).
+- The store is queried in its final state, with no cut at `question_date`.
+- Key output is unconstrained: no `format` or JSON schema. An invalid reply leaves the turn
+  unkeyed, with no retry and no run failure. The count is reported per variant and flagged
+  above 5%. Only connection failures retry once and mark the run incomplete.
+- Cross-question share = distinct keys used by turns of ≥ 2 questions ÷ distinct keys. The
+  turn-level share is reported as an extra, labelled "ours".
+- **Key output cap 48 tokens, as instructed.** NB: App. F (p. 15) gives 48 for the controlled
+  benchmark's keys but "at most 32 tokens for an open-domain key" for §7.4. Raised with Harsh
+  before the run.
+- Store-keys candidates: keys from this run so far with token overlap ≥ 1 with the turn, at most
+  ten, ties broken by most recent use.
+- Span replies: only surrounding whitespace and one pair of enclosing quotes are stripped.
+
+### Dry runs
+- Fake model on the full corpus (`make gate1-fake`): every stage and metric runs. Identical
+  turn texts are cache hits, so 136 + 2,381 + 2,539 = 5,056 model calls.
+- Real probe: 20 calls per stage, qwen2:7b, in a temporary cassette folder (not committed).
+  - Stateless keys took about 0.45 s/call, store-keys about 0.3 s/call (mostly `null` replies).
+    Spans took 26 s for 20 calls, including model load.
+  - 2 of the 10 probed questions qualified. Most spans were whole clauses not found verbatim in
+    their turn. The prompts were not changed.

@@ -115,3 +115,14 @@ def test_different_digest_uses_different_cassette(tmp_path):
     other = Recorder(FakeModel([], digest="e" * 64), mode="replay", cassette_dir=tmp_path)
     with pytest.raises(UnrecordedRequest):
         other.chat(MSG)
+
+
+def test_offline_picks_description_by_options(tmp_path):
+    a = FakeModel(["x"], options={"num_predict": 32, "temperature": 0, "seed": 7, "num_ctx": 4096})
+    b = FakeModel(["y"], options={"num_predict": 48, "temperature": 0, "seed": 7, "num_ctx": 4096})
+    Recorder(a, cassette_dir=tmp_path).chat(MSG)
+    Recorder(b, cassette_dir=tmp_path).chat(MSG)
+    rep = Recorder.offline("fake:test", cassette_dir=tmp_path, options=b.describe()["options"])
+    assert rep.chat(MSG) == "y"
+    with pytest.raises(UnrecordedRequest):
+        Recorder.offline("fake:test", cassette_dir=tmp_path, options={"num_predict": 1})

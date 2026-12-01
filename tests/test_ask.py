@@ -86,3 +86,20 @@ def test_unrecorded_in_replay_propagates(tmp_path):
     stats = RunStats()
     with pytest.raises(UnrecordedRequest):
         ask(rec, MSG, stats=stats)
+
+
+def test_invalid_without_retry_is_final_and_not_a_run_failure(tmp_path):
+    from prefrev.ask import Invalid
+    model = FakeModel(["prose, not JSON"])
+    stats = RunStats()
+    out = ask(Recorder(model, cassette_dir=tmp_path), MSG, schema=SCHEMA, stats=stats, retry_invalid=False)
+    assert isinstance(out, Invalid) and out.raw == "prose, not JSON"
+    assert len(model.calls) == 1 and stats.retried == 0
+    assert stats.invalid_replies == 1 and stats.complete
+
+
+def test_transport_errors_still_fail_run_without_invalid_retry(tmp_path):
+    stats = RunStats()
+    rec = Recorder(FakeModel([TransportError("a"), TransportError("b")]), cassette_dir=tmp_path)
+    out = ask(rec, MSG, stats=stats, retry_invalid=False)
+    assert isinstance(out, Failure) and not stats.complete
