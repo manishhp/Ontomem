@@ -65,3 +65,23 @@ quoted from files under `results/`; the file is named next to each.
   cassette. Malformed or invalid replies are. A re-run retries outages.
 - `pytest -q`: 38 passed offline. `pytest -m ollama`: 1 passed against qwen2.5:7b, with its
   cassette in a temporary folder.
+
+### PERMA profile (`scripts/profile_perma.py` → `results/perma_profile.md`, `results/perma_samples/`)
+- 10 users, 20 topics each, 808 sessions, 7,074 turns (3,566 user), 1,094 MCQ questions (task_type
+  1/2/3: 257/257/580).
+- **Preference annotations do carry time.** Each session has a `date` and a `preferences` string. So
+  for each slot = (user, domain, attribute) I compare consecutive mentions.
+  - 761 of 888 slots are stated two or more times. 1,885 transitions: 995 same, 218 added,
+    254 omitted, 63 partial, 355 replaced.
+- **Most "replaced" values coexist rather than supersede.**
+  - On slots the static profile stores as a list: 319 replaced out of 1,469 transitions. On slots
+    it stores as one value: 36 out of 412.
+  - For 379 of the 450 changed slots, the profile holds both the first and the last values.
+  - The 36 single-valued replacements are mostly context-bound alarm exceptions ("6:00 AM for
+    Wednesday", "every day during exam period", "temporary (hiking)"), often reverting a session
+    later. Only a handful look like lasting changes (alarm 7:00 → 7:30 AM; communication style
+    formal → humorous).
+- About half the new values in partial/replaced transitions occur verbatim in that session's user
+  turns.
+- PERMA has 10 users, so the "20 random user timelines" are 20 (user, topic) timelines sampled with
+  random.Random(0).
