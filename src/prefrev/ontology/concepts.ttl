@@ -10,7 +10,9 @@
 # Polyhierarchy is allowed: a concept may have several broader concepts (sushi is under both
 # japanese cuisine, a dish branch, and seafood, an ingredient branch). The graph must stay acyclic;
 # prefrev.ontology checks this on load.
-# Every concept has one prefLabel and 1-3 altLabels; labels are lower case and unique across concepts.
+# Every concept has one prefLabel and 0-3 altLabels; labels are lower case and unique across concepts.
+# AltLabels must be true synonyms of the concept: labels that named a member (blues for jazz, steak
+# for beef) or were ambiguous (docs, series) were removed after the lexicon review (notebook.md, 2026-12-02).
 
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix pr:   <http://example.org/prefrev/> .
@@ -26,7 +28,7 @@ prc:books a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:sche
 prc:fiction a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:books ;
     skos:prefLabel "fiction"@en ; skos:altLabel "novels"@en, "fiction books"@en .
 prc:fantasy a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:fiction ;
-    skos:prefLabel "fantasy"@en ; skos:altLabel "fantasy novels"@en, "epic fantasy"@en .
+    skos:prefLabel "fantasy"@en ; skos:altLabel "fantasy novels"@en .
 prc:science_fiction a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:fiction ;
     skos:prefLabel "science fiction"@en ; skos:altLabel "sci-fi"@en, "sci-fi novels"@en .
 prc:mystery a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:fiction ;
@@ -53,13 +55,13 @@ prc:comedy_films a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:fi
 prc:horror_films a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:film_genres ;
     skos:prefLabel "horror films"@en ; skos:altLabel "horror movies"@en, "horror"@en .
 prc:documentaries a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:film_genres ;
-    skos:prefLabel "documentaries"@en ; skos:altLabel "documentary"@en, "docs"@en .
+    skos:prefLabel "documentaries"@en ; skos:altLabel "documentary"@en .
 prc:viewing a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:movies ;
     skos:prefLabel "viewing"@en ; skos:altLabel "watching"@en, "screen time"@en .
 prc:cinema_outings a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:viewing ;
     skos:prefLabel "cinema outings"@en ; skos:altLabel "going to the movies"@en, "movie theater"@en .
 prc:tv_series a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:viewing ;
-    skos:prefLabel "tv series"@en ; skos:altLabel "tv shows"@en, "series"@en, "binge-watching"@en .
+    skos:prefLabel "tv series"@en ; skos:altLabel "tv shows"@en, "binge-watching"@en .
 
 # ---------------------------------------------------------------- music
 prc:music a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:scheme ;
@@ -68,11 +70,11 @@ prc:music a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:sche
 prc:music_genres a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:music ;
     skos:prefLabel "music genres"@en ; skos:altLabel "musical styles"@en .
 prc:rock a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:music_genres ;
-    skos:prefLabel "rock"@en ; skos:altLabel "rock music"@en, "indie rock"@en .
+    skos:prefLabel "rock"@en ; skos:altLabel "rock music"@en .
 prc:jazz a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:music_genres ;
-    skos:prefLabel "jazz"@en ; skos:altLabel "jazz music"@en, "blues"@en .
+    skos:prefLabel "jazz"@en ; skos:altLabel "jazz music"@en .
 prc:classical_music a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:music_genres ;
-    skos:prefLabel "classical music"@en ; skos:altLabel "classical"@en, "orchestral music"@en .
+    skos:prefLabel "classical music"@en ; skos:altLabel "classical"@en .
 prc:hip_hop a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:music_genres ;
     skos:prefLabel "hip-hop"@en ; skos:altLabel "rap"@en, "hip hop"@en .
 prc:live_concerts a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:music ;
@@ -85,21 +87,21 @@ prc:food a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:schem
 prc:japanese_cuisine a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
     skos:prefLabel "japanese cuisine"@en ; skos:altLabel "japanese food"@en .
 prc:sushi a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:japanese_cuisine, prc:seafood ;
-    skos:prefLabel "sushi"@en ; skos:altLabel "sashimi"@en, "sushi rolls"@en .
+    skos:prefLabel "sushi"@en .
 prc:omakase a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:sushi ;
     skos:prefLabel "omakase"@en ; skos:altLabel "omakase dinner"@en, "chef's choice sushi"@en .
 prc:ramen a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:japanese_cuisine ;
-    skos:prefLabel "ramen"@en ; skos:altLabel "noodle soup"@en .
+    skos:prefLabel "ramen"@en ; skos:altLabel "ramen noodle soup"@en .
 prc:italian_cuisine a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
     skos:prefLabel "italian cuisine"@en ; skos:altLabel "italian food"@en .
 prc:pizza a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:italian_cuisine ;
     skos:prefLabel "pizza"@en ; skos:altLabel "pizzas"@en .
 prc:pasta a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:italian_cuisine ;
-    skos:prefLabel "pasta"@en ; skos:altLabel "spaghetti"@en, "pasta dishes"@en .
+    skos:prefLabel "pasta"@en ; skos:altLabel "pasta dishes"@en .
 prc:spicy_food a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
     skos:prefLabel "spicy food"@en ; skos:altLabel "hot food"@en, "spicy dishes"@en .
 prc:seafood a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
-    skos:prefLabel "seafood"@en ; skos:altLabel "fish and seafood"@en, "shellfish"@en .
+    skos:prefLabel "seafood"@en ; skos:altLabel "fish and seafood"@en .
 prc:prawns a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:seafood ;
     skos:prefLabel "prawns"@en ; skos:altLabel "shrimp"@en .
 prc:meat a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
@@ -107,13 +109,13 @@ prc:meat a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
 prc:chicken a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:meat ;
     skos:prefLabel "chicken"@en ; skos:altLabel "poultry"@en .
 prc:beef a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:meat ;
-    skos:prefLabel "beef"@en ; skos:altLabel "steak"@en .
+    skos:prefLabel "beef"@en .
 prc:drinks a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
     skos:prefLabel "drinks"@en ; skos:altLabel "beverages"@en .
 prc:coffee a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:drinks ;
-    skos:prefLabel "coffee"@en ; skos:altLabel "espresso"@en, "lattes"@en .
+    skos:prefLabel "coffee"@en .
 prc:wine a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:drinks ;
-    skos:prefLabel "wine"@en ; skos:altLabel "red wine"@en, "white wine"@en .
+    skos:prefLabel "wine"@en .
 
 # ---------------------------------------------------------------- travel
 prc:travel a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:scheme ;
@@ -160,15 +162,15 @@ prc:lighting a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:furnis
 # ---------------------------------------------------------------- dating
 prc:dating a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:scheme ;
     pr:personaMemTopic "datingConsultation" ;
-    skos:prefLabel "dating"@en ; skos:altLabel "romance"@en, "relationships"@en .
+    skos:prefLabel "dating"@en .
 prc:date_activities a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:dating ;
     skos:prefLabel "date activities"@en ; skos:altLabel "date ideas"@en .
 prc:dinner_dates a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:date_activities ;
     skos:prefLabel "dinner dates"@en ; skos:altLabel "romantic dinners"@en .
 prc:outdoor_dates a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:date_activities ;
-    skos:prefLabel "outdoor dates"@en ; skos:altLabel "picnics"@en, "outdoor date ideas"@en .
+    skos:prefLabel "outdoor dates"@en ; skos:altLabel "outdoor date ideas"@en .
 prc:dating_apps a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:dating ;
-    skos:prefLabel "dating apps"@en ; skos:altLabel "online dating"@en, "tinder"@en .
+    skos:prefLabel "dating apps"@en ; skos:altLabel "online dating"@en .
 
 # ---------------------------------------------------------------- family relations
 prc:family_relations a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:scheme ;
@@ -178,12 +180,12 @@ prc:family_activities a skos:Concept ; skos:inScheme prc:scheme ; skos:broader p
     skos:prefLabel "family activities"@en ; skos:altLabel "family time"@en .
 prc:family_dinners a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:family_activities ;
     skos:prefLabel "family dinners"@en ; skos:altLabel "family meals"@en .
-prc:family_holidays a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:family_activities ;
-    skos:prefLabel "family holidays"@en ; skos:altLabel "family gatherings"@en, "family reunions"@en .
+prc:family_gatherings a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:family_activities ;
+    skos:prefLabel "family gatherings"@en ; skos:altLabel "family reunions"@en, "festive family gatherings"@en .
 prc:keeping_in_touch a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:family_relations ;
     skos:prefLabel "keeping in touch"@en ; skos:altLabel "staying in contact"@en .
 prc:phone_calls a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:keeping_in_touch ;
-    skos:prefLabel "phone calls"@en ; skos:altLabel "calling"@en, "video calls"@en .
+    skos:prefLabel "phone calls"@en ; skos:altLabel "calling"@en .
 prc:family_visits a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:keeping_in_touch ;
     skos:prefLabel "family visits"@en ; skos:altLabel "visiting family"@en .
 
@@ -196,13 +198,13 @@ prc:investments a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:fin
 prc:stocks a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:investments ;
     skos:prefLabel "stocks"@en ; skos:altLabel "shares"@en, "individual stocks"@en .
 prc:index_funds a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:investments ;
-    skos:prefLabel "index funds"@en ; skos:altLabel "etfs"@en, "mutual funds"@en .
+    skos:prefLabel "index funds"@en ; skos:altLabel "etfs"@en .
 prc:cryptocurrency a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:investments ;
-    skos:prefLabel "cryptocurrency"@en ; skos:altLabel "crypto"@en, "bitcoin"@en .
+    skos:prefLabel "cryptocurrency"@en ; skos:altLabel "crypto"@en .
 prc:real_estate a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:investments ;
     skos:prefLabel "real estate"@en ; skos:altLabel "property investment"@en, "rental property"@en .
 prc:budgeting a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:finance ;
-    skos:prefLabel "budgeting"@en ; skos:altLabel "budgets"@en, "saving money"@en .
+    skos:prefLabel "budgeting"@en ; skos:altLabel "budgets"@en .
 
 # ---------------------------------------------------------------- legal
 prc:legal a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:scheme ;
@@ -213,7 +215,7 @@ prc:legal_help a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:lega
 prc:lawyers a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:legal_help ;
     skos:prefLabel "lawyers"@en ; skos:altLabel "attorneys"@en, "legal counsel"@en .
 prc:mediation a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:legal_help ;
-    skos:prefLabel "mediation"@en ; skos:altLabel "arbitration"@en, "out-of-court settlement"@en .
+    skos:prefLabel "mediation"@en ; skos:altLabel "out-of-court settlement"@en .
 
 # ---------------------------------------------------------------- medical
 prc:medical a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:scheme ;
@@ -224,18 +226,18 @@ prc:treatment a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:medic
 prc:medication a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:treatment ;
     skos:prefLabel "medication"@en ; skos:altLabel "medicine"@en, "prescription drugs"@en .
 prc:alternative_medicine a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:treatment ;
-    skos:prefLabel "alternative medicine"@en ; skos:altLabel "natural remedies"@en, "acupuncture"@en .
+    skos:prefLabel "alternative medicine"@en ; skos:altLabel "natural remedies"@en .
 prc:telehealth a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:medical ;
     skos:prefLabel "telehealth"@en ; skos:altLabel "telemedicine"@en, "online doctor visits"@en .
 
 # ---------------------------------------------------------------- study
 prc:study a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:scheme ;
     pr:personaMemTopic "studyConsultation" ;
-    skos:prefLabel "studying"@en ; skos:altLabel "study"@en, "learning"@en .
+    skos:prefLabel "studying"@en ; skos:altLabel "study"@en .
 prc:study_methods a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:study ;
     skos:prefLabel "study methods"@en ; skos:altLabel "study techniques"@en .
 prc:flashcards a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:study_methods ;
-    skos:prefLabel "flashcards"@en ; skos:altLabel "spaced repetition"@en, "anki"@en .
+    skos:prefLabel "flashcards"@en ; skos:altLabel "spaced repetition"@en .
 prc:group_study a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:study_methods ;
     skos:prefLabel "group study"@en ; skos:altLabel "study groups"@en .
 prc:learning_formats a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:study ;

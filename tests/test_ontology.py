@@ -55,7 +55,7 @@ def test_labels():
         pref = list(g.objects(c, SKOS.prefLabel))
         alt = list(g.objects(c, SKOS.altLabel))
         assert len(pref) == 1, c
-        assert 1 <= len(alt) <= 3, c
+        assert 0 <= len(alt) <= 3, c  # 0 allowed since the lexicon review (notebook.md, 2026-12-02)
         seen.update(str(x).lower() for x in pref + alt)
     assert [l for l, n in seen.items() if n > 1] == []
 
