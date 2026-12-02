@@ -305,3 +305,59 @@ These decisions were made while building part A. They await Harsh's sign-off.
 - **D-intent sources** stay without page numbers until the writing stage.
 - **Bulk runs** may run SHACL once per user (`Store(validate=False)`, then `Store.check()`) instead
   of on every add, provided every stored preference is validated before metrics are computed.
+
+## 2026-12-02 (cont.): F4 part B: PrefRev generator (Order of work 3; no model calls)
+
+Code: `src/prefrev/bench/` (`lexicon.toml`, `templates.toml`, `lexicon.py`, `generate.py`, `io.py`),
+`scripts/gen_prefrev.py`, `scripts/validate_prefrev.py`, `make prefrev` / `make prefrev-validate`. Data:
+`results/prefrev/{train,dev}/` with `MANIFEST.json`. Every number below is from `results/prefrev/validation.md`.
+
+**Decision from Harsh: probe families** (recorded as D-probes in `docs/design_decisions.md`).
+- The families are revised, keep-both (ours) and unrevised.
+- The paper-comparable figure is 0.8 × revised + 0.2 × unrevised.
+- Dev has 127 revised, 390 keep-both and 170 unrevised probes.
+
+**Choices made while building (await sign-off):**
+- **Container concepts are not stated.** Twelve concepts are category nodes nobody states a preference about
+  ("film genres", "destinations", "lodging", "therapy formats", ...; the list is in `lexicon.toml`). They get no
+  phrases. Statements use the other 90 concepts. The containers stay in the ontology for hierarchy and stance.
+- **Same concept means the same phrase within a case.** All statements of a case that share a concept, and
+  the probe on that slot, reuse the anchor's phrase.
+  - The pools mix synonyms with instances: gyoza and donburi are both under japanese cuisine. An early run
+    produced "put off by gyoza" → "detests donburi" labelled as a rephrasing, which is disputable as gold.
+  - Wording varies instead through the template, the strength adverb and the context phrase.
+  - Paraphrase variety of the concept noun is left to the paraphrase pass (Order of work 5).
+- **Label share.** Pools put the prefLabel in train, and dev and test get at most one altLabel each.
+  - A per-user hard cap keeps dev and test at or below 30% of statements.
+  - Dev comes out at 81/849 = 0.095, and the cap never binds. Train has no cap: 0.419.
+- **Distractor pairs.** There are 8 hand-written pairs per split. Each pair shares a word, or a 5-letter prefix
+  (candles / candlelit dinners).
+  - Half of the distractor cases are concept distractors and half are holder distractors.
+  - The pair's domains count toward the user's 3–5 domains.
+- **Aspects other than general** appear only on standing statements in taste domains (books, food, home
+  decoration, movies, music, travel). Elsewhere sentences like "the spots for being in a relationship" came out.
+  The aspect share is 9.1% in dev.
+- **Advice domains** (legal, medical, therapy) are drawn with weight 0.15 and make up 6.2% of dev statements.
+- **Strength** has three bands (0.4 / 0.7 / 1.0), and the adverbs are split per split. Neutral polarity is not
+  generated in v0.
+- **Test-split lock.** It refuses unless HEAD has a `prereg-*` tag, and it also refuses a dirty tree. The
+  dirty-tree rule is my addition, so the tag really pins the code.
+- **MANIFEST.json** holds the hashes of the outputs and of the generator inputs. It has no commit ids or
+  times, so regeneration is byte-identical, including the manifest.
+
+**Validation** (`make prefrev-validate`):
+- All four checks pass:
+  - gold replay through Store, with SHACL per user;
+  - no wording shared across splits;
+  - byte-identical regeneration and MANIFEST;
+  - label share ≤ 0.30.
+- A separate rerun of `make prefrev` gave identical sha256 for all four files.
+- `gen_prefrev.py --split test` exits 2: "HEAD carries no prereg-* tag".
+
+**Known weak spots:**
+- Template text is grammatical but stiff. Aspect plus context can stack, as in "shellfish at the end of the day
+  during the workday".
+- Some dev phrases are ambiguous out of context, e.g. "group sessions" (group therapy).
+- 101 of 307 dev phrases contain a whole train phrase as a token run, e.g. "a glass of wine" ⊃ "wine". This is
+  reported only. Exact phrases are disjoint, but token overlap is not controlled.
+- There are only 8 concept-distractor pairs per split, so the same pair recurs across users.
