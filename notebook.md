@@ -557,3 +557,68 @@ F4 (ontology v0, shapes, PrefRev generator with slot probes) is closed.
 **Decision (Harsh): the aspect draw stays as it is.** No rate change and no split-level balancing.
 - Train has zero place statements by chance, about a 1% outcome. Train is never scored.
 - Dev has 4 place statements (`results/prefrev/validation.md`).
+
+## 2026-12-02 (cont.): F5 build: systems S0–S4 on one harness (Order of work 4; no real run yet)
+
+Code: `src/prefrev/harness/` (store, retrieval, fields, systems, metrics, run), `scripts/f5_pilot.py`, `make f5-pilot`
+(+ `-replay`, `-fake`, `-goldfields`). Prompts committed in `docs/prompts/` before any real run. 196 tests pass,
+including every system with scripted fake models, a fake end-to-end run and its byte-identical offline replay.
+`make gate1-run2-replay` still reproduces Gate 1 (data files and `table.md` byte-identical).
+
+**Decisions approved with the plan, including Harsh's three changes:**
+- **Metrics (card §2 on PrefRev).**
+  - R = the source statement's gold (concept, aspect, intent, context) is the probe's.
+  - I = same gold holder.
+  - **V is value-based**: gold (polarity, strength) equals the slot's current value.
+  - Lost = no active fact with R·I·V.
+  - A rephrasing that misses its merge is therefore a harmless duplicate in retrieval, but still a missed merge.
+- **Holder terms** added to every probe query: the holder's name plus its phrases in the pool of the split being
+  scored.
+- **Other-slot exposure (ours, diagnostic only):** the block holds a fact with the probe's holder and concept, a
+  different intent or context, and the opposite polarity. Reported per family, never in a headline.
+- **Merges (ours).**
+  - Expected = consecutive gold same-key pairs. A closure is a false merge when the two gold keys differ.
+  - Missed rate = expected pairs with no closure between them.
+- **Stored facts.** S0, S2, S3, S4, S4-lookup, Oracle and Sim store every turn verbatim, so their retrieval pools are
+  identical and only closures differ.
+- **Invalid replies.** They are not retried (temperature 0) and are counted. The turn is stored keyless.
+- **Transport errors.** They are retried once, then counted as failures, and the run is marked incomplete.
+- **Store.** A new `FactStore` holds opaque keys (S2/S3 keys are not ontology IRIs). The RDF `Store` remains for
+  read-time stance. SHACL runs once per user over the ontology-keyed facts of S4, S4-lookup and Oracle, and
+  rejections are counted.
+
+**S1 (Mem0) is pinned to v1.0.11** (`144627c`, Apache-2.0).
+- Why that version: Mem0's current main (2.x) replaced the ADD/UPDATE/DELETE/NONE update path with an ADD-only
+  additive prompt. v1.0.11 is the last release with the path the paper calls "Mem0-shaped".
+- Prompts are verbatim (`USER_MEMORY_EXTRACTION_PROMPT`, `DEFAULT_UPDATE_MEMORY_PROMPT`, the
+  `get_update_memory_messages` wrapper), with the date placeholder set to the turn's date.
+- **Search** is our BM25 top 5 per new fact (card §1), not Mem0's vector search.
+- **Fact text.** Mem0 stores the model's text. ADD and UPDATE facts are therefore the model's wording, and keep
+  the turn's sid.
+- **Invalid replies.** Unlike Mem0, which silently stores nothing on a bad reply, an invalid or failed reply stores
+  the raw turn keyless and is counted. An UPDATE or DELETE naming an id that was not shown is invalid.
+- **Deviation: output cap 512 tokens** for the update reply. The paper's 8-token decision cap can't hold Mem0's
+  JSON memory list. The extraction cap is 256.
+
+**S2** reuses the Gate 1 prompt files unchanged: strict = run 1, eager = run 2, each stateless and store-keys, with
+a 48-token cap.
+
+**S4.**
+- The shortlist interleaves nomic-embed-text cosine ranks (best label per concept; `search_query:` /
+  `search_document:` prefixes) with BM25 label hits, embedding first, giving 10 unique concepts out of all 104.
+- The chooser sees each concept's labels and its broader concepts, and a schema enum of ids + NONE (cap 16).
+- NONE → S3's phrase key.
+
+**Sim (ours; the paper does not state its injection, card §6).**
+- Missed merge: a repeat of a gold key gets a fresh key with probability p.
+- False merge: with probability q, the statement takes the key of a random other active fact of the same holder
+  (right entity, wrong slot, as in Table 11).
+- One `random.Random(7)` stream. Pilot points: (0.1, 0), (0, 0.1) and (0.05, 0.05).
+
+**Recorder.**
+- `embed()` goes through the same cassettes.
+- Each new line records `elapsed_s`, so seconds per call survive replay.
+- `Recorder.offline` now matches `<tag>-<digest12>.jsonl` exactly; tag `x` used to pick up tag `x-embed`'s
+  cassette.
+
+**Still open:** no real numbers yet; Harsh runs `make f5-pilot`.
