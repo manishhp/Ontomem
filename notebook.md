@@ -552,5 +552,8 @@ modifier. A second `make prefrev` is byte-identical, and 162 tests pass.
 - pools: dev 0.193, test 0.205;
 - dev actual 0.170 vs test expected 0.192, a gap of 0.022.
 
-F4 (ontology v0, shapes, PrefRev generator with slot probes) is closed, pending Harsh's call on train's
-missing place statement.
+F4 (ontology v0, shapes, PrefRev generator with slot probes) is closed.
+
+**Decision (Harsh): the aspect draw stays as it is.** No rate change and no split-level balancing.
+- Train has zero place statements by chance, about a 1% outcome. Train is never scored.
+- Dev has 4 place statements (`results/prefrev/validation.md`).
