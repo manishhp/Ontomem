@@ -266,3 +266,42 @@ These decisions were made while building part A. They await Harsh's sign-off.
   rejected by SHACL. Callers must add in time order per key.
 - **Competency-question example.** It is built in `tests/test_competency.py` through `Store.add`,
   not stored as a .ttl fixture, so it cannot drift from the store's own output.
+
+## 2026-12-02 (cont.): F4 part A signed off, with three fixes
+
+**Changes.**
+- **Omakase is its own concept,** narrower than sushi; it is no longer an altLabel. This supersedes
+  the "omakase is an altLabel of sushi" line in the previous entry.
+- **D-intent is reworded** (`docs/design_decisions.md`):
+  - the example is now "I love sushi" (standing), "I tried the new sushi bar and loved it" (past)
+    and "I want to eat more sushi this year" (plan);
+  - without intent in the key, the plan sentence would retire "I love sushi".
+- **The ingredient branch is added** under food: seafood (prawns) and meat (chicken, beef).
+  - Sushi is also under seafood, so the ontology is now a polyhierarchy, with several
+    `skos:broader` allowed.
+  - Loading the ontology checks for cycles.
+  - "Most specific" uses the shortest path up.
+- **The ontology is now 102 concepts,** over part A's "about 60–100". The additions are kept and
+  nothing was dropped; the test bound is 60–110.
+- **The maximum depth is 4,** and omakase (food → japanese cuisine → sushi → omakase) is the only
+  4th-level concept.
+- **New "mixed" stance.** When likes and dislikes tie at the most specific level, `Store.stance()`
+  returns `MIXED` with all the tied preferences. For example: dislikes seafood, likes japanese
+  cuisine, asked about sushi.
+  - `MIXED` is read-time only. It is not in the stored polarity set, so SHACL rejects it.
+  - A tie with one polarity goes to the latest preference.
+
+**Accepted.**
+- **Inference runs in both directions:** "probably likes" as well as "probably dislikes". The 0.5
+  factor is `Store(inherit_decay=…)`, a parameter for the -defaults ablation.
+- **Specificity order:**
+  1. shortest concept distance;
+  2. then nearest context;
+  3. then a specific aspect over `general`;
+  4. then the latest preference, within one polarity.
+
+  Opposite polarities tied at the top give "mixed".
+- **Namespace:** `http://example.org/prefrev/` stays as a placeholder.
+- **D-intent sources** stay without page numbers until the writing stage.
+- **Bulk runs** may run SHACL once per user (`Store(validate=False)`, then `Store.check()`) instead
+  of on every add, provided every stored preference is validated before metrics are computed.
