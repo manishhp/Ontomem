@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate
 
 test:
 	.venv/bin/pytest -q
@@ -23,3 +23,10 @@ gate1-run2:
 
 gate1-run2-replay:
 	$(PY) scripts/gate1.py --model qwen2:7b --revision 2 --replay
+
+# PrefRev benchmark (no model calls). Test split: refused unless HEAD has a prereg-* tag.
+prefrev:
+	$(PY) scripts/gen_prefrev.py --split train dev
+
+prefrev-validate:
+	$(PY) scripts/validate_prefrev.py
