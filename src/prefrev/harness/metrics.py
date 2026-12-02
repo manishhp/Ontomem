@@ -225,3 +225,100 @@ def lookup_diagnostics(decisions: dict[str, list[dict]], users) -> dict:
     good = sum(stmts[d["sid"]]["is_preference"] and d["concept"] == stmts[d["sid"]]["gold"]["concept"] for d in hits)
     return {"keyed_by_fields": len(ds), "label_hits": len(hits), "hit_rate": len(hits) / len(ds) if ds else None,
             "hit_precision": good / len(hits) if hits else None}
+
+
+# ---------------------------------------------------------------- Gate 2: paired differences and breakdowns
+PAIRED = ("clean", "missed_rate", "false_per_pref")
+
+
+def _by_user(ev: dict) -> dict[str, list[dict]]:
+    by: dict[str, list] = {}
+    for r in ev["rows"]:
+        by.setdefault(r["uid"], []).append(r)
+    return by
+
+
+def _paired_values(rows_by_user: dict, merge_detail: dict, uids: list[str]) -> dict:
+    rows = [r for u in uids for r in rows_by_user.get(u, [])]
+    md = [merge_detail[u] for u in uids]
+    exp, n_pref = sum(len(m["expected"]) for m in md), sum(m["n_pref"] for m in md)
+    return {"clean": family_means(rows)["paper_mix"]["clean"],
+            "missed_rate": sum(len(m["missed"]) for m in md) / exp if exp else None,
+            "false_per_pref": sum(len(m["false"]) for m in md) / n_pref if n_pref else None}
+
+
+def paired_bootstrap(ev_a: dict, ev_b: dict, uids: list[str] | None = None, n: int = N_BOOT,
+                     seed: int = BOOT_SEED) -> dict:
+    """a − b for paper-mix clean, missed rate and false merges per preference statement: point value and a
+    user-level paired percentile 95% CI (each replicate resamples users once and scores both systems on them)."""
+    ra, rb = _by_user(ev_a), _by_user(ev_b)
+    uids = sorted(uids if uids is not None else ev_a["merge_detail"])
+
+    def vals(s):
+        return _paired_values(ra, ev_a["merge_detail"], s), _paired_values(rb, ev_b["merge_detail"], s)
+    pa, pb = vals(uids)
+    point = {k: None if pa[k] is None or pb[k] is None else pa[k] - pb[k] for k in PAIRED}
+    rng = random.Random(seed)
+    reps: dict[str, list[float]] = {k: [] for k in PAIRED}
+    for _ in range(n):
+        a, b = vals([rng.choice(uids) for _ in uids])
+        for k in PAIRED:
+            if a[k] is not None and b[k] is not None:
+                reps[k].append(a[k] - b[k])
+    ci = {}
+    for k, v in reps.items():
+        v.sort()
+        ci[k] = [v[int(0.025 * (len(v) - 1))], v[int(0.975 * (len(v) - 1))]] if v else None
+    return {"point": point, "ci": ci, "a": pa, "b": pb, "users": len(uids)}
+
+
+def by_revision_type(ev: dict, stmts: dict[str, dict]) -> dict:
+    """Probe means by the probe's case type, and expected / missed merges by the revision type of the later
+    statement."""
+    probes: dict[str, list] = {}
+    for r in ev["rows"]:
+        probes.setdefault(r["case_type"], []).append(r)
+    out = {"probes": {t: {"n": len(rs), **{m: sum(r[m] for r in rs) / len(rs) for m in METRICS}}
+                      for t, rs in sorted(probes.items())}, "merges": {}}
+    for m in ev["merge_detail"].values():
+        for key in ("expected", "missed"):
+            for _, b in m[key]:
+                t = stmts[b]["revision_type"]
+                out["merges"].setdefault(t, {"expected": 0, "missed": 0})[key] += 1
+    out["merges"] = dict(sorted(out["merges"].items()))
+    return out
+
+
+KEY_FIELDS = ("holder", "aspect", "intent", "context")
+
+
+def s4_error_cause(decision: dict | None, stmt: dict) -> str | None:
+    """Why one statement's S4 key is wrong: field | concept_shortlist | concept_chooser | None (key parts right)."""
+    if decision is None:
+        return "other"
+    f = decision.get("fields") or {}
+    if f.get("status") not in ("ok", "gold") or bool(f.get("is_preference")) != stmt["is_preference"]:
+        return "field"
+    if not stmt["is_preference"]:
+        return None
+    if decision.get("status") == "no_key" or any(f.get(k) != stmt["gold"][k] for k in KEY_FIELDS):
+        return "field"
+    if decision.get("concept") != stmt["gold"]["concept"]:
+        return "concept_chooser" if stmt["gold"]["concept"] in decision.get("shortlist", []) else "concept_shortlist"
+    return None
+
+
+def s4_error_causes(decisions: dict[str, dict], merge_detail: dict, stmts: dict[str, dict]) -> dict:
+    """Each S4 missed or false merge pair gets one cause from its two statements: field (any key field or
+    is_preference wrong) > concept (shortlist miss / chooser, NONE fallback included) > other."""
+    order = ("field", "concept_shortlist", "concept_chooser")
+    out = {kind: {c: 0 for c in (*order, "other")} for kind in ("missed", "false")}
+    examples: dict[str, list] = {}
+    for m in merge_detail.values():
+        for kind in ("missed", "false"):
+            for a, b in m[kind]:
+                causes = {s4_error_cause(decisions.get(a), stmts[a]), s4_error_cause(decisions.get(b), stmts[b])}
+                c = next((x for x in order if x in causes), "other")
+                out[kind][c] += 1
+                examples.setdefault(f"{kind}/{c}", []).append([a, b])
+    return {"counts": out, "examples": examples}

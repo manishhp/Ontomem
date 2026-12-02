@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report
 
 test:
 	.venv/bin/pytest -q
@@ -61,3 +61,14 @@ f6-pilot-replay:
 # F6 follow-up item 1: F5 missed merges before vs after D-merges, from the recorded decisions (no model calls).
 f6-merges-rescore:
 	$(PY) scripts/f6_merges_rescore.py
+
+# Gate 2: all systems on the full dev split (50 users), qwen2.5:7b. Record mode, resumable (users 0-9 replay
+# from the F6 cassette). Pass mark fixed in notebook.md (2026-12-02) and scripts/gate2_report.py.
+gate2:
+	$(PY) scripts/f5_pilot.py --split dev --users 50 --model qwen2.5:7b --out results/gate2-dev50/qwen2.5_7b
+
+gate2-replay:
+	$(PY) scripts/f5_pilot.py --split dev --users 50 --model qwen2.5:7b --out results/gate2-dev50/qwen2.5_7b --replay
+
+gate2-report:
+	$(PY) scripts/gate2_report.py --run results/gate2-dev50/qwen2.5_7b

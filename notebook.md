@@ -732,3 +732,22 @@ F6 change.
   regenerate byte-identically).
 - **New column.** The harness merges table has a "combined memories" column: S1/S1-rules from their decisions,
   0 for keyed systems.
+
+### Item 3: Gate 2 pass mark (fixed before the run)
+- **Run:** all systems on the full dev split (50 users), qwen2.5:7b (`make gate2`), then `make gate2-report`.
+- **Best S2:** the S2 variant with the highest paper-mix clean on this run, of the four. Picking it on the same
+  data favours S2, so the mark is conservative for S4.
+- **PASS** iff the paired user-level 95% CI of clean(S4) − clean(best S2) is entirely above 0, **and** S4's
+  total false merges ≤ best S2's.
+- **Code.** `mx.paired_bootstrap`: 1,000 replicates, seed 7, users resampled once per replicate, both systems
+  scored on the same sample.
+- **The report also gives:**
+  - paired S4 − best S2 and S4 − S1 differences in clean, missed rate and false merges per preference statement;
+  - results by revision type;
+  - field and chooser accuracy;
+  - S4 errors by cause: field > concept (shortlist / chooser) > other;
+  - wall-clock time.
+- **Caveat.** Dev users 0–9 were used for field-prompt revision 1. The report adds the same gate on users 10–49
+  as a check; it is not the mark.
+- **Order of work.** CLAUDE.md now has Gate 2 on the template dev first, with the rewording pass built
+  alongside (Harsh, 2026-12-02).

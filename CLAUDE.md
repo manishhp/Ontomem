@@ -69,5 +69,5 @@ All systems share the store, the update rule, retrieval, the memory-block format
 2. Gate 1: S2 reproduces the base paper's LongMemEval Table 4 (card §5).
 3. Ontology v0, SHACL shapes, and the PrefRev generator with slot probes.
 4. Systems S0–S4 on one harness, then a 10-user pilot.
-5. Paraphrase pass, then Gate 2 (S2 vs S4 on dev).
+5. Gate 2 on template dev (S2 vs S4), while the rewording pass is built; rewritten-corpus runs follow.
 6. Pre-register and tag, generate a fresh test split, run the main experiments, then PersonaMem.

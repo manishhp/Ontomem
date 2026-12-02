@@ -578,3 +578,51 @@ def test_fields_prompt_v2_examples_are_the_train_coverage_draw():
     with pytest.raises(AssertionError):
         fx.example_turns([{**train[0], "sid": "dev-u000-t00"}] * 6)
     assert "<<TURN>>" in tpl and load("f5_fields").count("Examples:") == 0   # revision 0 kept as it was
+
+
+# ---------------------------------------------------------------- Gate 2: paired differences, S4 error causes
+def _ev(clean_by_user, missed_by_user):
+    rows, md = [], {}
+    for u, c in clean_by_user.items():
+        for fam in ("revised", "unrevised"):
+            rows.append({"uid": u, "family": fam, "case_type": "single", **{m: c for m in mx.METRICS}, "other_slot": False})
+        md[u] = {"expected": [("a", "b")] * 2, "missed": [("a", "b")] * missed_by_user[u], "false": [], "n_pref": 4}
+    return {"rows": rows, "merge_detail": md}
+
+
+def test_paired_bootstrap_zero_for_identical_and_excludes_zero_when_dominated():
+    users = [f"u{i}" for i in range(12)]
+    a = _ev({u: i % 2 == 0 for i, u in enumerate(users)}, {u: 1 for u in users})
+    d = mx.paired_bootstrap(a, a)
+    assert d["point"]["clean"] == 0 and d["ci"]["clean"] == [0, 0] and d["users"] == 12
+    good = _ev({u: True for u in users}, {u: 0 for u in users})
+    bad = _ev({u: i % 3 == 0 for i, u in enumerate(users)}, {u: 2 for u in users})
+    d = mx.paired_bootstrap(good, bad)
+    assert d["ci"]["clean"][0] > 0 and d["ci"]["missed_rate"][1] < 0
+    assert mx.paired_bootstrap(good, bad, uids=users[:4])["users"] == 4
+    assert mx.paired_bootstrap(good, bad) == mx.paired_bootstrap(good, bad)       # seeded
+
+
+def test_s4_error_cause_field_then_concept_then_other():
+    st = turn("t1", "I love sushi", SUSHI)
+    st["gold"]["concept"] = "sushi"
+    ok_fields = {"status": "ok", "is_preference": True, "holder": "self", "aspect": "general", "intent": "standing",
+                 "context": "any"}
+    d = {"status": "concept", "concept": "sushi", "shortlist": ["sushi", "ramen"], "fields": ok_fields}
+    assert mx.s4_error_cause(d, st) is None
+    assert mx.s4_error_cause({**d, "fields": {**ok_fields, "context": "work"}}, st) == "field"
+    assert mx.s4_error_cause({**d, "fields": {**ok_fields, "is_preference": False}, "status": "no_key"}, st) == "field"
+    assert mx.s4_error_cause({**d, "concept": "ramen"}, st) == "concept_chooser"
+    assert mx.s4_error_cause({**d, "concept": "ramen", "shortlist": ["ramen"]}, st) == "concept_shortlist"
+    assert mx.s4_error_cause({**d, "status": "none_fallback", "concept": None}, st) == "concept_chooser"
+    small = turn("t2", "Hi", None)
+    assert mx.s4_error_cause({"status": "no_key", "fields": {"status": "ok", "is_preference": False}}, small) is None
+    # a pair takes field before concept; two right keys sharing a pair -> other
+    st2 = {**turn("t2", "Sushi rocks", SUSHI, day=2)}
+    st2["gold"] = {**st2["gold"], "concept": "sushi"}
+    md = {"u": {"missed": [("t1", "t2")], "false": []}}
+    c = mx.s4_error_causes({"t1": {**d, "concept": "ramen"}, "t2": {**d, "fields": {**ok_fields, "holder": "friend"}}},
+                           md, {"t1": st, "t2": st2})
+    assert c["counts"]["missed"]["field"] == 1
+    c = mx.s4_error_causes({"t1": d, "t2": d}, md, {"t1": st, "t2": st2})
+    assert c["counts"]["missed"]["other"] == 1 and c["examples"]["missed/other"] == [["t1", "t2"]]
