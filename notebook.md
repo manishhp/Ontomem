@@ -641,3 +641,13 @@ F6 change.
   (`s1.replay_decisions`). The old rule reproduces the committed S1/S1-rules metrics exactly (asserted). Turns
   whose real prompt would have differed are counted as "diverged turns". Numbers:
   `results/f6-s1-rescore-dev10/qwen2.5_7b/table.md`. The next real pilot run uses the new rule directly.
+
+### Item 2: S4's missed merge with identical keys is a metric question, not a harness bug
+- **Case** (dev-u008). t11 "real-life films among friends" (gold: documentaries) and t20 (same gold slot) both got
+  S4 key `movies|general|standing|social`, because the chooser picked `movies` instead of `documentaries`. In
+  between, t15 "fantasy movies at get-togethers" (gold: movies, a distractor) took the same key and closed t11.
+  So t20 closed t15, the fact holding the key then, not t11.
+- **Store is right.** One active fact per key, and the new fact closes the active one. The metric counts the
+  chain as one missed merge (t11, t20) plus two false merges (t11, t15) and (t15, t20).
+- **Count in every system:** `scripts/f6_merge_chains.py` → `results/f6-merge-chains-dev10/qwen2.5_7b/table.md`
+  (S1 rows are from the pre-item-1 run). The metric is not changed yet.
