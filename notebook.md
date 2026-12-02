@@ -505,3 +505,52 @@ The `not_synonyms` mechanism is gone, so every remaining label sits in a pool.
 - Price and quality aspects can land on genres ("prices for the horror genre").
 - "Seeing people" (dating, dev) is vague.
 - Pools are now 3–5 phrases per concept per split.
+
+## 2026-12-02 (cont.): F4 part B sign-off fixes (closes F4)
+
+Every number is from `results/prefrev/validation.md`. All six checks pass, including a new one: each
+statement's aspect is allowed for its concept, appears only on standing statements, and comes with at most one
+modifier. A second `make prefrev` is byte-identical, and 162 tests pass.
+
+1. **Place aspect.**
+   - **The bug.** In `lexicon.toml`, `place_concepts` sat after the `[concept.*]` tables, so TOML read it as a
+     key of `[concept.group_therapy]`. `Lexicon.plausible()` never saw it, and place never occurred.
+   - **The fix.** A top-level `[aspect_concepts]` table now sits before the first table. New checks require
+     it, and reject concept entries holding any key other than train, dev and test.
+   - **The draw.** A standing statement whose concept allows an aspect names one with probability 0.286, spread
+     uniformly over the aspects that concept allows. A 20,000-draw simulation on sushi gives place 0.074,
+     price 0.072, quality 0.075 and timing 0.069.
+   - **Aspect distribution:**
+
+     | aspect | train | dev |
+     | --- | --- | --- |
+     | general | 1454 (92.8%) | 774 (91.2%) |
+     | price | 13 | 13 |
+     | quality | 21 | 7 |
+     | timing | 79 | 51 |
+     | place | 0 | 4 |
+
+   - **Venue concepts** (all four aspects allowed), standing statements:
+     - train: price 3, quality 5, timing 7, place 0 of 147;
+     - dev: price 3, quality 5, timing 11, place 4 of 102.
+   - **Open: train has no place statement.** Only about 15 named aspects land on venue concepts in train, and
+     place's expected count is about 4.6 free draws (P(0) ≈ 1%). This is chance, not a bug. I did not re-roll
+     seeds.
+2. **Price and quality per concept.**
+   - Allowed only for food and drink, hotels, holiday rentals, live concerts, cinema outings, furnishings,
+     lighting, minimalist and bohemian decor, online courses, therapy services (therapy, online therapy,
+     group therapy) and legal services (legal help, lawyers, mediation).
+   - Never on genres. CBT and mindfulness are approaches, not services, so they are left out.
+   - Timing stays per domain, for books, movies, music, food and travel.
+   - No statement has price or quality outside the list.
+   - Rule counts, dev: aspect-plausible 38/849, context-domain 117/849, one-modifier 17/849.
+3. **Phrases.** "seeing people" becomes "meeting people to date". "airbnb" is removed as a pool phrase and as an
+   altLabel in `concepts.ttl`; holiday rentals keeps "vacation rentals".
+
+**Label shares:**
+- dev statements: 0.164;
+- pools: dev 0.193, test 0.205;
+- dev actual 0.170 vs test expected 0.192, a gap of 0.022.
+
+F4 (ontology v0, shapes, PrefRev generator with slot probes) is closed, pending Harsh's call on train's
+missing place statement.

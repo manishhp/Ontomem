@@ -10,16 +10,17 @@ Written by `scripts/validate_prefrev.py`; do not edit. Splits present: train, de
 | no wording shared across splits | PASS |
 | byte-identical regeneration + MANIFEST | PASS |
 | label share <= 0.30 in dev/test | PASS |
+| aspect plausible for the concept, standing only, at most one modifier | PASS |
 | dev and test exact-label shares within 0.05 | PASS |
 
 ## Per user
 
 | split | users | stmts min | median | max | domains min | max | small talk min | max | probes min | median | max | median span (days) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| train | 100 | 12 | 16.0 | 20 | 3 | 5 | 2 | 4 | 8 | 12.0 | 19 | 332.0 |
-| dev | 50 | 12 | 17.5 | 20 | 3 | 5 | 2 | 4 | 7 | 14.0 | 19 | 333.0 |
+| train | 100 | 12 | 16.0 | 20 | 3 | 5 | 2 | 4 | 8 | 12.0 | 19 | 333.0 |
+| dev | 50 | 12 | 17.5 | 20 | 3 | 5 | 2 | 4 | 7 | 14.0 | 19 | 332.5 |
 
-Advice-domain share of statements (legal, medical, therapy): train 5.2%, dev 2.4%.
+Advice-domain share of statements (legal, medical, therapy): train 5.3%, dev 2.8%.
 
 ## Case mix by family
 
@@ -36,13 +37,13 @@ Revisions on the same concept as the statement before them; share whose concept 
 
 | revision type | train | dev |
 | --- | --- | --- |
-| reversal | 64/126 = 0.51 | 33/66 = 0.50 |
-| strength_change | 53/110 = 0.48 | 28/58 = 0.48 |
-| rephrasing | 106/106 = 1.00 | 66/66 = 1.00 |
+| reversal | 64/125 = 0.51 | 34/67 = 0.51 |
+| strength_change | 52/109 = 0.48 | 27/58 = 0.47 |
+| rephrasing | 108/108 = 1.00 | 65/65 = 1.00 |
 | intent_shift | 41/72 = 0.57 | 22/41 = 0.54 |
 | context_dependent | 39/85 = 0.46 | 20/38 = 0.53 |
-| distractor (holder) | 17/40 = 0.42 | 10/16 = 0.62 |
-| same-key total | 223/342 = 0.65 | 127/190 = 0.67 |
+| distractor (holder) | 18/40 = 0.45 | 10/16 = 0.62 |
+| same-key total | 224/342 = 0.65 | 126/190 = 0.66 |
 
 ## Plausibility rules
 
@@ -50,34 +51,34 @@ Statements whose case draw was changed by each rule (lexicon [plausible]): aspec
 
 | rule | train | dev |
 | --- | --- | --- |
-| aspect-plausible | 23 / 1567 | 13 / 849 |
-| context-domain | 203 / 1567 | 119 / 849 |
-| one-modifier | 27 / 1567 | 11 / 849 |
-| any rule | 251 / 1567 | 140 / 849 |
+| aspect-plausible | 60 / 1567 | 38 / 849 |
+| context-domain | 188 / 1567 | 117 / 849 |
+| one-modifier | 30 / 1567 | 17 / 849 |
+| any rule | 265 / 1567 | 159 / 849 |
 
 ## Label share (exact prefLabel or altLabel as the concept phrase)
 
 | split | statements | probe questions | cap |
 | --- | --- | --- | --- |
-| train | 404 / 1567 = 0.258 | 0.251 | none |
-| dev | 132 / 849 = 0.155 | 0.202 | 0.30 |
+| train | 396 / 1567 = 0.253 | 0.262 | none |
+| dev | 139 / 849 = 0.164 | 0.191 | 0.30 |
 
 Dev vs test exact-label share (pool-drawn statements; pair phrases excluded). The test split is not generated before pre-registration, so its statement share is the expectation for dev's concept mix under uniform phrase draws.
 
 | measure | dev | test | gap |
 | --- | --- | --- | --- |
-| pool phrases | 0.196 | 0.205 | 0.010 |
-| statements (dev actual, test expected) | 0.161 | 0.196 | 0.035 |
-| statements (both expected for dev's concept mix) | 0.176 | 0.196 | 0.020 |
+| pool phrases | 0.193 | 0.205 | 0.013 |
+| statements (dev actual, test expected) | 0.170 | 0.192 | 0.022 |
+| statements (both expected for dev's concept mix) | 0.177 | 0.192 | 0.015 |
 
 Exact label vs whole-word containment (any ontology prefLabel or altLabel, of any concept, appearing as a whole-word run inside the phrase; exact matches count as contained). Report only.
 
 | phrases | n | exact label | contains a label |
 | --- | --- | --- | --- |
 | train pool + pair phrases | 379 | 0.240 | 0.699 |
-| train statements | 1567 | 0.258 | 0.703 |
-| dev pool + pair phrases | 355 | 0.183 | 0.721 |
-| dev statements | 849 | 0.155 | 0.691 |
+| train statements | 1567 | 0.253 | 0.710 |
+| dev pool + pair phrases | 355 | 0.180 | 0.718 |
+| dev statements | 849 | 0.164 | 0.673 |
 | test pool + pair phrases | 364 | 0.190 | 0.676 |
 
 ## Phrase pools
@@ -85,7 +86,7 @@ Exact label vs whole-word containment (any ontology prefLabel or altLabel, of an
 | split | concepts | phrases | of which labels | min / concept | median | max | distractor pairs | statement templates | probe templates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | train | 89 | 358 | 91 | 4 | 4 | 5 | 21 | 18 | 4 |
-| dev | 89 | 332 | 65 | 3 | 4 | 4 | 21 | 18 | 4 |
+| dev | 89 | 332 | 64 | 3 | 4 | 4 | 21 | 18 | 4 |
 | test | 89 | 336 | 69 | 3 | 4 | 4 | 21 | 18 | 4 |
 
 Container concepts with no phrases (not stated by users): date_activities, decor_styles, destinations, film_genres, learning_formats, lodging, music_genres, study_methods, therapy_approaches, therapy_formats, travel_activities, treatment, viewing.
@@ -102,9 +103,9 @@ Report only: dev/test phrases that contain a whole train phrase as a token run d
 | --- | --- | --- |
 | anchor | 584 (37.3%) | 315 (37.1%) |
 | single | 342 (21.8%) | 187 (22.0%) |
-| reversal | 126 (8.0%) | 66 (7.8%) |
-| strength_change | 110 (7.0%) | 58 (6.8%) |
-| rephrasing | 106 (6.8%) | 66 (7.8%) |
+| reversal | 125 (8.0%) | 67 (7.9%) |
+| strength_change | 109 (7.0%) | 58 (6.8%) |
+| rephrasing | 108 (6.9%) | 65 (7.7%) |
 | narrower_exception | 72 (4.6%) | 41 (4.8%) |
 | intent_shift | 72 (4.6%) | 41 (4.8%) |
 | context_dependent | 85 (5.4%) | 38 (4.5%) |
@@ -137,79 +138,79 @@ Report only: dev/test phrases that contain a whole train phrase as a token run d
 
 |  | train | dev |
 | --- | --- | --- |
-| books | 154 (9.8%) | 89 (10.5%) |
-| dating | 94 (6.0%) | 96 (11.3%) |
-| family_relations | 152 (9.7%) | 88 (10.4%) |
-| finance | 152 (9.7%) | 75 (8.8%) |
-| food | 128 (8.2%) | 113 (13.3%) |
-| home_decoration | 142 (9.1%) | 65 (7.7%) |
-| legal | 19 (1.2%) | 6 (0.7%) |
-| medical | 21 (1.3%) | 4 (0.5%) |
-| movies | 180 (11.5%) | 89 (10.5%) |
-| music | 161 (10.3%) | 59 (6.9%) |
-| study | 148 (9.4%) | 58 (6.8%) |
-| therapy | 41 (2.6%) | 10 (1.2%) |
-| travel | 175 (11.2%) | 97 (11.4%) |
+| books | 159 (10.1%) | 89 (10.5%) |
+| dating | 97 (6.2%) | 94 (11.1%) |
+| family_relations | 151 (9.6%) | 86 (10.1%) |
+| finance | 149 (9.5%) | 78 (9.2%) |
+| food | 127 (8.1%) | 119 (14.0%) |
+| home_decoration | 133 (8.5%) | 80 (9.4%) |
+| legal | 18 (1.1%) | 8 (0.9%) |
+| medical | 27 (1.7%) | 4 (0.5%) |
+| movies | 178 (11.4%) | 85 (10.0%) |
+| music | 162 (10.3%) | 54 (6.4%) |
+| study | 148 (9.4%) | 51 (6.0%) |
+| therapy | 38 (2.4%) | 12 (1.4%) |
+| travel | 180 (11.5%) | 89 (10.5%) |
 | total | 1567 | 849 |
 
 ### holder
 
 |  | train | dev |
 | --- | --- | --- |
-| self | 1040 (66.4%) | 600 (70.7%) |
-| partner | 106 (6.8%) | 48 (5.7%) |
-| child | 111 (7.1%) | 52 (6.1%) |
-| parent | 111 (7.1%) | 45 (5.3%) |
-| friend | 111 (7.1%) | 53 (6.2%) |
-| colleague | 88 (5.6%) | 51 (6.0%) |
+| self | 1060 (67.6%) | 616 (72.6%) |
+| partner | 104 (6.6%) | 48 (5.7%) |
+| child | 106 (6.8%) | 53 (6.2%) |
+| parent | 110 (7.0%) | 38 (4.5%) |
+| friend | 107 (6.8%) | 55 (6.5%) |
+| colleague | 80 (5.1%) | 39 (4.6%) |
 | total | 1567 | 849 |
 
 ### intent
 
 |  | train | dev |
 | --- | --- | --- |
-| standing | 1066 (68.0%) | 557 (65.6%) |
-| past | 254 (16.2%) | 142 (16.7%) |
-| plan | 247 (15.8%) | 150 (17.7%) |
+| standing | 1068 (68.2%) | 563 (66.3%) |
+| past | 249 (15.9%) | 132 (15.5%) |
+| plan | 250 (16.0%) | 154 (18.1%) |
 | total | 1567 | 849 |
 
 ### context
 
 |  | train | dev |
 | --- | --- | --- |
-| any | 1126 (71.9%) | 618 (72.8%) |
-| home | 99 (6.3%) | 56 (6.6%) |
-| work | 118 (7.5%) | 54 (6.4%) |
-| travel | 104 (6.6%) | 67 (7.9%) |
-| social | 120 (7.7%) | 54 (6.4%) |
+| any | 1124 (71.7%) | 616 (72.6%) |
+| home | 102 (6.5%) | 67 (7.9%) |
+| work | 116 (7.4%) | 49 (5.8%) |
+| travel | 100 (6.4%) | 68 (8.0%) |
+| social | 125 (8.0%) | 49 (5.8%) |
 | total | 1567 | 849 |
 
 ### aspect
 
 |  | train | dev |
 | --- | --- | --- |
-| general | 1479 (94.4%) | 775 (91.3%) |
-| price | 31 (2.0%) | 28 (3.3%) |
-| quality | 23 (1.5%) | 23 (2.7%) |
-| timing | 34 (2.2%) | 23 (2.7%) |
-| place | 0 (0.0%) | 0 (0.0%) |
+| general | 1454 (92.8%) | 774 (91.2%) |
+| price | 13 (0.8%) | 13 (1.5%) |
+| quality | 21 (1.3%) | 7 (0.8%) |
+| timing | 79 (5.0%) | 51 (6.0%) |
+| place | 0 (0.0%) | 4 (0.5%) |
 | total | 1567 | 849 |
 
 ### polarity
 
 |  | train | dev |
 | --- | --- | --- |
-| dislikes | 778 (49.6%) | 438 (51.6%) |
-| likes | 789 (50.4%) | 411 (48.4%) |
+| dislikes | 771 (49.2%) | 439 (51.7%) |
+| likes | 796 (50.8%) | 410 (48.3%) |
 | total | 1567 | 849 |
 
 ### strength
 
 |  | train | dev |
 | --- | --- | --- |
-| 0.4 | 544 (34.7%) | 276 (32.5%) |
-| 0.7 | 507 (32.4%) | 297 (35.0%) |
-| 1.0 | 516 (32.9%) | 276 (32.5%) |
+| 0.4 | 530 (33.8%) | 276 (32.5%) |
+| 0.7 | 508 (32.4%) | 296 (34.9%) |
+| 1.0 | 529 (33.8%) | 277 (32.6%) |
 | total | 1567 | 849 |
 
 ### probe family
@@ -239,17 +240,17 @@ Report only: dev/test phrases that contain a whole train phrase as a token run d
 
 |  | train | dev |
 | --- | --- | --- |
-| past | 205 (16.7%) | 112 (17.0%) |
-| plan | 207 (16.9%) | 114 (17.3%) |
-| standing | 813 (66.4%) | 433 (65.7%) |
+| past | 201 (16.4%) | 105 (15.9%) |
+| plan | 207 (16.9%) | 117 (17.8%) |
+| standing | 817 (66.7%) | 437 (66.3%) |
 | total | 1225 | 659 |
 
 ### probes with >=1 competitor slot
 
 |  | train | dev |
 | --- | --- | --- |
-| no | 650 (53.1%) | 353 (53.6%) |
-| yes | 575 (46.9%) | 306 (46.4%) |
+| no | 665 (54.3%) | 353 (53.6%) |
+| yes | 560 (45.7%) | 306 (46.4%) |
 | total | 1225 | 659 |
 
 ### probe superseded values
@@ -260,6 +261,15 @@ Report only: dev/test phrases that contain a whole train phrase as a token run d
 | 1 | 228 (18.6%) | 126 (19.1%) |
 | 2 | 57 (4.7%) | 32 (4.9%) |
 | total | 1225 | 659 |
+
+Aspect rates like for like: standing statements on venue concepts (all four aspects allowed). A statement that can name an aspect does so with probability 0.2/0.7 = 0.286, spread uniformly over the aspects its concept allows, so on venue concepts each aspect is drawn at 0.071 per free draw (anchors of intent-shift, context and concept-distractor cases are general by construction, which lowers all four alike). Genre concepts allow only timing, so timing is the most frequent aspect overall.
+
+| aspect | train | dev |
+| --- | --- | --- |
+| price | 3 / 147 = 0.020 | 3 / 102 = 0.029 |
+| quality | 5 / 147 = 0.034 | 5 / 102 = 0.049 |
+| timing | 7 / 147 = 0.048 | 11 / 102 = 0.108 |
+| place | 0 / 147 = 0.000 | 4 / 102 = 0.039 |
 
 Paper-comparable figure (card §4, decision D-probes) = 0.8 × revised + 0.2 × unrevised; keep-both is reported separately (ours). Probes per family: train: 285 revised, 598 keep-both, 342 unrevised; dev: 158 revised, 314 keep-both, 187 unrevised.
 
@@ -291,15 +301,15 @@ Ingest total: 9920 calls per model, 19840 for qwen2.5:7b and llama3.2:3b (about 
   - 2025-12-09 [reversal] "For the record, I truly appreciate budgets."  
     key `self|budgeting|general|standing|any`, likes 0.7, label
 - case `dev-u001-c03`
-  - 2026-01-09 [anchor] "I'm definitely into seeing people on the road."  
+  - 2026-01-09 [anchor] "I'm definitely into meeting people to date on the road."  
     key `self|dating|general|standing|travel`, likes 0.7
-  - 2026-01-10 [reversal] "For the record, I utterly detest seeing people on vacation."  
+  - 2026-01-10 [reversal] "For the record, I utterly detest meeting people to date on vacation."  
     key `self|dating|general|standing|travel`, dislikes 1.0
 - case `dev-u001-c04`
-  - 2025-10-04 [anchor] "I definitely steer clear of prices for short-term holiday rentals, as a rule."  
+  - 2025-10-04 [anchor] "I definitely steer clear of prices for rented holiday places, as a rule."  
     key `self|holiday_rentals|price|standing|any`, dislikes 0.7
-  - 2025-11-10 [reversal] "I'm utterly into prices for airbnb."  
-    key `self|holiday_rentals|price|standing|any`, likes 1.0, label
+  - 2025-11-10 [reversal] "I'm utterly into prices for rental homes on holiday."  
+    key `self|holiday_rentals|price|standing|any`, likes 1.0
 
 **strength_change**
 
@@ -394,10 +404,10 @@ Ingest total: 9920 calls per model, 19840 for qwen2.5:7b and llama3.2:3b (about 
 **distractor (concept)**
 
 - case `dev-u006-c09`
-  - 2025-02-17 [anchor] "My boyfriend sort of goes for jazz albums on the road, as a rule."  
-    key `partner|jazz|general|standing|travel`, likes 0.4
-  - 2025-04-13 [distractor] "For the record, my boyfriend mildly appreciates jazz concerts on the road."  
-    key `partner|live_concerts|general|standing|travel`, likes 0.4
+  - 2025-10-26 [anchor] "I'm completely into jazz albums around the house."  
+    key `self|jazz|general|standing|home`, likes 1.0
+  - 2025-12-19 [distractor] "For the record, I definitely detest jazz concerts in the home."  
+    key `self|live_concerts|general|standing|home`, dislikes 0.7
 - case `dev-u008-c05`
   - 2025-07-01 [anchor] "I definitely steer clear of fantasy fiction at get-togethers, as a rule."  
     key `self|fantasy|general|standing|social`, dislikes 0.7
@@ -412,15 +422,15 @@ Ingest total: 9920 calls per model, 19840 for qwen2.5:7b and llama3.2:3b (about 
 **distractor (holder)**
 
 - case `dev-u004-c06`
-  - 2025-11-12 [anchor] "My boyfriend definitely goes for prices for the horror genre, as a rule."  
-    key `partner|horror_films|price|standing|any`, likes 0.7
-  - 2025-12-18 [distractor] "I'm utterly into prices for horror."  
-    key `self|horror_films|price|standing|any`, likes 1.0, label
+  - 2025-01-20 [anchor] "My little one sort of steers clear of episodic tv at get-togethers, as a rule."  
+    key `child|tv_series|general|standing|social`, dislikes 0.4
+  - 2025-03-26 [distractor] "My pal is sort of put off by shows to binge at get-togethers."  
+    key `friend|tv_series|general|standing|social`, dislikes 0.4
 - case `dev-u008-c08`
-  - 2025-07-25 [anchor] "I'm truly into top-notch time at the beach."  
-    key `self|beach_holidays|quality|standing|any`, likes 0.7
-  - 2025-11-27 [distractor] "My teammate definitely steers clear of top-notch seaside holidays, as a rule."  
-    key `colleague|beach_holidays|quality|standing|any`, dislikes 0.7
+  - 2025-07-25 [anchor] "I'm mildly put off by beaches on weekends."  
+    key `self|beach_holidays|timing|standing|any`, dislikes 0.4, label, rules: aspect-plausible
+  - 2025-11-27 [distractor] "My father is utterly put off by time at the beach at the end of the day."  
+    key `parent|beach_holidays|timing|standing|any`, dislikes 1.0, rules: aspect-plausible
 - case `dev-u009-c04`
   - 2025-04-07 [anchor] "I utterly go for dating in general, as a rule."  
     key `self|dating|general|standing|any`, likes 1.0

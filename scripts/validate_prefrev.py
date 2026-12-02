@@ -351,6 +351,15 @@ def main() -> int:
                     "probes": sum(p["uses_label"] for p in probes) / len(probes)}
     checks["label share <= 0.30 in dev/test"] = [f"{s}: {label[s]['statements']:.3f}" for s in label
                                                   if s != "train" and label[s]["statements"] > 0.30]
+    bad_aspect = []
+    for s, (turns, probes) in data.items():
+        for t in turns:
+            if t["is_preference"]:
+                g = t["gold"]
+                if g["aspect"] not in lex.plausible(t["domain"], g["concept"])[1] or (
+                        g["aspect"] != "general" and (g["intent"] != "standing" or g["context"] != "any")):
+                    bad_aspect.append(t["sid"])
+    checks["aspect plausible for the concept, standing only, at most one modifier"] = bad_aspect
     gap = label_gap(lex, data)
     checks["dev and test exact-label shares within 0.05"] = [
         f"{k}: dev {v[0]:.3f} vs test {v[1]:.3f}" for k, v in gap.items() if abs(v[0] - v[1]) > 0.05 or max(v) > 0.30]
@@ -394,6 +403,8 @@ def main() -> int:
         for t in ts:
             by[t["uid"]].append(t["date"])
         span[s] = statistics.median((datetime.fromisoformat(max(v)) - datetime.fromisoformat(min(v))).days for v in by.values())
+    venue = {s: [t for t in prefs_of(ts) if t["gold"]["intent"] == "standing"
+                 and t["gold"]["concept"] in lex.raw["aspect_concepts"]["place"]] for s, (ts, _) in data.items()}
     call_rows, call_info = call_estimates(*data["dev"])
 
     ok = all(not v for v in checks.values())
@@ -462,6 +473,15 @@ def main() -> int:
               "aspect": list(gen.ASPECTS), "probe family": ["revised", "keep-both", "unrevised"]}
     for name, cs in d.items():
         md += ["", f"### {name}", "", dist_table(cs, orders.get(name))]
+    md += ["", "Aspect rates like for like: standing statements on venue concepts (all four aspects allowed). A "
+               "statement that can name an aspect does so with probability 0.2/0.7 = 0.286, spread uniformly over "
+               "the aspects its concept allows, so on venue concepts each aspect is drawn at 0.071 per free draw "
+               "(anchors of intent-shift, context and concept-distractor cases are general by construction, which "
+               "lowers all four alike). Genre concepts allow only timing, so timing is the most frequent aspect "
+               "overall.", "",
+           table([[a] + [f"{sum(t['gold']['aspect'] == a for t in venue[s])} / {len(venue[s])} = "
+                         f"{sum(t['gold']['aspect'] == a for t in venue[s]) / max(1, len(venue[s])):.3f}" for s in SPLITS]
+                  for a in ("price", "quality", "timing", "place")], ["aspect", *SPLITS])]
     fam = {s: d["probe family"][s] for s in SPLITS}
     md += ["", "Paper-comparable figure (card §4, decision D-probes) = 0.8 × revised + 0.2 × unrevised; "
                "keep-both is reported separately (ours). Probes per family: "

@@ -1,7 +1,7 @@
 {
   "advice_share": {
-    "dev": 0.023557126030624265,
-    "train": 0.05169112954690491
+    "dev": 0.028268551236749116,
+    "train": 0.052967453733248245
   },
   "calls_dev": {
     "answer_calls_both_models_if_run": 14498,
@@ -15,6 +15,10 @@
     "turns": 992
   },
   "checks": {
+    "aspect plausible for the concept, standing only, at most one modifier": {
+      "errors": [],
+      "pass": true
+    },
     "byte-identical regeneration + MANIFEST": {
       "errors": [],
       "pass": true
@@ -39,16 +43,17 @@
   "distributions": {
     "aspect": {
       "dev": {
-        "general": 775,
-        "price": 28,
-        "quality": 23,
-        "timing": 23
+        "general": 774,
+        "place": 4,
+        "price": 13,
+        "quality": 7,
+        "timing": 51
       },
       "train": {
-        "general": 1479,
-        "price": 31,
-        "quality": 23,
-        "timing": 34
+        "general": 1454,
+        "price": 13,
+        "quality": 21,
+        "timing": 79
       }
     },
     "case type": {
@@ -75,18 +80,18 @@
     },
     "context": {
       "dev": {
-        "any": 618,
-        "home": 56,
-        "social": 54,
-        "travel": 67,
-        "work": 54
+        "any": 616,
+        "home": 67,
+        "social": 49,
+        "travel": 68,
+        "work": 49
       },
       "train": {
-        "any": 1126,
-        "home": 99,
-        "social": 120,
-        "travel": 104,
-        "work": 118
+        "any": 1124,
+        "home": 102,
+        "social": 125,
+        "travel": 100,
+        "work": 116
       }
     },
     "distractor kind (cases)": {
@@ -102,73 +107,73 @@
     "domain (statements)": {
       "dev": {
         "books": 89,
-        "dating": 96,
-        "family_relations": 88,
-        "finance": 75,
-        "food": 113,
-        "home_decoration": 65,
-        "legal": 6,
+        "dating": 94,
+        "family_relations": 86,
+        "finance": 78,
+        "food": 119,
+        "home_decoration": 80,
+        "legal": 8,
         "medical": 4,
-        "movies": 89,
-        "music": 59,
-        "study": 58,
-        "therapy": 10,
-        "travel": 97
+        "movies": 85,
+        "music": 54,
+        "study": 51,
+        "therapy": 12,
+        "travel": 89
       },
       "train": {
-        "books": 154,
-        "dating": 94,
-        "family_relations": 152,
-        "finance": 152,
-        "food": 128,
-        "home_decoration": 142,
-        "legal": 19,
-        "medical": 21,
-        "movies": 180,
-        "music": 161,
+        "books": 159,
+        "dating": 97,
+        "family_relations": 151,
+        "finance": 149,
+        "food": 127,
+        "home_decoration": 133,
+        "legal": 18,
+        "medical": 27,
+        "movies": 178,
+        "music": 162,
         "study": 148,
-        "therapy": 41,
-        "travel": 175
+        "therapy": 38,
+        "travel": 180
       }
     },
     "holder": {
       "dev": {
-        "child": 52,
-        "colleague": 51,
-        "friend": 53,
-        "parent": 45,
+        "child": 53,
+        "colleague": 39,
+        "friend": 55,
+        "parent": 38,
         "partner": 48,
-        "self": 600
+        "self": 616
       },
       "train": {
-        "child": 111,
-        "colleague": 88,
-        "friend": 111,
-        "parent": 111,
-        "partner": 106,
-        "self": 1040
+        "child": 106,
+        "colleague": 80,
+        "friend": 107,
+        "parent": 110,
+        "partner": 104,
+        "self": 1060
       }
     },
     "intent": {
       "dev": {
-        "past": 142,
-        "plan": 150,
-        "standing": 557
+        "past": 132,
+        "plan": 154,
+        "standing": 563
       },
       "train": {
-        "past": 254,
-        "plan": 247,
-        "standing": 1066
+        "past": 249,
+        "plan": 250,
+        "standing": 1068
       }
     },
     "polarity": {
       "dev": {
-        "dislikes": 438,
-        "likes": 411
+        "dislikes": 439,
+        "likes": 410
       },
       "train": {
-        "dislikes": 778,
-        "likes": 789
+        "dislikes": 771,
+        "likes": 796
       }
     },
     "probe case type": {
@@ -207,14 +212,14 @@
     },
     "probe intent": {
       "dev": {
-        "past": 112,
-        "plan": 114,
-        "standing": 433
+        "past": 105,
+        "plan": 117,
+        "standing": 437
       },
       "train": {
-        "past": 205,
+        "past": 201,
         "plan": 207,
-        "standing": 813
+        "standing": 817
       }
     },
     "probe superseded values": {
@@ -235,8 +240,8 @@
         "yes": 306
       },
       "train": {
-        "no": 650,
-        "yes": 575
+        "no": 665,
+        "yes": 560
       }
     },
     "statement revision_type": {
@@ -246,8 +251,8 @@
         "distractor": 37,
         "intent_shift": 41,
         "narrower_exception": 41,
-        "rephrasing": 66,
-        "reversal": 66,
+        "rephrasing": 65,
+        "reversal": 67,
         "single": 187,
         "strength_change": 58
       },
@@ -257,36 +262,36 @@
         "distractor": 70,
         "intent_shift": 72,
         "narrower_exception": 72,
-        "rephrasing": 106,
-        "reversal": 126,
+        "rephrasing": 108,
+        "reversal": 125,
         "single": 342,
-        "strength_change": 110
+        "strength_change": 109
       }
     },
     "strength": {
       "dev": {
         "0.4": 276,
-        "0.7": 297,
-        "1.0": 276
+        "0.7": 296,
+        "1.0": 277
       },
       "train": {
-        "0.4": 544,
-        "0.7": 507,
-        "1.0": 516
+        "0.4": 530,
+        "0.7": 508,
+        "1.0": 529
       }
     }
   },
   "label_share": {
     "dev": {
-      "probes": 0.20182094081942337,
-      "statements": 0.15547703180212014,
-      "statements_n": 132,
+      "probes": 0.19119878603945373,
+      "statements": 0.16372202591283863,
+      "statements_n": 139,
       "statements_of": 849
     },
     "train": {
-      "probes": 0.25142857142857145,
-      "statements": 0.25781748564135293,
-      "statements_n": 404,
+      "probes": 0.2620408163265306,
+      "statements": 0.2527121888959796,
+      "statements_n": 396,
       "statements_of": 1567
     }
   },
@@ -305,15 +310,15 @@
         41
       ],
       "rephrasing": [
-        66,
-        66
+        65,
+        65
       ],
       "reversal": [
-        33,
-        66
+        34,
+        67
       ],
       "strength_change": [
-        28,
+        27,
         58
       ]
     },
@@ -323,7 +328,7 @@
         85
       ],
       "distractor (holder)": [
-        17,
+        18,
         40
       ],
       "intent_shift": [
@@ -331,16 +336,16 @@
         72
       ],
       "rephrasing": [
-        106,
-        106
+        108,
+        108
       ],
       "reversal": [
         64,
-        126
+        125
       ],
       "strength_change": [
-        53,
-        110
+        52,
+        109
       ]
     }
   },
@@ -356,14 +361,14 @@
   },
   "rules": {
     "dev": {
-      "aspect-plausible": 13,
-      "context-domain": 119,
-      "one-modifier": 11
+      "aspect-plausible": 38,
+      "context-domain": 117,
+      "one-modifier": 17
     },
     "train": {
-      "aspect-plausible": 23,
-      "context-domain": 203,
-      "one-modifier": 27
+      "aspect-plausible": 60,
+      "context-domain": 188,
+      "one-modifier": 30
     }
   }
 }
