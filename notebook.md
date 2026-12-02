@@ -236,3 +236,33 @@ quoted from files under `results/`; the file is named next to each.
     recency term. The paper's ranker adds recency, with a half-life of 30 days and a floor of 0.15
     (card §3, App. A). That would favour the newer of two matching facts.
   - Nothing is changed.
+
+## 2026-12-02: F4 part A: ontology v0, shapes, store, competency questions (no model calls)
+
+These decisions were made while building part A. They await Harsh's sign-off.
+
+- **Domains.** The top-level domains are PersonaMem's 13 topic values, read from
+  `results/personamem_inspection.md`. A test checks them against `questions_32k.csv`.
+  - Legal, medical and therapy are advice topics rather than tastes, so their subtrees are thin
+    (4, 5 and 7 concepts).
+  - The food and home-decoration topics have only 2 and 3 questions, but they are kept because
+    PrefRev will need them.
+- **Concepts.** There are 96, hand-curated, with no outside taxonomy.
+  - Only `skos:broader` is stated; `skos:narrower` is left implicit as its inverse.
+  - "omakase" is an altLabel of sushi, so the D-intent example lands on one concept.
+- **Namespace.** It is `http://example.org/prefrev/`, because we own no domain. It can be renamed
+  before release.
+- **Inheritance.** A category preference gives its members an inferred stance with confidence
+  strength × 0.5 per level (`store.INHERIT_DECAY`).
+  - The 0.5 is a v0 constant and is not validated.
+  - It applies to likes as well as dislikes, symmetrically. The spec named only "probably dislikes".
+- **Most specific wins.** "Most specific" is ordered by fewest concept levels up, then nearest
+  context, then a specific aspect over `general`, then latest.
+  - Aspect `general` acts as the fallback for a specific aspect, just as context `any` does for a
+    specific context.
+- **Validation.** SHACL runs on every add, against a copy of the whole store graph. This is fine at
+  v0 sizes, but the cost grows with the store; batch validation may be needed for PrefRev runs.
+- **Out-of-order adds.** An add that would close a preference before that preference started is
+  rejected by SHACL. Callers must add in time order per key.
+- **Competency-question example.** It is built in `tests/test_competency.py` through `Store.add`,
+  not stored as a .ttl fixture, so it cannot drift from the store's own output.
