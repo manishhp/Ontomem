@@ -38,10 +38,11 @@ def test_as_of(s):
 
 
 def test_different_intent_does_not_supersede(s):
-    """D-intent: "I want to try omakase" must not retire "I love sushi"."""
+    """D-intent: "I want to eat more sushi this year" must not retire "I love sushi"."""
     s.add(like(o.PRC.sushi, D(1, 1)), "I love sushi.", "t1")
-    s.add(like(o.PRC.sushi, D(2, 1), intent=o.INT.plan), "I want to try omakase.", "t2")
-    assert len(s.active()) == 2
+    s.add(like(o.PRC.sushi, D(2, 1), intent=o.INT.past), "I tried the new sushi bar and loved it.", "t2")
+    s.add(like(o.PRC.sushi, D(3, 1), intent=o.INT.plan), "I want to eat more sushi this year.", "t3")
+    assert len(s.active()) == 3
 
 
 def test_different_holder_context_aspect_do_not_supersede(s):

@@ -23,7 +23,7 @@ The holder is the user (`hld:self`), the intent `standing`, the aspect `general`
 | s3 | 2024-02-01 | "Ramen is too salty for me." | ramen, dislikes |
 | s4 | 2024-03-05 | "I've gone off horror films." | horror films, dislikes (supersedes s1) |
 | s5 | 2024-03-20 | "Last year I watched loads of documentaries and loved them." | documentaries, likes, intent past |
-| s6 | 2024-04-01 | "I want to try omakase." | sushi, likes, intent plan |
+| s6 | 2024-04-01 | "I want to eat more sushi this year." | sushi, likes, intent plan |
 | s7 | 2024-04-02 | "I can't stand the coffee at work." | coffee, dislikes, context work |
 | s8 | 2024-04-03 | "My partner loves jazz." | jazz, likes, holder partner |
 | s9 | 2024-04-04 | "I enjoy hiking but I hate hotels." | hiking, likes; hotels, dislikes (one sentence, two preferences) |
@@ -58,7 +58,7 @@ SELECT ?concept WHERE {
 }
 ```
 
-Expected: japanese cuisine. The omakase wish is a plan, not a standing taste, so it is not included.
+Expected: japanese cuisine. Wanting to eat more sushi is a plan, not a standing taste, so it is not included.
 
 ## CQ2. What did the user prefer about concept C at date T?
 
@@ -149,7 +149,7 @@ SELECT ?concept ?polarity WHERE {
 }
 ```
 
-Expected: sushi (likes; from "I want to try omakase").
+Expected: sushi (likes; from "I want to eat more sushi this year").
 
 ## CQ7. What does the user dislike in context X?
 
@@ -208,5 +208,5 @@ SELECT ?concept WHERE {
 }
 ```
 
-Expected: food, italian cuisine, pizza, pasta, spicy food, drinks and wine. Japanese cuisine,
-ramen, sushi and coffee have preferences.
+Expected: food, italian cuisine, pizza, pasta, spicy food, drinks, wine and omakase. Japanese
+cuisine, ramen, sushi and coffee have preferences.

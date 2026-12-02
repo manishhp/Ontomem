@@ -16,9 +16,10 @@ def test_files_parse_and_concept_count():
     assert 60 <= len(o.concepts()) <= 100
 
 
-def test_tree_depth_two_to_three_levels():
-    depths = [len(o.ancestors(c)) for c in o.concepts()]
-    assert max(depths) == 3
+def test_tree_depth():
+    depths = {c: len(o.ancestors(c)) for c in o.concepts()}
+    assert max(depths.values()) == 4
+    assert [c for c, d in depths.items() if d == 4] == [o.PRC.omakase]  # the only 4th level
     tops = set(o.ontology().subjects(SKOS.topConceptOf, o.SCHEME))
     assert {c for c in o.concepts() if len(o.ancestors(c)) == 1} == tops
     # every top concept has something under it

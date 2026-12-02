@@ -29,7 +29,7 @@ EXAMPLE = [  # (source id, sentence, preferences): the table in the doc, in orde
     ("s4", "I've gone off horror films.", [P(o.PRC.horror_films, 2024, 3, 5, polarity=o.POL.dislikes)]),
     ("s5", "Last year I watched loads of documentaries and loved them.",
      [P(o.PRC.documentaries, 2024, 3, 20, intent=o.INT.past)]),
-    ("s6", "I want to try omakase.", [P(o.PRC.sushi, 2024, 4, 1, intent=o.INT.plan)]),
+    ("s6", "I want to eat more sushi this year.", [P(o.PRC.sushi, 2024, 4, 1, intent=o.INT.plan)]),
     ("s7", "I can't stand the coffee at work.", [P(o.PRC.coffee, 2024, 4, 2, polarity=o.POL.dislikes,
                                                    context=o.CTX.work)]),
     ("s8", "My partner loves jazz.", [P(o.PRC.jazz, 2024, 4, 3, holder=o.HLD.partner)]),
@@ -100,5 +100,5 @@ def test_cq9_provenance(store):
 
 
 def test_cq10_coverage_gaps(store):
-    names = ["food", "italian_cuisine", "pizza", "pasta", "spicy_food", "drinks", "wine"]
+    names = ["food", "italian_cuisine", "pizza", "pasta", "spicy_food", "drinks", "wine", "omakase"]
     assert set(run(store, "CQ10")) == {(str(o.PRC[n]),) for n in names}
