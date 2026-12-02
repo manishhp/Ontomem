@@ -61,10 +61,14 @@ class Lexicon:
     def smalltalk(self, split: str) -> list[str]:
         return list(self.raw["smalltalk"][split])
 
-    def plausible(self, domain: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
-        """(contexts, aspects) allowed in the domain, each including "any" / "general"."""
+    def plausible(self, domain: str, concept: str | None = None) -> tuple[tuple[str, ...], tuple[str, ...]]:
+        """(contexts, aspects) allowed in the domain, each including "any" / "general". With a concept,
+        the place aspect is added when the concept has venues (place_concepts)."""
         p = self.raw["plausible"][domain]
-        return ("any", *p["contexts"]), ("general", *p["aspects"])
+        aspects = ("general", *p["aspects"])
+        if concept is not None and concept in self.raw.get("place_concepts", []) and p["aspects"]:
+            aspects += ("place",)
+        return ("any", *p["contexts"]), aspects
 
     def distractors(self, split: str) -> list[tuple[str, str, str, str]]:
         return [(*d["anchor"], *d["other"]) for d in self.raw.get("distractor", []) if d["split"] == split]
@@ -129,10 +133,7 @@ def check(raw: dict, templates: list[Template]) -> list[str]:
     owner: dict[str, tuple[str, str]] = {}
     for c, pools in concepts.items():
         pref, alts = lab.get(c, ("", frozenset()))
-        excluded = set(pools.get("not_synonyms", []))
-        if excluded - set(alts):
-            errs.append(f"{c}: not_synonyms {sorted(excluded - set(alts))} are not altLabels")
-        own_labels = {pref, *alts} - excluded
+        own_labels = {pref, *alts}
         for s in SPLITS:
             ps = pools.get(s, [])
             if len(ps) != len(set(ps)):
@@ -143,8 +144,8 @@ def check(raw: dict, templates: list[Template]) -> list[str]:
                 if p in owner and owner[p] != (c, s):
                     errs.append(f"phrase {p!r} in {owner[p]} and {(c, s)}")
                 owner.setdefault(p, (c, s))
-                if p in excluded:
-                    errs.append(f"{c}/{s}: {p!r} is listed in not_synonyms")
+                if p.startswith(("a ", "an ")):
+                    errs.append(f"{c}/{s}: {p!r} starts with an article (name the concept, not one item)")
                 if p in all_labels() and p not in own_labels:
                     errs.append(f"{c}/{s}: {p!r} is another concept's label")
             n_lab = sum(p in own_labels for p in ps)
@@ -189,6 +190,8 @@ def check(raw: dict, templates: list[Template]) -> list[str]:
             continue
         if ac == oc or o.PRC[ac] in o.up(o.PRC[oc]) or o.PRC[oc] in o.up(o.PRC[ac]):
             errs.append(f"distractor {d}: same concept or ancestor/descendant")
+        if ap.startswith(("a ", "an ")) or op.startswith(("a ", "an ")):
+            errs.append(f"distractor {d}: phrase starts with an article")
         if not shared_words(ap, op):
             errs.append(f"distractor {d}: phrases share no whole word")
         for c, p in ((ac, ap), (oc, op)):
@@ -209,7 +212,11 @@ def check(raw: dict, templates: list[Template]) -> list[str]:
     pl = raw.get("plausible", {})
     if set(pl) != doms:
         errs.append(f"plausible: domains {sorted(set(pl) ^ doms)} missing or unknown")
+    if set(raw.get("place_concepts", [])) - set(concepts):
+        errs.append("place_concepts: unknown or container concepts")
     for dname, v in pl.items():
+        if "place" in v.get("aspects", []):
+            errs.append(f"plausible.{dname}: place is set per concept (place_concepts), not per domain")
         if set(v.get("contexts", [])) - set(CONTEXTS):
             errs.append(f"plausible.{dname}: unknown contexts")
         if set(v.get("aspects", [])) - set(ASPECTS):

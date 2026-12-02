@@ -194,11 +194,11 @@ class _User:
     def _slot(self, concept, *, aspect_general=False, also_domain=None) -> tuple[Slot, list[str]]:
         """Draw holder, intent, aspect and context; implausible draws are redrawn (rules record which).
 
-        Rules: aspect-domain (aspect not plausible in the domain), context-domain (context not
+        Rules: aspect-plausible (aspect not plausible in the domain, or place for a concept without venues), context-domain (context not
         plausible in the domain, or in also_domain for a concept distractor), one-modifier (an aspect
         and a context drawn together: the context becomes "any", so a sentence has one modifier)."""
         dom = self.dom[concept]
-        ok_ctx, ok_asp = self.lex.plausible(dom)
+        ok_ctx, ok_asp = self.lex.plausible(dom, concept)
         if also_domain:
             ok_ctx = tuple(x for x in ok_ctx if x in self.lex.plausible(also_domain)[0])
         holder, intent = self._holder(), self._intent()
@@ -206,7 +206,7 @@ class _User:
         if not aspect_general and intent == "standing" and dom in ASPECT_DOMAINS:
             aspect = self._w(ASPECTS, ASPECT_W)
             if aspect not in ok_asp:
-                rules.append("aspect-domain")
+                rules.append("aspect-plausible")
                 aspect = self._w(ok_asp, [ASPECT_W[ASPECTS.index(a)] for a in ok_asp])
         context = self._w(CONTEXTS, CONTEXT_W)
         if context not in ok_ctx:
