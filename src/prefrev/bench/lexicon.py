@@ -22,6 +22,10 @@ SPLITS = ("train", "dev", "test")
 INTENTS = ("standing", "past", "plan")
 POLARITIES = ("likes", "dislikes")
 MIN_EXTRAS = 3
+MIN_PAIRS = 20
+CONTEXTS = ("home", "work", "travel", "social")          # besides "any", always allowed
+ASPECTS = ("price", "quality", "timing", "place")       # besides "general", always allowed
+STOPWORDS = frozenset("a an the of with my and on in to for at by from".split())
 
 
 @dataclass(frozen=True)
@@ -57,6 +61,11 @@ class Lexicon:
     def smalltalk(self, split: str) -> list[str]:
         return list(self.raw["smalltalk"][split])
 
+    def plausible(self, domain: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+        """(contexts, aspects) allowed in the domain, each including "any" / "general"."""
+        p = self.raw["plausible"][domain]
+        return ("any", *p["contexts"]), ("general", *p["aspects"])
+
     def distractors(self, split: str) -> list[tuple[str, str, str, str]]:
         return [(*d["anchor"], *d["other"]) for d in self.raw.get("distractor", []) if d["split"] == split]
 
@@ -89,9 +98,9 @@ def tokens(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", text.lower())
 
 
-def shares_word(a: str, b: str) -> bool:
-    """A common token, or two tokens with a common prefix of at least 5 letters (candles/candlelit)."""
-    return any(x == y or (len(x) >= 5 and len(y) >= 5 and x[:5] == y[:5]) for x in tokens(a) for y in tokens(b))
+def shared_words(a: str, b: str) -> set[str]:
+    """Whole words (not stopwords) the two phrases have in common."""
+    return (set(tokens(a)) & set(tokens(b))) - STOPWORDS
 
 
 def _read(lex_path: Path, tpl_path: Path) -> tuple[dict, list[Template], dict[str, str]]:
@@ -120,7 +129,10 @@ def check(raw: dict, templates: list[Template]) -> list[str]:
     owner: dict[str, tuple[str, str]] = {}
     for c, pools in concepts.items():
         pref, alts = lab.get(c, ("", frozenset()))
-        own_labels = {pref, *alts}
+        excluded = set(pools.get("not_synonyms", []))
+        if excluded - set(alts):
+            errs.append(f"{c}: not_synonyms {sorted(excluded - set(alts))} are not altLabels")
+        own_labels = {pref, *alts} - excluded
         for s in SPLITS:
             ps = pools.get(s, [])
             if len(ps) != len(set(ps)):
@@ -131,6 +143,8 @@ def check(raw: dict, templates: list[Template]) -> list[str]:
                 if p in owner and owner[p] != (c, s):
                     errs.append(f"phrase {p!r} in {owner[p]} and {(c, s)}")
                 owner.setdefault(p, (c, s))
+                if p in excluded:
+                    errs.append(f"{c}/{s}: {p!r} is listed in not_synonyms")
                 if p in all_labels() and p not in own_labels:
                     errs.append(f"{c}/{s}: {p!r} is another concept's label")
             n_lab = sum(p in own_labels for p in ps)
@@ -165,19 +179,41 @@ def check(raw: dict, templates: list[Template]) -> list[str]:
                 errs.append(f"smalltalk {p!r} in {st_seen[p]} and {s}")
             st_seen[p] = s
 
-    # distractor pairs
+    # distractor pairs: own wording, disjoint across splits, a shared whole word, unrelated concepts
+    pair_seen: dict[str, tuple[str, str]] = {}
     for d in raw.get("distractor", []):
         s = d["split"]
-        for c, p in (d["anchor"], d["other"]):
-            if p not in concepts.get(c, {}).get(s, []):
-                errs.append(f"distractor {d}: {p!r} not in {c}/{s}")
-        if d["anchor"][0] == d["other"][0]:
-            errs.append(f"distractor {d}: same concept")
-        if not shares_word(d["anchor"][1], d["other"][1]):
-            errs.append(f"distractor {d}: phrases share no word")
+        (ac, ap), (oc, op) = d["anchor"], d["other"]
+        if ac not in concepts or oc not in concepts:
+            errs.append(f"distractor {d}: concept not stateable")
+            continue
+        if ac == oc or o.PRC[ac] in o.up(o.PRC[oc]) or o.PRC[oc] in o.up(o.PRC[ac]):
+            errs.append(f"distractor {d}: same concept or ancestor/descendant")
+        if not shared_words(ap, op):
+            errs.append(f"distractor {d}: phrases share no whole word")
+        for c, p in ((ac, ap), (oc, op)):
+            if p in pair_seen and pair_seen[p] != (c, s):
+                errs.append(f"distractor phrase {p!r} in {pair_seen[p]} and {(c, s)}")
+            pair_seen.setdefault(p, (c, s))
+            if p in owner and owner[p] != (c, s):
+                errs.append(f"distractor phrase {p!r} ({c}/{s}) is a pool phrase of {owner[p]}")
+            if p in all_labels() and p not in {lab[c][0], *lab[c][1]}:
+                errs.append(f"distractor phrase {p!r} is another concept's label")
     for s in SPLITS:
-        if sum(d["split"] == s for d in raw.get("distractor", [])) < 4:
-            errs.append(f"distractor/{s}: fewer than 4 pairs")
+        n = sum(d["split"] == s for d in raw.get("distractor", []))
+        if n < MIN_PAIRS:
+            errs.append(f"distractor/{s}: {n} pairs < {MIN_PAIRS}")
+
+    # plausible contexts / aspects per domain
+    doms = {local(t) for c in concepts for t in o.tops(o.PRC[c])}
+    pl = raw.get("plausible", {})
+    if set(pl) != doms:
+        errs.append(f"plausible: domains {sorted(set(pl) ^ doms)} missing or unknown")
+    for dname, v in pl.items():
+        if set(v.get("contexts", [])) - set(CONTEXTS):
+            errs.append(f"plausible.{dname}: unknown contexts")
+        if set(v.get("aspects", [])) - set(ASPECTS):
+            errs.append(f"plausible.{dname}: unknown aspects")
 
     # templates
     ids, text_split = set(), {}
