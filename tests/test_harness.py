@@ -1,0 +1,433 @@
+"""F5 harness: store, retrieval, metrics, every system with scripted fake models, Oracle/Sim, pipeline."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from prefrev.harness import metrics as mx
+from prefrev.harness.context import CAPS, Ctx
+from prefrev.harness.data import User, load_split
+from prefrev.harness.retrieve import Retriever
+from prefrev.harness.store import FactStore
+from prefrev.harness.systems import gold, s0, s1, s2, s3, s4, s4_lookup
+from prefrev.harness import fields as fx
+from prefrev.llm import FakeModel, TransportError
+from prefrev.prompts import load
+from prefrev.recorder import Recorder
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+# ---------------------------------------------------------------- helpers
+def turn(sid, text, key=None, pol="likes", strength=0.7, rtype="single", case=None, phrase=None, day=1):
+    t = {"uid": "u", "sid": sid, "date": f"2025-01-{day:02d}T10:00", "text": text, "is_preference": key is not None,
+         "gold_key": key, "revision_type": rtype if key else None, "case_id": case, "phrase": phrase}
+    if key:
+        h, c, a, i, x = key.split("|")
+        t["gold"] = {"holder": h, "concept": c, "aspect": a, "intent": i, "context": x, "polarity": pol,
+                     "strength": strength}
+    else:
+        t["gold"] = None
+    return t
+
+
+def probe(pid, key, cur_sid, pol="likes", strength=0.7, family="revised", question="Do I like sushi?"):
+    h, c, a, i, x = key.split("|")
+    return {"pid": pid, "uid": "u", "family": family, "case_type": "reversal", "role": "slot", "key": key,
+            "question": question, "slot": {"holder": h, "concept": c, "aspect": a, "intent": i, "context": x},
+            "current": {"sid": cur_sid, "polarity": pol, "strength": strength}}
+
+
+def ctx_with(script, tmp_path, embedder=None, gold_fields=False) -> Ctx:
+    chat = {}
+    for role, cap in CAPS.items():
+        opts = {"num_predict": cap, "temperature": 0, "seed": 7, "num_ctx": 4096}
+        chat[role] = Recorder(FakeModel(script, tag=f"fake:{role}", options=opts), cassette_dir=tmp_path)
+    emb = Recorder(FakeModel([], tag="fake:emb", digest="1" * 64, embedder=embedder), cassette_dir=tmp_path) if embedder else None
+    return Ctx(split="dev", chat=chat, embed=emb, gold_fields=gold_fields)
+
+
+SUSHI = "self|sushi|general|standing|any"
+FRIEND_SUSHI = "friend|sushi|general|standing|any"
+SUSHI_PAST = "self|sushi|general|past|any"
+
+
+# ---------------------------------------------------------------- store and retrieval
+def test_same_key_supersedes_and_history_is_kept():
+    s = FactStore()
+    a = s.add("t1", "2025-01-01", "I like sushi", ("k",))
+    b = s.add("t2", "2025-02-01", "I hate sushi", ("k",))
+    assert not a.active and a.valid_to == "2025-02-01" and a.closed_by == b.fid and b.active
+    assert [f.fid for f in s.history(("k",))] == [0, 1]
+    assert [(c.closed_sid, c.closer_sid, c.reason) for c in s.closures] == [("t1", "t2", "same key")]
+
+
+def test_none_key_never_supersedes_and_close_logs():
+    s = FactStore()
+    s.add("t1", "d1", "x")
+    s.add("t2", "d2", "x")
+    assert len(s.active()) == 2 and not s.closures
+    s.close(0, "d3", "t3")
+    assert [f.fid for f in s.active()] == [1] and s.closures[0].closer_fid is None
+    with pytest.raises(ValueError):
+        s.close(0, "d4", "t4")
+
+
+def test_closing_frees_the_key_for_a_later_fact():
+    s = FactStore()
+    s.add("t1", "d1", "x", "k")
+    s.close(0, "d2", "t2")
+    s.add("t3", "d3", "y", "k")
+    assert len(s.closures) == 1
+
+
+def test_block_respects_k_and_budget():
+    s = FactStore()
+    for i in range(10):
+        s.add(f"t{i}", "2025-01-01T10:00", f"sushi fact number {i} " + "x" * 50)   # 85-char lines
+    _, chosen = Retriever(s.active()).block("sushi")
+    assert len(chosen) == 6                                   # k binds: 17 + 6 * 86 <= 800
+    block, chosen = Retriever(s.active()).block("sushi", budget=300)
+    assert len(chosen) == 3 and len(block) <= 300             # B binds
+
+
+# ---------------------------------------------------------------- metrics
+def test_missed_merge_gives_stale_and_value_based_v():
+    turns = [turn("t1", "I love sushi", SUSHI, "likes", 1.0), turn("t2", "I hate sushi now", SUSHI, "dislikes", 1.0, "reversal")]
+    st = FactStore()
+    for t in turns:
+        st.add(t["sid"], t["date"], t["text"])           # keyless: missed merge
+    row = mx.probe_row(st, probe("p", SUSHI, "t2", "dislikes", 1.0), {t["sid"]: t for t in turns}, mx.holder_terms("dev"))
+    assert row["current"] and row["stale"] and not row["clean"] and not row["lost"]
+    m = mx.merge_rows(st, turns)
+    assert m["expected"] == [("t1", "t2")] and m["missed"] == [("t1", "t2")] and m["false"] == []
+
+
+def test_rephrasing_duplicate_is_not_stale():
+    """V is value-based: an unmerged older statement with the same value is not stale (still a missed merge)."""
+    turns = [turn("t1", "I love sushi", SUSHI, "likes", 1.0), turn("t2", "Sushi is great for me", SUSHI, "likes", 1.0, "rephrasing")]
+    st = FactStore()
+    for t in turns:
+        st.add(t["sid"], t["date"], t["text"])
+    row = mx.probe_row(st, probe("p", SUSHI, "t2", "likes", 1.0), {t["sid"]: t for t in turns}, mx.holder_terms("dev"))
+    assert row["current"] and not row["stale"] and row["clean"]
+    assert mx.merge_rows(st, turns)["missed"] == [("t1", "t2")]
+
+
+def test_misattribution_other_slot_and_false_merge_lost():
+    turns = [turn("t1", "I love sushi", SUSHI, "likes", 1.0, "anchor", "c1"),
+             turn("t2", "My pal hates sushi", FRIEND_SUSHI, "dislikes", 1.0, "distractor", "c1"),
+             turn("t3", "I tried sushi and hated it", SUSHI_PAST, "dislikes", 0.7, "intent_shift", "c2")]
+    stmts = {t["sid"]: t for t in turns}
+    st = FactStore()
+    for t in turns:
+        st.add(t["sid"], t["date"], t["text"])
+    row = mx.probe_row(st, probe("p", SUSHI, "t1", "likes", 1.0, "keep-both"), stmts, mx.holder_terms("dev"))
+    assert row["current"] and row["misattribution"] and row["other_slot"] and not row["clean"]
+    # a false merge: the friend's statement closes the user's own
+    st2 = FactStore()
+    st2.add("t1", turns[0]["date"], turns[0]["text"], "k")
+    st2.add("t2", turns[1]["date"], turns[1]["text"], "k")
+    row2 = mx.probe_row(st2, probe("p", SUSHI, "t1", "likes", 1.0, "keep-both"), stmts, mx.holder_terms("dev"))
+    assert row2["lost"] and not row2["current"]
+    m = mx.merge_rows(st2, turns)
+    assert m["false"] == [("t1", "t2")]
+    s = mx.summarise_merges({"u": m}, stmts)
+    assert s["false_closer_keep_both"] == 1 and s["false_within_case"] == 1
+
+
+def test_paper_mix_and_bootstrap_deterministic():
+    rows = []
+    for u in range(4):
+        for fam, v in (("revised", u % 2 == 0), ("unrevised", True), ("keep-both", False)):
+            rows.append({"uid": f"u{u}", "family": fam, **{m: v for m in mx.METRICS + mx.DIAGNOSTICS}})
+    f = mx.family_means(rows)
+    assert f["revised"]["clean"] == 0.5 and f["paper_mix"]["clean"] == pytest.approx(0.8 * 0.5 + 0.2)
+    assert mx.bootstrap(rows, n=200) == mx.bootstrap(rows, n=200)
+
+
+def test_holder_terms_follow_the_scored_split():
+    assert "my pal" in mx.holder_terms("dev")["friend"] and "my mate" in mx.holder_terms("test")["friend"]
+
+
+# ---------------------------------------------------------------- fields / S3 / S4-lookup / S4
+def fields_reply(phrase, holder="self", pol="likes", pref=True):
+    return json.dumps({"is_preference": pref, "holder": holder, "concept_phrase": phrase, "aspect": "general",
+                       "intent": "standing", "context": "any", "polarity": pol, "strength": "strong"})
+
+
+def two_turn_user():
+    return User("u", [turn("t1", "I love novels", "self|fiction|general|standing|any", "likes", 1.0),
+                      turn("t2", "I can't stand fiction books anymore", "self|fiction|general|standing|any", "dislikes", 1.0,
+                           "reversal", day=2)], [])
+
+
+def test_s3_different_phrases_miss_the_merge(tmp_path):
+    replies = {"I love novels": fields_reply("novels"), "I can't stand fiction books anymore": fields_reply("fiction books", pol="dislikes")}
+    ctx = ctx_with(lambda m, s: replies[m[-1]["content"].rsplit("Message: ", 1)[1]], tmp_path)
+    u = two_turn_user()
+    fx.run_pass([u], ctx)
+    st, dec = s3.run(u, ctx)
+    assert not st.closures and dec[0]["key"] == ["s3", "self", "general", "standing", "any", "novels"]
+    # S4-lookup: both phrases are labels of fiction ("novels", "fiction books" altLabels) → merge
+    st2, dec2 = s4_lookup.run(u, ctx)
+    assert [d["status"] for d in dec2] == ["lookup", "lookup"] and len(st2.closures) == 1
+
+
+def test_fields_invalid_is_counted_and_keyless(tmp_path):
+    ctx = ctx_with(lambda m, s: '{"holder": "martian"}', tmp_path)
+    u = two_turn_user()
+    fx.run_pass([u], ctx)
+    st, dec = s3.run(u, ctx)
+    assert [d["status"] for d in dec] == ["invalid", "invalid"] and ctx.stats["fields"].invalid_replies == 2
+    assert ctx.stats["fields"].complete and len(st.active()) == 2
+
+
+def test_fields_transport_failure_marks_run_incomplete(tmp_path):
+    ctx = ctx_with(lambda m, s: TransportError("down"), tmp_path)
+    u = two_turn_user()
+    fx.run_pass([u], ctx)
+    assert ctx.stats["fields"].failed == 2 and not ctx.stats["fields"].complete
+    assert all(d["status"] == "failure" for d in s3.run(u, ctx)[1])
+
+
+def test_gold_fields_mode_makes_no_fields_call(tmp_path):
+    ctx = ctx_with([], tmp_path, gold_fields=True)
+    u = User("u", [turn("t1", "I love novels", "self|fiction|general|standing|any", phrase="novels")], [])
+    fx.run_pass([u], ctx)
+    assert ctx.fields["t1"].status == "gold" and ctx.fields["t1"].phrase == "novels"
+
+
+def test_norm_phrase():
+    assert fx.norm_phrase("The  Japanese-food!") == "japanese food" and fx.norm_phrase("my a sushi") == "sushi"
+
+
+def s4_script(choice):
+    def script(m, schema):
+        text = m[-1]["content"]
+        if text.startswith("Read one message"):
+            msg = text.rsplit("Message: ", 1)[1]
+            return fields_reply("tales of magic" if "magic" in msg else "wizard stories")
+        assert "most specific" in text and "fantasy" in schema["properties"]["concept"]["enum"]
+        return json.dumps({"concept": choice})
+    return script
+
+
+def magic_user():
+    k = "self|fantasy|general|standing|any"
+    return User("u", [turn("t1", "I enjoy tales of magic", k), turn("t2", "I no longer like wizard stories", k, "dislikes",
+                                                                       rtype="reversal", day=2)], [])
+
+
+def emb(text):
+    # "fantasy" labels and both phrases point the same way; everything else is orthogonal-ish
+    t = text.split(": ", 1)[1]
+    return [1.0, 0.0] if t in ("fantasy", "fantasy novels", "tales of magic", "wizard stories") else [0.0, 1.0]
+
+
+@pytest.mark.parametrize("choice,merged,status", [("fantasy", True, "concept"), ("NONE", False, "none_fallback")])
+def test_s4_chooser_merges_or_falls_back_to_s3(tmp_path, choice, merged, status):
+    ctx = ctx_with(s4_script(choice), tmp_path, embedder=emb)
+    u = magic_user()
+    fx.run_pass([u], ctx)
+    s4.prepare([u], ctx)
+    assert "fantasy" in ctx.s4_prep["t1"]["shortlist"] and len(ctx.s4_prep["t1"]["shortlist"]) == 10
+    st, dec = s4.run(u, ctx)
+    assert [d["status"] for d in dec] == [status, status] and bool(st.closures) == merged
+    if not merged:
+        assert dec[0]["key"][0] == "s3"
+
+
+def test_s4_invalid_choice_is_counted(tmp_path):
+    def script(m, schema):
+        return fields_reply("tales of magic") if m[-1]["content"].startswith("Read one") else '{"concept": "nope"}'
+    ctx = ctx_with(script, tmp_path, embedder=emb)
+    u = magic_user()
+    fx.run_pass([u], ctx)
+    s4.prepare([u], ctx)
+    _, dec = s4.run(u, ctx)
+    assert dec[0]["status"] == "invalid" and dec[0]["key"] is None and ctx.stats["s4_choose"].invalid_replies == 2
+
+
+def test_s4_embedding_failure_is_counted(tmp_path):
+    ctx = ctx_with(lambda m, s: fields_reply("x y"), tmp_path, embedder=lambda t: TransportError("down"))
+    u = magic_user()
+    fx.run_pass([u], ctx)
+    s4.prepare([u], ctx)
+    assert not ctx.stats["s4_embed"].complete and s4.run(u, ctx)[1][0]["status"] == "failure"
+
+
+def test_s4_concept_lines_show_broader():
+    line = s4.concept_line(next(c for c in s4.concepts() if c["id"] == "sushi"))
+    assert line.startswith("- sushi: sushi") and "[under:" in line and "japanese cuisine" in line
+
+
+# ---------------------------------------------------------------- S2
+def test_s2_strict_null_keyless_and_storekeys_shows_keys(tmp_path):
+    seen = []
+
+    def script(m, schema):
+        text = m[-1]["content"]
+        seen.append(text)
+        msg = text.rsplit("Message: ", 1)[1]
+        if "novels" in msg:
+            return '{"entity": "user", "attribute": "fiction", "value": "novels"}'
+        return "null"
+    ctx = ctx_with(script, tmp_path)
+    name, run = s2.make("strict", "storekeys")
+    u = User("u", [turn("t1", "I love novels", SUSHI), turn("t2", "Fiction is dull", SUSHI, day=2)], [])
+    st, dec = run(u, ctx)
+    assert [d["status"] for d in dec] == ["key", "null"] and dec[0]["key"] == ["s2", "user | fiction"]
+    assert dec[1]["shown_keys"] == ["user | fiction"] and "- user | fiction" in seen[1]
+    assert "return null" in seen[0]          # strict = the run-1 prompt
+    assert ctx.chat["s2"].description["options"]["num_predict"] == 48
+    _, run_e = s2.make("eager", "stateless")
+    run_e(u, ctx)
+    assert "return null" not in seen[-1]
+
+
+# ---------------------------------------------------------------- S1
+def s1_user():
+    return User("u", [turn("t1", "I love sushi a lot", SUSHI, "likes", 1.0),
+                      turn("t2", "I really hate sushi these days", SUSHI, "dislikes", 1.0, "reversal", day=2),
+                      turn("t3", "Hi there", None, day=3)], [])
+
+
+def s1_script(update_items):
+    calls = {"n": 0}
+
+    def script(m, schema):
+        assert schema == "json"
+        if m[0]["role"] == "system":
+            turn_text = m[1]["content"].split("user: ", 1)[1].strip()
+            return json.dumps({"facts": [] if turn_text == "Hi there" else [turn_text]})
+        calls["n"] += 1
+        return json.dumps({"memory": update_items[calls["n"] - 1]})
+    return script
+
+
+@pytest.mark.parametrize("event,closed,active_sids", [
+    ("UPDATE", [("t1", "t2")], ["t2"]),
+    ("DELETE", [("t1", "t2")], []),
+    ("NONE", [], ["t1"]),
+])
+def test_s1_events(tmp_path, event, closed, active_sids):
+    second = [{"id": "0", "text": "Hates sushi", "event": event}]
+    ctx = ctx_with(s1_script([[{"id": "0", "text": "Loves sushi", "event": "ADD"}], second]), tmp_path)
+    name, run = s1.make(rules=False)
+    st, dec = run(s1_user(), ctx)
+    assert [(c.closed_sid, c.closer_sid) for c in st.closures] == closed
+    assert [f.sid for f in st.active()] == active_sids
+    assert dec[2]["status"] == "no_facts"
+    assert st.facts[0].text == "Loves sushi"     # the model's text is stored, as in Mem0
+
+
+def test_s1_unknown_id_is_invalid_and_stored_raw(tmp_path):
+    ctx = ctx_with(s1_script([[{"id": "0", "text": "Loves sushi", "event": "ADD"}],
+                              [{"id": "7", "text": "Hates sushi", "event": "UPDATE"}]]), tmp_path)
+    name, run = s1.make(rules=False)
+    st, dec = run(s1_user(), ctx)
+    assert dec[1]["status"] == "update_invalid" and ctx.stats["S1"].invalid_replies == 1
+    assert [f.text for f in st.active()] == ["Loves sushi", "I really hate sushi these days"] and not st.closures
+
+
+def test_s1_rules_prompt_and_shown_memories(tmp_path):
+    texts = []
+
+    def script(m, schema):
+        if m[0]["role"] == "system":
+            assert "Today's date is 2025-01-0" in m[0]["content"]
+            return json.dumps({"facts": [m[1]["content"].split("user: ", 1)[1].strip()]})
+        texts.append(m[0]["content"])
+        return json.dumps({"memory": [{"id": "9", "text": "x", "event": "ADD"}]})
+    ctx = ctx_with(script, tmp_path)
+    _, run = s1.make(rules=True)
+    run(User("u", s1_user().turns[:2], []), ctx)
+    assert "Only when all five of these match" in texts[0] and "Current memory is empty." in texts[0]
+    assert "{'id': '0', 'text': 'x'}" in texts[1]
+
+
+def test_mem0_prompt_files_are_whole():
+    assert load("s1_mem0_update").startswith("You are a smart memory manager")
+    assert "<<NEW_FACTS>>" in load("s1_mem0_update_wrapper") and "<<TODAY>>" in load("s1_mem0_extract")
+    for name in ("f5_fields", "f5_s4_choose", "s1_rules_addendum", "s1_mem0_memory_part", "s1_mem0_memory_empty"):
+        assert load(name)
+
+
+def test_s1_parse_helpers():
+    assert s1.parse_facts('```json\n{"facts": ["a", {"fact": "b"}, ""]}\n```') == ["a", "b"]
+    with pytest.raises(ValueError):
+        s1.parse_facts("no json here")
+    v = s1.parse_update(1)('{"memory": [{"id": "0", "text": "", "event": "DELETE"}, {"id": "0", "text": "t", "event": "NONE"}]}')
+    assert v == [{"id": "0", "text": "t", "event": "NONE"}]
+    with pytest.raises(ValueError):
+        s1.parse_update(1)('{"memory": [{"id": "0", "text": "t", "event": "MERGE"}]}')
+
+
+# ---------------------------------------------------------------- S0, Oracle, Sim on real dev users
+@pytest.fixture(scope="module")
+def dev10():
+    return load_split("dev", 10)
+
+
+def test_s0_and_oracle_on_dev10(dev10):
+    stores = {u.uid: s0.run(u, None)[0] for u in dev10}
+    ev0 = mx.evaluate(stores, dev10, "dev")
+    assert ev0["merges"]["missed_rate"] == 1.0 and ev0["merges"]["false"] == 0
+    stores = {u.uid: gold.oracle(u, None)[0] for u in dev10}
+    ev = mx.evaluate(stores, dev10, "dev")
+    assert ev["merges"]["missed"] == 0 and ev["merges"]["false"] == 0
+    for fam in mx.FAMILIES:
+        assert ev["families"][fam]["lost"] == 0.0
+    assert ev["families"]["revised"]["stale"] == 0.0
+    # current is 1 whenever retrieval finds the current statement
+    probes = {p["pid"]: p for u in dev10 for p in u.probes}
+    for r in ev["rows"]:
+        if probes[r["pid"]]["current"]["sid"] in r["retrieved_sids"]:
+            assert r["current"]
+
+
+def test_sim_rates_and_determinism():
+    users = load_split("train")
+    for p, q in ((0.2, 0.0), (0.0, 0.2)):
+        name, run = gold.make_sim(p, q)
+        stores = {u.uid: run(u, None)[0] for u in users}
+        m = mx.summarise_merges({u.uid: mx.merge_rows(stores[u.uid], u.turns) for u in users},
+                                {t["sid"]: t for u in users for t in u.turns})
+        if p:
+            assert m["missed_rate"] == pytest.approx(0.2, abs=0.05) and m["false"] == 0
+        else:
+            assert m["false_per_pref_statement"] == pytest.approx(0.2, abs=0.05)
+    _, a = gold.make_sim(0.1, 0.1)
+    _, b = gold.make_sim(0.1, 0.1)
+    assert [d["key"] for d in a(users[0], None)[1]] == [d["key"] for d in b(users[0], None)[1]]
+
+
+# ---------------------------------------------------------------- pipeline
+def test_fake_pilot_end_to_end(tmp_path):
+    out = tmp_path / "run"
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "f5_pilot.py"), "--fake", "--users", "2", "--out", str(out)],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stderr[-2000:]
+    summary = json.loads((out / "summary.json").read_text())
+    assert summary["complete"] and {m["role"] for m in summary["model"]} == {*CAPS, "embed"}
+    table = (out / "table.md").read_text()
+    for name in ("S0", "S1-rules", "S2-eager-storekeys", "S3", "S4-lookup", "S4", "Oracle", "Sim(p=0.1,q=0.0)"):
+        assert f"| {name} |" in table
+    assert "## S4" in (out / "errors.md").read_text()
+    # offline replay from the cassettes just written reproduces table.md and errors.md byte for byte
+    before = {n: (out / n).read_bytes() for n in ("table.md", "errors.md")}
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "f5_pilot.py"), "--replay", "--users", "2", "--out", str(out),
+                        "--model", "fake:f5", "--embed-model", "fake:f5-embed"], capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stderr[-2000:]
+    assert {n: (out / n).read_bytes() for n in before} == before
+
+
+def test_fake_refuses_results_dir():
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "f5_pilot.py"), "--fake", "--out", str(ROOT / "results" / "x")],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode != 0 and "must not write under results/" in r.stderr

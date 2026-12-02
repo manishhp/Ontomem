@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields
 
 test:
 	.venv/bin/pytest -q
@@ -30,3 +30,18 @@ prefrev:
 
 prefrev-validate:
 	$(PY) scripts/validate_prefrev.py
+
+# F5 pilot: systems S0–S4 on the shared harness, first 10 dev users, qwen2.5:7b (+ nomic-embed-text for S4).
+# Record mode: resumes from results/cassettes after an interruption.
+f5-pilot:
+	$(PY) scripts/f5_pilot.py --split dev --users 10 --model qwen2.5:7b
+
+f5-pilot-replay:
+	$(PY) scripts/f5_pilot.py --split dev --users 10 --model qwen2.5:7b --replay
+
+f5-pilot-fake:
+	$(PY) scripts/f5_pilot.py --fake
+
+# Diagnostic only (never headline): S3/S4/S4-lookup read gold fields instead of the extraction call.
+f5-pilot-goldfields:
+	$(PY) scripts/f5_pilot.py --split dev --users 10 --model qwen2.5:7b --gold-fields
