@@ -1,0 +1,665 @@
+# PrefRev lexicon v0: hand-written, reviewed wording, split into disjoint train / dev / test pools.
+#
+# Rules (checked by prefrev.bench.lexicon.check):
+# - Every stateable concept lists train, dev and test phrases; no phrase appears in two pools or
+#   under two concepts. Phrases are lower case noun phrases that fit "I like ___".
+# - Every prefLabel and altLabel of a stateable concept appears in exactly one pool: the prefLabel
+#   in train, at most one altLabel in dev and at most one in test, the rest in train.
+# - Each pool has at least 3 phrases that are not labels.
+# - Container concepts (film genres, destinations, ...) are not stated by users and have no entry;
+#   the list is `containers` below.
+# - holder / context / aspect / strength / smalltalk pools are split the same way.
+# - [[distractor]] pairs share a word but name different concepts; both phrases must be in the
+#   named concept's pool of the same split. "Share a word" = a common token, or two tokens with a
+#   common prefix of at least 5 letters (candles / candlelit).
+
+containers = ["film_genres", "music_genres", "decor_styles", "destinations", "lodging",
+              "travel_activities", "date_activities", "learning_formats", "study_methods",
+              "therapy_approaches", "therapy_formats", "treatment"]
+
+# ------------------------------------------------------------------ books
+[concept.books]
+train = ["books", "a good book", "paperbacks", "curling up with a book"]
+dev   = ["literature", "page-turners", "reading before bed", "my e-reader library"]
+test  = ["reading", "hardcovers", "browsing bookstores", "a stack of new titles"]
+
+[concept.fiction]
+train = ["fiction", "novels", "literary fiction", "made-up stories", "short story collections"]
+dev   = ["fiction books", "contemporary novels", "invented worlds on the page", "beach reads"]
+test  = ["storybooks for grown-ups", "prize-winning novels", "narrative fiction", "horror novels", "japanese novels"]
+
+[concept.fantasy]
+train = ["fantasy", "epic fantasy", "dragons and wizards", "sword and sorcery", "tolkien-style books"]
+dev   = ["fantasy novels", "magic-system books", "high fantasy sagas", "quest stories"]
+test  = ["elves-and-dragons tales", "grimdark sagas", "books about magical kingdoms"]
+
+[concept.science_fiction]
+train = ["science fiction", "sci-fi novels", "space operas", "cyberpunk books", "robot stories"]
+dev   = ["sci-fi", "books about the future", "hard sf", "alien invasion novels"]
+test  = ["speculative fiction", "time-travel stories", "dystopian novels"]
+
+[concept.mystery]
+train = ["mystery and thriller", "thrillers", "whodunits", "detective novels", "spicy thrillers", "crime thrillers"]
+dev   = ["crime novels", "murder mysteries", "suspense books", "spicy page-turners"]
+test  = ["mysteries", "police procedurals", "psychological thrillers", "cosy mysteries"]
+
+[concept.romance_novels]
+train = ["romance novels", "love stories", "romance paperbacks", "swoony books", "bodice rippers"]
+dev   = ["romance books", "rom-com novels", "regency romances", "slow-burn romances"]
+test  = ["fiery romances", "happily-ever-after books", "romantic fiction", "enemies-to-lovers books"]
+
+[concept.nonfiction]
+train = ["non-fiction", "non-fiction books", "true stories", "popular science books", "books about ideas"]
+dev   = ["nonfiction", "fact-based books", "history books", "essay collections"]
+test  = ["books about real events", "long-form journalism", "science writing"]
+
+[concept.biography]
+train = ["biography", "biographies", "life stories", "celebrity autobiographies", "lives of great leaders"]
+dev   = ["memoirs", "books about famous people", "autobiographies", "political memoirs"]
+test  = ["life writing", "biopics in book form", "first-person life accounts"]
+
+[concept.self_help_books]
+train = ["self-help books", "personal development books", "productivity books", "habit books", "personal growth reads"]
+dev   = ["self-help", "motivational books", "books on mindset", "life-advice books"]
+test  = ["self-improvement reads", "how-to-live-better books", "advice books"]
+
+# ------------------------------------------------------------------ movies
+[concept.movies]
+train = ["movies", "cinema", "feature films", "film nights", "a good flick"]
+dev   = ["films", "watching a movie", "motion pictures", "the big screen"]
+test  = ["pictures on a saturday night", "blockbusters", "arthouse films"]
+
+[concept.action_films]
+train = ["action films", "action", "explosive blockbusters", "car-chase movies", "heist movies"]
+dev   = ["action movies", "martial arts films", "shoot-'em-ups", "superhero movies"]
+test  = ["stunt-heavy films", "spy thrillers on screen", "fight movies", "action blockbusters"]
+
+[concept.comedy_films]
+train = ["comedy films", "comedy movies", "romantic comedies", "slapstick films", "buddy comedies"]
+dev   = ["comedies", "funny movies", "feel-good comedies", "parody films"]
+test  = ["laugh-out-loud films", "screwball comedies", "silly movies"]
+
+[concept.horror_films]
+train = ["horror films", "horror movies", "slasher films", "scary movies", "monster movies"]
+dev   = ["fright flicks", "zombie movies", "haunted-house films"]
+test  = ["horror", "creepy films", "jump-scare movies", "gory movies"]
+
+[concept.documentaries]
+train = ["documentaries", "nature documentaries", "true-crime docs", "history documentaries"]
+dev   = ["documentary", "factual films", "wildlife films", "music documentaries"]
+test  = ["docs", "real-life films", "investigative documentaries", "docuseries"]
+
+[concept.viewing]
+train = ["viewing", "watching", "streaming stuff", "time in front of the tv", "channel surfing"]
+dev   = ["screen time", "watching things at home", "evenings on the couch with a screen", "telly"]
+test  = ["streaming services", "watching on my tablet", "on-demand viewing"]
+
+[concept.cinema_outings]
+train = ["cinema outings", "going to the movies", "trips to the multiplex", "popcorn at the pictures", "a trip to the cinema"]
+dev   = ["movie theater", "a night at the cinema", "film screenings", "matinees"]
+test  = ["theatre showings", "the imax", "seeing films on release day"]
+
+[concept.tv_series]
+train = ["tv series", "binge-watching", "tv shows", "box sets", "crime series", "drama series"]
+dev   = ["series", "sitcoms", "crime dramas", "prestige dramas"]
+test  = ["streaming shows", "reality tv", "episodic dramas", "limited series"]
+
+# ------------------------------------------------------------------ music
+[concept.music]
+train = ["music", "songs", "playlists", "tunes", "new releases"]
+dev   = ["listening to music", "albums", "music on my headphones", "meditation music"]
+test  = ["records", "the radio", "background music"]
+
+[concept.rock]
+train = ["rock", "rock music", "guitar bands", "classic rock", "stadium rock"]
+dev   = ["indie rock", "punk rock", "heavy guitar music", "garage bands"]
+test  = ["alternative rock", "metal", "grunge"]
+
+[concept.jazz]
+train = ["jazz", "jazz music", "bebop", "swing", "cool jazz"]
+dev   = ["blues", "smooth jazz", "jazz trios", "big band music"]
+test  = ["improvised jazz", "jazz standards", "delta blues"]
+
+[concept.classical_music]
+train = ["classical music", "symphonies", "chamber music", "baroque music"]
+dev   = ["classical", "piano sonatas", "opera", "string quartets"]
+test  = ["orchestral music", "classical piano", "mozart and beethoven", "string concertos"]
+
+[concept.hip_hop]
+train = ["hip-hop", "hip hop", "trap", "old-school rap", "west coast rap"]
+dev   = ["rap", "grime", "boom bap", "rap albums"]
+test  = ["drill", "conscious rap", "freestyle battles"]
+
+[concept.live_concerts]
+train = ["live concerts", "gigs", "concerts", "music festivals", "arena tours", "open mic nights"]
+dev   = ["live music", "stadium shows", "open-air concerts", "club nights with a band"]
+test  = ["seeing bands play", "festival season", "acoustic sets"]
+
+# ------------------------------------------------------------------ food
+[concept.food]
+train = ["food", "cuisine", "good meals", "trying new dishes", "a nice dinner"]
+dev   = ["eating", "home cooking", "eating out", "comfort food"]
+test  = ["meals out", "tasting menus", "street food"]
+
+[concept.japanese_cuisine]
+train = ["japanese cuisine", "izakaya food", "tempura", "bento boxes"]
+dev   = ["japanese food", "donburi", "yakitori", "gyoza"]
+test  = ["washoku", "japanese dining", "okonomiyaki"]
+
+[concept.sushi]
+train = ["sushi", "nigiri", "maki", "california rolls"]
+dev   = ["sashimi", "raw fish on rice", "conveyor-belt sushi", "hand rolls"]
+test  = ["sushi rolls", "temaki", "salmon nigiri", "tuna rolls"]
+
+[concept.omakase]
+train = ["omakase", "omakase dinner", "letting the sushi chef decide", "counter-seat omakase", "chef's tasting at a sushi bar"]
+dev   = ["chef's choice sushi", "an omakase tasting", "the chef's sushi selection", "a seat at the sushi counter"]
+test  = ["sushi counter tasting menus", "trusting the itamae", "chef-selected nigiri courses"]
+
+[concept.ramen]
+train = ["ramen", "tonkotsu", "instant ramen", "ramen bowls"]
+dev   = ["noodle soup", "miso ramen", "shoyu ramen", "slurpy noodles"]
+test  = ["tsukemen", "spicy ramen", "ramen shops"]
+
+[concept.italian_cuisine]
+train = ["italian cuisine", "italian food", "risotto", "trattoria dinners", "gnocchi"]
+dev   = ["antipasti", "lasagne", "italian restaurants"]
+test  = ["tuscan cooking", "southern italian dishes", "osso buco"]
+
+[concept.pizza]
+train = ["pizza", "pizzas", "margherita", "deep-dish pizza", "calzones"]
+dev   = ["neapolitan pizza", "pizza slices", "wood-fired pizza"]
+test  = ["takeaway pizza", "pepperoni pizza", "thin-crust pies"]
+
+[concept.pasta]
+train = ["pasta", "spaghetti", "penne", "carbonara", "bolognese"]
+dev   = ["pasta dishes", "fresh pasta", "linguine", "mac and cheese"]
+test  = ["tagliatelle", "ravioli", "noodles in tomato sauce"]
+
+[concept.spicy_food]
+train = ["spicy food", "hot food", "chilli", "hot wings", "curries with a kick"]
+dev   = ["spicy dishes", "spicy curries", "sichuan food", "hot sauce"]
+test  = ["fiery food", "jalapenos", "vindaloo", "peppery dishes"]
+
+[concept.seafood]
+train = ["seafood", "fish and seafood", "oysters", "grilled fish", "scallops"]
+dev   = ["shellfish", "mussels", "fish suppers", "crab"]
+test  = ["lobster", "fish", "clams"]
+
+[concept.prawns]
+train = ["prawns", "prawn cocktail", "king prawns", "garlic prawns"]
+dev   = ["shrimp", "shrimp scampi", "tiger prawns", "fried shrimp"]
+test  = ["shrimp tacos", "langoustines", "prawn curry"]
+
+[concept.meat]
+train = ["meat", "meat dishes", "barbecue", "roasts", "pork chops"]
+dev   = ["red meat", "carnivore meals", "grilled meats"]
+test  = ["meaty dinners", "charcuterie", "smoked meats"]
+
+[concept.chicken]
+train = ["chicken", "poultry", "roast chicken", "chicken wings", "chicken pie"]
+dev   = ["fried chicken", "chicken curry", "chicken thighs"]
+test  = ["rotisserie chicken", "chicken breast", "chicken nuggets"]
+
+[concept.beef]
+train = ["beef", "steak", "burgers", "roast beef", "pot roast"]
+dev   = ["ribeye", "beef stew", "brisket"]
+test  = ["sirloin", "beef tacos", "a medium-rare fillet"]
+
+[concept.drinks]
+train = ["drinks", "beverages", "cocktails", "soft drinks", "milkshakes"]
+dev   = ["smoothies", "fizzy drinks", "mocktails"]
+test  = ["iced tea", "craft sodas", "fruit juice"]
+
+[concept.coffee]
+train = ["coffee", "espresso", "cappuccinos", "filter coffee", "iced coffee"]
+dev   = ["lattes", "flat whites", "a cup of joe", "cold brew"]
+test  = ["americanos", "pour-over coffee", "my morning brew"]
+
+[concept.wine]
+train = ["wine", "red wine", "rose", "natural wine", "merlot"]
+dev   = ["white wine", "a glass of wine", "pinot noir", "prosecco"]
+test  = ["chardonnay", "bordeaux", "sparkling wine"]
+
+# ------------------------------------------------------------------ travel
+[concept.travel]
+train = ["travel", "trips", "getting away", "seeing new places", "road trips"]
+dev   = ["vacations", "holidays abroad", "wine-country road trips", "exploring new countries"]
+test  = ["journeys", "globetrotting", "weekend getaways", "action-packed holidays"]
+
+[concept.beach_holidays]
+train = ["beach holidays", "beaches", "seaside", "sun loungers by the sea", "tropical islands", "surf trips"]
+dev   = ["lying on the sand", "coastal resorts", "beach trips", "island hopping"]
+test  = ["beach breaks", "sunny shores", "snorkelling holidays"]
+
+[concept.city_breaks]
+train = ["city breaks", "city trips", "urban travel", "weekends in italian cities", "weekend trips to new york", "european capitals"]
+dev   = ["exploring a new city", "metropolitan getaways", "short trips to capitals"]
+test  = ["urban weekends", "a few days in paris or rome", "big-city holidays"]
+
+[concept.mountains]
+train = ["mountains", "mountain trips", "alpine holidays", "ski trips", "chalet holidays", "snowy peaks"]
+dev   = ["the alps", "cabins in the hills", "high-altitude getaways"]
+test  = ["mountain lodges", "ski resorts", "highland escapes"]
+
+[concept.hotels]
+train = ["hotels", "hotel", "resorts", "boutique hotels", "motels", "hotel suites"]
+dev   = ["all-inclusive stays", "hotel rooms", "chain hotels"]
+test  = ["luxury hotels", "spa hotels", "staying somewhere with room service"]
+
+[concept.holiday_rentals]
+train = ["holiday rentals", "vacation rentals", "airbnb", "self-catering cottages", "renting a cabin", "rented flats on holiday"]
+dev   = ["renting an apartment on holiday", "holiday cottages", "short-term lets"]
+test  = ["villa rentals", "renting a whole house on trips", "home-stays"]
+
+[concept.hiking]
+train = ["hiking", "hikes", "trekking", "nature walks", "trail walking", "hill walking"]
+dev   = ["long walks in the hills", "backpacking", "rambling"]
+test  = ["day hikes", "mountain trails", "summit climbs"]
+
+[concept.museums]
+train = ["museums", "galleries", "museum visits", "art exhibitions", "natural history museums", "art museums"]
+dev   = ["history museums", "modern art galleries", "science museums"]
+test  = ["classical art museums", "exhibition openings", "museum tours"]
+
+# ------------------------------------------------------------------ home decoration
+[concept.home_decoration]
+train = ["home decoration", "home decor", "interior design", "doing up the house", "decorating the flat", "cosy interiors"]
+dev   = ["decorating", "styling my rooms", "home makeovers"]
+test  = ["redecorating", "home styling", "sprucing up the flat"]
+
+[concept.minimalist_decor]
+train = ["minimalist decor", "minimalism", "minimalist style", "clean lines and bare walls", "less-is-more interiors", "neutral palettes"]
+dev   = ["clutter-free rooms", "scandinavian interiors", "pared-back decor"]
+test  = ["sparse interiors", "white walls and little furniture", "japandi style"]
+
+[concept.bohemian_decor]
+train = ["bohemian decor", "bohemian style", "boho", "macrame wall hangings", "moroccan rugs", "bead curtains"]
+dev   = ["eclectic interiors", "rattan and rugs everywhere", "gallery walls"]
+test  = ["hippie-style rooms", "layered textiles", "free-spirited decor"]
+
+[concept.furnishings]
+train = ["furnishings", "furniture", "home furnishings", "coffee tables", "dining chairs", "bookshelves"]
+dev   = ["sofas", "armchairs", "wooden furniture"]
+test  = ["mid-century furniture", "antique dressers", "flat-pack furniture"]
+
+[concept.houseplants]
+train = ["houseplants", "indoor plants", "plants", "monsteras", "fiddle-leaf figs", "pothos"]
+dev   = ["potted plants", "succulents", "ferns indoors"]
+test  = ["cacti", "a jungle of pot plants", "hanging plants"]
+
+[concept.lighting]
+train = ["lighting", "home lighting", "lamps", "fairy lights", "table lamps", "ceiling spotlights"]
+dev   = ["candles", "floor lamps", "dimmer switches"]
+test  = ["warm light bulbs", "overhead lights", "pendant lights"]
+
+# ------------------------------------------------------------------ dating
+[concept.dating]
+train = ["dating", "romance", "relationships", "going on dates", "flirting", "blind dates"]
+dev   = ["the dating scene", "being in a relationship", "meeting new people romantically"]
+test  = ["courtship", "seeing someone", "falling for someone new"]
+
+[concept.dinner_dates]
+train = ["dinner dates", "romantic dinners", "date nights at restaurants", "dinner for two", "a romantic restaurant evening"]
+dev   = ["candlelit dinners", "a fancy meal with a date", "restaurant dates"]
+test  = ["wining and dining", "a table for two", "date-night dinners"]
+
+[concept.outdoor_dates]
+train = ["outdoor dates", "picnics", "outdoor date ideas", "walks in the park with a date", "kayaking dates", "dates at the botanical garden"]
+dev   = ["sunset strolls", "picnic dates", "dates by the lake"]
+test  = ["stargazing dates", "beach walks with a date", "open-air dates"]
+
+[concept.dating_apps]
+train = ["dating apps", "online dating", "swiping", "dating websites", "app matches"]
+dev   = ["tinder", "bumble", "matching with people online", "online matchmaking"]
+test  = ["hinge", "swipe apps", "dating profiles"]
+
+# ------------------------------------------------------------------ family
+[concept.family_relations]
+train = ["family relations", "family", "family life", "my relatives", "my siblings", "close family bonds"]
+dev   = ["my folks", "my extended family", "the in-laws"]
+test  = ["my kin", "family ties", "the whole clan"]
+
+[concept.family_activities]
+train = ["family activities", "family time", "family outings", "days out with the kids", "zoo trips with the family"]
+dev   = ["family game nights", "weekend activities with family", "family bike rides"]
+test  = ["family fun days", "doing things together as a family", "family movie nights"]
+
+[concept.family_dinners]
+train = ["family dinners", "family meals", "sunday lunch with family", "pizza nights at home", "dinners around the family table"]
+dev   = ["dinner with my parents", "big family suppers", "eating together as a family"]
+test  = ["pizza night with the family", "family barbecues", "family feasts"]
+
+[concept.family_holidays]
+train = ["family holidays", "family gatherings", "family reunions", "christmas with family", "easter with the family", "diwali with the family"]
+dev   = ["holidays with relatives", "the yearly family get-together", "thanksgiving dinners"]
+test  = ["family celebrations", "festive gatherings with relatives", "big family parties"]
+
+[concept.keeping_in_touch]
+train = ["keeping in touch", "staying in contact", "checking in with relatives", "family group chats", "birthday messages to relatives"]
+dev   = ["texting my family", "sending updates to relatives", "keeping up with my cousins"]
+test  = ["writing letters home", "messaging my siblings", "keeping family posted"]
+
+[concept.phone_calls]
+train = ["phone calls", "calling", "video calls", "long phone chats", "catch-up calls", "ringing people"]
+dev   = ["facetime", "zoom catch-ups", "ringing my mum"]
+test  = ["voice calls", "skype chats", "calls on the weekend"]
+
+[concept.family_visits]
+train = ["family visits", "visiting family", "trips to see my parents", "staying with relatives", "weekend visits home"]
+dev   = ["going home for the weekend", "dropping by my aunt's", "visits to grandma"]
+test  = ["weekends at my parents' place", "flying home to see family", "visiting the cousins"]
+
+# ------------------------------------------------------------------ finance
+[concept.finance]
+train = ["finance", "money", "personal finance", "managing my accounts", "bank accounts", "financial admin"]
+dev   = ["money matters", "financial planning", "my finances"]
+test  = ["wealth building", "money management", "keeping track of my money"]
+
+[concept.investments]
+train = ["investments", "investing", "growing my portfolio", "long-term investing", "investment strategy"]
+dev   = ["putting money to work", "my investment portfolio", "asset allocation"]
+test  = ["buying assets", "investment accounts", "the markets"]
+
+[concept.stocks]
+train = ["stocks", "shares", "individual stocks", "stock picking", "share trading", "penny stocks"]
+dev   = ["blue-chip shares", "the stock market", "dividend stocks"]
+test  = ["equities", "tech stocks", "day trading"]
+
+[concept.index_funds]
+train = ["index funds", "etfs", "mutual funds", "passive funds", "vanguard funds", "total-market funds"]
+dev   = ["tracker funds", "s&p 500 funds", "low-cost funds"]
+test  = ["passive investing", "global index trackers", "exchange-traded funds"]
+
+[concept.cryptocurrency]
+train = ["cryptocurrency", "crypto", "bitcoin", "altcoins", "crypto wallets", "nfts"]
+dev   = ["ethereum", "digital coins", "crypto tokens"]
+test  = ["blockchain assets", "memecoins", "stablecoins"]
+
+[concept.real_estate]
+train = ["real estate", "property investment", "rental property", "buy-to-let", "flipping houses", "property portfolios"]
+dev   = ["owning rental flats", "property", "investment properties"]
+test  = ["housing as an investment", "landlording", "property development"]
+
+[concept.budgeting]
+train = ["budgeting", "budgets", "saving money", "spending trackers", "budget spreadsheets", "envelope budgeting"]
+dev   = ["sticking to a budget", "monthly budgets", "cutting costs"]
+test  = ["frugal living", "an emergency fund", "tracking every expense"]
+
+# ------------------------------------------------------------------ legal
+[concept.legal]
+train = ["legal matters", "law", "legal issues", "legal paperwork", "court cases", "legal documents"]
+dev   = ["anything to do with courts", "contracts", "legal disputes"]
+test  = ["lawsuits", "legal stuff", "dealing with the law"]
+
+[concept.legal_help]
+train = ["legal help", "legal advice", "legal services", "legal aid clinics", "pro bono help", "law centre advice"]
+dev   = ["getting advice on the law", "online legal services", "legal hotlines"]
+test  = ["professional legal support", "free legal consultations", "legal guidance"]
+
+[concept.lawyers]
+train = ["lawyers", "attorneys", "legal counsel", "solicitors", "divorce lawyers", "a criminal defence lawyer"]
+dev   = ["hiring a lawyer", "barristers", "law firms"]
+test  = ["paying a lawyer", "a family lawyer", "big law firms"]
+
+[concept.mediation]
+train = ["mediation", "arbitration", "out-of-court settlement", "settling disputes with a mediator", "mediators", "family mediation"]
+dev   = ["a neutral go-between", "dispute resolution", "negotiated settlements"]
+test  = ["mediated agreements", "sitting down with a mediator", "conflict mediation"]
+
+# ------------------------------------------------------------------ medical
+[concept.medical]
+train = ["health care", "health", "medical care", "doctor's appointments", "visits to the clinic", "my health insurance plan"]
+dev   = ["going to the doctor", "check-ups", "the gp"]
+test  = ["hospital visits", "seeing a physician", "annual physicals"]
+
+[concept.medication]
+train = ["medication", "medicine", "prescription drugs", "pills", "statins", "daily meds"]
+dev   = ["painkillers", "taking tablets", "antibiotics"]
+test  = ["prescriptions", "over-the-counter meds", "daily tablets"]
+
+[concept.alternative_medicine]
+train = ["alternative medicine", "natural remedies", "acupuncture", "homeopathy", "traditional chinese medicine", "cupping"]
+dev   = ["herbal remedies", "chiropractors", "holistic treatments"]
+test  = ["reiki", "naturopathy", "essential-oil cures"]
+
+[concept.telehealth]
+train = ["telehealth", "telemedicine", "online doctor visits", "virtual gp appointments", "phone consultations with my gp", "online prescriptions"]
+dev   = ["video consultations with a doctor", "remote check-ups", "health apps with a doctor"]
+test  = ["e-consults", "doctors over video", "remote medical appointments"]
+
+# ------------------------------------------------------------------ study
+[concept.study]
+train = ["studying", "study", "learning", "revision sessions", "late-night studying", "homework"]
+dev   = ["hitting the books", "studying for exams", "coursework"]
+test  = ["schoolwork", "learning new subjects", "exam prep"]
+
+[concept.flashcards]
+train = ["flashcards", "spaced repetition", "anki", "cue cards", "index-card drills", "vocabulary cards"]
+dev   = ["memory cards", "quizlet decks", "drilling with cards"]
+test  = ["flash cards", "card-based revision", "spaced-review apps"]
+
+[concept.group_study]
+train = ["group study", "study groups", "studying with classmates", "revision groups", "joint revision"]
+dev   = ["study circles", "studying with friends", "peer tutoring"]
+test  = ["group revision", "study partners", "study meetups"]
+
+[concept.online_courses]
+train = ["online courses", "moocs", "e-learning", "language-learning apps", "udemy courses", "webinars"]
+dev   = ["coursera classes", "video lectures", "online classes"]
+test  = ["web courses", "self-paced online classes", "learning platforms", "study apps"]
+
+[concept.textbooks]
+train = ["textbooks", "course books", "study guides", "reference books", "chemistry textbooks"]
+dev   = ["printed course material", "set texts", "workbooks"]
+test  = ["school books", "academic textbooks", "assigned readings"]
+
+# ------------------------------------------------------------------ therapy
+[concept.therapy]
+train = ["therapy", "counselling", "mental health support", "seeing a therapist", "therapy appointments", "seeing a psychologist"]
+dev   = ["talking to a counsellor", "psychotherapy", "therapy sessions"]
+test  = ["talk therapy", "seeing a shrink", "mental health care"]
+
+[concept.cbt]
+train = ["cognitive behavioural therapy", "cbt", "cognitive behavioral therapy", "thought records", "cbt exercises", "cognitive therapy"]
+dev   = ["cbt worksheets", "challenging negative thoughts", "structured talking therapy"]
+test  = ["reframing exercises", "behavioural therapy", "cbt homework"]
+
+[concept.mindfulness]
+train = ["mindfulness", "meditation", "mindfulness practice", "breathing exercises", "yoga nidra", "mindful walks"]
+dev   = ["guided meditations", "body scans", "mindful breathing"]
+test  = ["meditating", "headspace sessions", "sitting quietly with my breath"]
+
+[concept.online_therapy]
+train = ["online therapy", "teletherapy", "virtual therapy", "therapy over zoom", "app-based counselling", "therapy by video call"]
+dev   = ["video therapy sessions", "therapy apps", "remote counselling"]
+test  = ["text-based therapy", "betterhelp", "counselling online"]
+
+[concept.group_therapy]
+train = ["group therapy", "therapy circles", "group counselling", "therapy groups"]
+dev   = ["support groups", "peer support groups", "group sessions", "support circles"]
+test  = ["recovery groups", "sharing circles", "group workshops"]
+
+# ------------------------------------------------------------------ distractor pairs (share a word, different concept)
+[[distractor]]
+split = "train"
+anchor = ["spicy_food", "spicy food"]
+other = ["mystery", "spicy thrillers"]
+[[distractor]]
+split = "train"
+anchor = ["romance_novels", "romance novels"]
+other = ["comedy_films", "romantic comedies"]
+[[distractor]]
+split = "train"
+anchor = ["italian_cuisine", "italian food"]
+other = ["city_breaks", "weekends in italian cities"]
+[[distractor]]
+split = "train"
+anchor = ["documentaries", "nature documentaries"]
+other = ["hiking", "nature walks"]
+[[distractor]]
+split = "train"
+anchor = ["coffee", "coffee"]
+other = ["furnishings", "coffee tables"]
+[[distractor]]
+split = "train"
+anchor = ["online_courses", "online courses"]
+other = ["online_therapy", "online therapy"]
+[[distractor]]
+split = "train"
+anchor = ["pizza", "pizza"]
+other = ["family_dinners", "pizza nights at home"]
+[[distractor]]
+split = "train"
+anchor = ["tv_series", "crime series"]
+other = ["mystery", "crime thrillers"]
+
+[[distractor]]
+split = "dev"
+anchor = ["spicy_food", "spicy curries"]
+other = ["mystery", "spicy page-turners"]
+[[distractor]]
+split = "dev"
+anchor = ["tv_series", "crime dramas"]
+other = ["mystery", "crime novels"]
+[[distractor]]
+split = "dev"
+anchor = ["group_study", "study circles"]
+other = ["group_therapy", "support circles"]
+[[distractor]]
+split = "dev"
+anchor = ["wine", "a glass of wine"]
+other = ["travel", "wine-country road trips"]
+[[distractor]]
+split = "dev"
+anchor = ["lighting", "candles"]
+other = ["dinner_dates", "candlelit dinners"]
+[[distractor]]
+split = "dev"
+anchor = ["beach_holidays", "beach trips"]
+other = ["fiction", "beach reads"]
+[[distractor]]
+split = "dev"
+anchor = ["mindfulness", "guided meditations"]
+other = ["music", "meditation music"]
+[[distractor]]
+split = "dev"
+anchor = ["museums", "modern art galleries"]
+other = ["bohemian_decor", "gallery walls"]
+
+[[distractor]]
+split = "test"
+anchor = ["spicy_food", "fiery food"]
+other = ["romance_novels", "fiery romances"]
+[[distractor]]
+split = "test"
+anchor = ["horror_films", "horror"]
+other = ["fiction", "horror novels"]
+[[distractor]]
+split = "test"
+anchor = ["classical_music", "classical piano"]
+other = ["museums", "classical art museums"]
+[[distractor]]
+split = "test"
+anchor = ["dating_apps", "swipe apps"]
+other = ["online_courses", "study apps"]
+[[distractor]]
+split = "test"
+anchor = ["pizza", "takeaway pizza"]
+other = ["family_dinners", "pizza night with the family"]
+[[distractor]]
+split = "test"
+anchor = ["japanese_cuisine", "japanese dining"]
+other = ["fiction", "japanese novels"]
+[[distractor]]
+split = "test"
+anchor = ["mountains", "mountain lodges"]
+other = ["hiking", "mountain trails"]
+[[distractor]]
+split = "test"
+anchor = ["travel", "action-packed holidays"]
+other = ["action_films", "action blockbusters"]
+
+# ------------------------------------------------------------------ holders (self has no phrase: templates say "I")
+[holder.partner]
+train = ["my wife", "my husband"]
+dev   = ["my girlfriend", "my boyfriend"]
+test  = ["my spouse", "my fiancee"]
+[holder.child]
+train = ["my son", "my daughter"]
+dev   = ["my kid", "my little one"]
+test  = ["my teenager", "my youngest"]
+[holder.parent]
+train = ["my mom", "my dad"]
+dev   = ["my mother", "my father"]
+test  = ["my mum", "my old man"]
+[holder.friend]
+train = ["my best friend", "my buddy"]
+dev   = ["a close friend of mine", "my pal"]
+test  = ["my oldest friend", "my mate"]
+[holder.colleague]
+train = ["my coworker", "my office mate"]
+dev   = ["my colleague", "my teammate"]
+test  = ["my manager", "someone on my team"]
+
+# ------------------------------------------------------------------ contexts ("any" has no phrase)
+[context.home]
+train = [" at home", " in the kitchen"]
+dev   = [" around the house", " in the living room"]
+test  = [" under our own roof", " in the house"]
+[context.work]
+train = [" at work", " at the office"]
+dev   = [" during the workday", " on work days"]
+test  = [" on the job", " at the workplace"]
+[context.travel]
+train = [" on trips", " while travelling"]
+dev   = [" on vacation", " on the road"]
+test  = [" away from home", " when abroad"]
+[context.social]
+train = [" with friends", " at parties"]
+dev   = [" among friends", " at get-togethers"]
+test  = [" on nights out", " in a group"]
+
+# ------------------------------------------------------------------ aspects ("general" has no wrapper; {P} is the phrase)
+[aspect.price]
+train = ["the cost of {P}", "the price of {P}"]
+dev   = ["how much {P} costs", "spending money on {P}"]
+test  = ["paying for {P}", "the expense of {P}"]
+[aspect.quality]
+train = ["the quality of {P}", "high-end {P}"]
+dev   = ["top-notch {P}", "the craft behind {P}"]
+test  = ["premium {P}", "the finest {P}"]
+[aspect.timing]
+train = ["{P} late at night", "{P} early in the morning"]
+dev   = ["{P} on weekends", "{P} at the end of the day"]
+test  = ["{P} first thing in the day", "{P} in the evenings"]
+[aspect.place]
+train = ["where to get {P}", "the venues for {P}"]
+dev   = ["the spots for {P}", "local places that do {P}"]
+test  = ["the locations for {P}", "neighbourhood spots for {P}"]
+
+# ------------------------------------------------------------------ strength adverbs (polarity-neutral; before the verb)
+[strength."0.4"]
+train = ["kind of", "somewhat"]
+dev   = ["sort of", "mildly"]
+test  = ["slightly", "more or less"]
+[strength."0.7"]
+train = ["really", "genuinely"]
+dev   = ["truly", "definitely"]
+test  = ["honestly", "certainly"]
+[strength."1.0"]
+train = ["absolutely", "totally"]
+dev   = ["completely", "utterly"]
+test  = ["deeply", "thoroughly"]
+
+# ------------------------------------------------------------------ small talk (no preference)
+[smalltalk]
+train = ["Thanks, that's helpful.", "What's the weather looking like tomorrow?", "Can you remind me what day it is?",
+         "Okay, let me think about it.", "Haha, good one.", "I'm back, sorry for the wait.",
+         "Can you set a timer for ten minutes?", "Never mind, I figured it out."]
+dev   = ["Cheers, appreciate it.", "Is it going to rain later?", "What time is it in Tokyo right now?",
+         "Hmm, give me a second.", "That made me laugh.", "Sorry, got distracted there.",
+         "Could you convert 20 miles to kilometres?", "Forget it, sorted it myself."]
+test  = ["Great, thank you so much.", "Will it be sunny this weekend?", "How many days until Friday?",
+         "Let me get back to you on that.", "Lol, fair enough.", "Okay, I'm here again.",
+         "What's 15 percent of 80?", "All good, I worked it out."]
