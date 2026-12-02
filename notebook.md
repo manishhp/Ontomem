@@ -442,3 +442,66 @@ the data files and `MANIFEST.json`.
 - Plausibility is per domain, not per concept: "local places that do shows to binge" puts a place aspect on tv
   series.
 - One altLabel pairing is debatable as a synonym: budgeting / "saving money".
+
+## 2026-12-02 (cont.): lexicon review A–E (Harsh + Claude)
+
+Every number is from `results/prefrev/validation.md`. All five checks pass, including the new dev/test
+label-gap check. A second `make prefrev` is byte-identical.
+
+**Decisions confirmed by Harsh:** concepts may have 0–3 altLabels (`tests/test_ontology.py`), so no
+replacement altLabels are added. `prc:family_holidays` is renamed to `prc:family_gatherings`. The ambiguous or
+non-synonym altLabels from item A are removed from the ontology, not just from the pools.
+
+**C. Ontology** (`concepts.ttl`). 27 altLabels are removed, and no concepts are added:
+- the 20 member-naming altLabels: blues, steak, sashimi, sushi rolls, espresso, lattes, red wine, white wine,
+  shellfish, spaghetti, indie rock, epic fantasy, picnics, tinder, mutual funds, bitcoin, arbitration,
+  acupuncture, anki, video calls;
+- the 7 from item A: saving money, docs, series, learning, romance, relationships, orchestral music.
+
+Two other changes:
+- Ramen's "noodle soup" becomes "ramen noodle soup".
+- Coffee, wine, sushi, beef and dating now have no altLabel.
+
+The `not_synonyms` mechanism is gone, so every remaining label sits in a pool.
+
+**A. Phrases that didn't name the slot**
+- Replaced or dropped: noodle soup, orchestral music, symphonic music, eating well, saving money, romance,
+  relationships, fish dishes, java, docs, series, pictures, playing music, learning.
+- family_gatherings covers the festive sense only: "family gatherings", "festive family get-togethers",
+  "family parties", "family festivities"…
+- viewing is now a container, so 89 concepts are stated.
+
+**B. Distractor pairs** (still 21 per split)
+- Replaced:
+  - mountains/hiking (train) → lawyers / "shows about lawyers";
+  - mountains/hiking (test) → chicken "chicken recipes" / nonfiction "books of recipes";
+  - "piano lessons" → houseplants "household plants" / budgeting "household budget planning".
+- Reworded or remapped:
+  - "sushi picnic dates", "mountain picnic dates";
+  - "jazz bar dates" and "wine bar dates" now map to dating;
+  - "wine-paired dinner dates".
+- Label rebalancing moved three anchor phrases to another split, so they were replaced: "italian cooking",
+  "family gatherings" / "family films", "self-help reads".
+
+**D. Label placement**
+- AltLabels alternate between dev and test across concepts (one each when a concept has two).
+- Exact-label share in the pools: dev 0.196, test 0.205.
+- Statements: dev actual 0.161. Test's expected share for dev's concept mix is 0.196, a gap of 0.035. The test
+  split can't be generated before pre-registration, which is why test is an expectation.
+- The dev share with pair phrases is 0.155; train is 0.258.
+
+**E. Grammar**
+- No pool or pair phrase starts with "a"/"an". Examples: "lawyers' services", "law firms", "therapists",
+  "mediators", "coffee of all sorts", "hotel breaks". A new check enforces it.
+- "how much {P} costs" becomes "prices for {P}".
+- Holders: "a close friend of mine" becomes "my close friend", and "someone on my team" becomes "my workmate".
+- Home contexts: " at home" / " when at home", " around the house" / " in the home", " in the house" /
+  " while at home".
+- The place aspect is now per concept (`place_concepts`): food and drink, live concerts, cinema outings,
+  museums and hotels.
+- Rule counts (dev): aspect-plausible 13/849, context-domain 119/849, one-modifier 11/849.
+
+**Still weak**
+- Price and quality aspects can land on genres ("prices for the horror genre").
+- "Seeing people" (dating, dev) is vague.
+- Pools are now 3–5 phrases per concept per split.

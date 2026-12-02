@@ -188,6 +188,25 @@ def determinism() -> list[str]:
 
 
 # ------------------------------------------------------------------------------ reports
+def label_gap(lex, data) -> dict[str, tuple[float, float]]:
+    """Dev vs test exact-label share. The test split cannot be generated before pre-registration, so test
+    is compared (a) by pool share and (b) as the share expected for dev's own concept mix if each
+    statement drew uniformly from the test pool, next to dev's actual statement share."""
+    lab = lx.all_labels()
+    pool = {s: [p for c in lex.stateable() for p in lex.phrases(c, s)] for s in ("dev", "test")}
+    out = {"pool phrases": tuple(sum(p in lab for p in pool[s]) / len(pool[s]) for s in ("dev", "test"))}
+    if "dev" in data:
+        prefs = [t for t in data["dev"][0] if t["is_preference"] and not t["pair_phrase"]]
+        frac = lambda c, s: sum(p in lab for p in lex.phrases(c, s)) / len(lex.phrases(c, s))  # noqa: E731
+        out["statements (dev actual, test expected)"] = (
+            sum(t["phrase"] in lab for t in prefs) / len(prefs),
+            sum(frac(t["gold"]["concept"], "test") for t in prefs) / len(prefs))
+        out["statements (both expected for dev's concept mix)"] = (
+            sum(frac(t["gold"]["concept"], "dev") for t in prefs) / len(prefs),
+            sum(frac(t["gold"]["concept"], "test") for t in prefs) / len(prefs))
+    return out
+
+
 def phrase_change(turns) -> dict[str, list[int]]:
     """case type -> [revisions whose concept phrase differs from the statement before, revisions],
     over revisions on the same concept as the statement before (same key, or keep-both same concept)."""
@@ -332,6 +351,9 @@ def main() -> int:
                     "probes": sum(p["uses_label"] for p in probes) / len(probes)}
     checks["label share <= 0.30 in dev/test"] = [f"{s}: {label[s]['statements']:.3f}" for s in label
                                                   if s != "train" and label[s]["statements"] > 0.30]
+    gap = label_gap(lex, data)
+    checks["dev and test exact-label shares within 0.05"] = [
+        f"{k}: dev {v[0]:.3f} vs test {v[1]:.3f}" for k, v in gap.items() if abs(v[0] - v[1]) > 0.05 or max(v) > 0.30]
 
     C = lambda f: {s: Counter(f(turns, probes)) for s, (turns, probes) in data.items()}  # noqa: E731
     prefs_of = lambda ts: [t for t in ts if t["is_preference"]]  # noqa: E731
@@ -405,17 +427,22 @@ def main() -> int:
     rules = {s: Counter(r for t in data[s][0] if t["is_preference"] for r in t["rules"]) for s in SPLITS}
     nst = {s: sum(t["is_preference"] for t in data[s][0]) for s in SPLITS}
     md += ["", "## Plausibility rules", "",
-           "Statements whose case draw was changed by each rule (lexicon [plausible]): aspect-domain (aspect not "
-           "plausible in the domain, redrawn), context-domain (context not plausible in the domain, redrawn), "
+           "Statements whose case draw was changed by each rule (lexicon [plausible]): aspect-plausible (aspect not "
+           "plausible in the domain, or place for a concept without venues; redrawn), context-domain (context not plausible in the domain, redrawn), "
            "one-modifier (aspect and context both drawn: context set to any). A statement can count under more "
            "than one rule.", "",
-           table([[k] + [f"{rules[s][k]} / {nst[s]}" for s in SPLITS] for k in ("aspect-domain", "context-domain", "one-modifier")]
+           table([[k] + [f"{rules[s][k]} / {nst[s]}" for s in SPLITS] for k in ("aspect-plausible", "context-domain", "one-modifier")]
                  + [["any rule"] + [f"{sum(1 for t in data[s][0] if t['is_preference'] and t['rules'])} / {nst[s]}" for s in SPLITS]],
                  ["rule", *SPLITS])]
     md += ["", "## Label share (exact prefLabel or altLabel as the concept phrase)", "",
            table([[s, f"{label[s]['statements_n']} / {label[s]['statements_of']} = {label[s]['statements']:.3f}",
                    f"{label[s]['probes']:.3f}", "none" if s == "train" else "0.30"] for s in SPLITS],
                  ["split", "statements", "probe questions", "cap"])]
+    md += ["", "Dev vs test exact-label share (pool-drawn statements; pair phrases excluded). The test split is "
+               "not generated before pre-registration, so its statement share is the expectation for dev's concept "
+               "mix under uniform phrase draws.", "",
+           table([[k, f"{v[0]:.3f}", f"{v[1]:.3f}", f"{abs(v[0] - v[1]):.3f}"] for k, v in gap.items()],
+                 ["measure", "dev", "test", "gap"])]
     md += ["", "Exact label vs whole-word containment (any ontology prefLabel or altLabel, of any concept, "
                "appearing as a whole-word run inside the phrase; exact matches count as contained). Report only.", "",
            table(label_containment(lex, data), ["phrases", "n", "exact label", "contains a label"])]
@@ -423,9 +450,8 @@ def main() -> int:
            table(pool_sizes(lex), ["split", "concepts", "phrases", "of which labels", "min / concept", "median",
                                    "max", "distractor pairs", "statement templates", "probe templates"]),
            "", f"Container concepts with no phrases (not stated by users): {', '.join(sorted(lex.containers))}.", "",
-           "AltLabels kept out of the pools because they name a member, not the concept (candidates for an "
-           "ontology fix): " + "; ".join(f"{c}: {', '.join(lex.raw['concept'][c]['not_synonyms'])}"
-                                       for c in lex.stateable() if lex.raw["concept"][c].get("not_synonyms")) + ".", "",
+           "AltLabels removed from the ontology in the lexicon review (member-naming or ambiguous) are listed "
+           "in notebook.md (2026-12-02).", "",
            "Report only: dev/test phrases that contain a whole train phrase as a token run "
            + "; ".join(f"{s}: {contain[s]['n']} of {contain[s]['of']}" for s in contain) + ". Examples: "
            + "; ".join(f"{p!r} ⊃ {q}" for s in contain for p, q in contain[s]["examples"][:4]) + "."]

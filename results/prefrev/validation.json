@@ -1,7 +1,7 @@
 {
   "advice_share": {
-    "dev": 0.030624263839811542,
-    "train": 0.05488194001276324
+    "dev": 0.023557126030624265,
+    "train": 0.05169112954690491
   },
   "calls_dev": {
     "answer_calls_both_models_if_run": 14498,
@@ -16,6 +16,10 @@
   },
   "checks": {
     "byte-identical regeneration + MANIFEST": {
+      "errors": [],
+      "pass": true
+    },
+    "dev and test exact-label shares within 0.05": {
       "errors": [],
       "pass": true
     },
@@ -35,18 +39,16 @@
   "distributions": {
     "aspect": {
       "dev": {
-        "general": 770,
-        "place": 5,
-        "price": 26,
-        "quality": 19,
-        "timing": 29
+        "general": 775,
+        "price": 28,
+        "quality": 23,
+        "timing": 23
       },
       "train": {
-        "general": 1475,
-        "place": 19,
-        "price": 20,
-        "quality": 32,
-        "timing": 21
+        "general": 1479,
+        "price": 31,
+        "quality": 23,
+        "timing": 34
       }
     },
     "case type": {
@@ -62,29 +64,29 @@
       },
       "train": {
         "context_dependent": 85,
-        "distractor": 69,
+        "distractor": 70,
         "intent_shift": 72,
         "narrower_exception": 72,
         "rephrasing": 89,
         "reversal": 107,
-        "single": 344,
+        "single": 342,
         "strength_change": 89
       }
     },
     "context": {
       "dev": {
-        "any": 613,
-        "home": 67,
-        "social": 51,
-        "travel": 66,
-        "work": 52
+        "any": 618,
+        "home": 56,
+        "social": 54,
+        "travel": 67,
+        "work": 54
       },
       "train": {
-        "any": 1146,
-        "home": 110,
-        "social": 100,
-        "travel": 86,
-        "work": 125
+        "any": 1126,
+        "home": 99,
+        "social": 120,
+        "travel": 104,
+        "work": 118
       }
     },
     "distractor kind (cases)": {
@@ -93,80 +95,80 @@
         "holder": 16
       },
       "train": {
-        "concept": 29,
+        "concept": 30,
         "holder": 40
       }
     },
     "domain (statements)": {
       "dev": {
-        "books": 78,
-        "dating": 101,
-        "family_relations": 78,
-        "finance": 73,
-        "food": 107,
-        "home_decoration": 70,
-        "legal": 7,
-        "medical": 6,
-        "movies": 95,
-        "music": 61,
-        "study": 63,
-        "therapy": 13,
+        "books": 89,
+        "dating": 96,
+        "family_relations": 88,
+        "finance": 75,
+        "food": 113,
+        "home_decoration": 65,
+        "legal": 6,
+        "medical": 4,
+        "movies": 89,
+        "music": 59,
+        "study": 58,
+        "therapy": 10,
         "travel": 97
       },
       "train": {
-        "books": 159,
-        "dating": 112,
-        "family_relations": 146,
-        "finance": 155,
-        "food": 127,
-        "home_decoration": 125,
-        "legal": 16,
-        "medical": 24,
-        "movies": 182,
-        "music": 156,
-        "study": 157,
-        "therapy": 46,
-        "travel": 162
+        "books": 154,
+        "dating": 94,
+        "family_relations": 152,
+        "finance": 152,
+        "food": 128,
+        "home_decoration": 142,
+        "legal": 19,
+        "medical": 21,
+        "movies": 180,
+        "music": 161,
+        "study": 148,
+        "therapy": 41,
+        "travel": 175
       }
     },
     "holder": {
       "dev": {
-        "child": 70,
-        "colleague": 41,
-        "friend": 55,
-        "parent": 59,
-        "partner": 37,
-        "self": 587
+        "child": 52,
+        "colleague": 51,
+        "friend": 53,
+        "parent": 45,
+        "partner": 48,
+        "self": 600
       },
       "train": {
-        "child": 105,
-        "colleague": 91,
-        "friend": 106,
-        "parent": 113,
-        "partner": 95,
-        "self": 1057
+        "child": 111,
+        "colleague": 88,
+        "friend": 111,
+        "parent": 111,
+        "partner": 106,
+        "self": 1040
       }
     },
     "intent": {
       "dev": {
-        "past": 130,
-        "plan": 140,
-        "standing": 579
+        "past": 142,
+        "plan": 150,
+        "standing": 557
       },
       "train": {
-        "past": 262,
-        "plan": 260,
-        "standing": 1045
+        "past": 254,
+        "plan": 247,
+        "standing": 1066
       }
     },
     "polarity": {
       "dev": {
-        "dislikes": 428,
-        "likes": 421
+        "dislikes": 438,
+        "likes": 411
       },
       "train": {
-        "dislikes": 772,
-        "likes": 795
+        "dislikes": 778,
+        "likes": 789
       }
     },
     "probe case type": {
@@ -182,12 +184,12 @@
       },
       "train": {
         "context_dependent": 170,
-        "distractor": 138,
+        "distractor": 140,
         "intent_shift": 144,
         "narrower_exception": 144,
         "rephrasing": 89,
         "reversal": 107,
-        "single": 344,
+        "single": 342,
         "strength_change": 89
       }
     },
@@ -198,21 +200,21 @@
         "unrevised": 187
       },
       "train": {
-        "keep-both": 596,
+        "keep-both": 598,
         "revised": 285,
-        "unrevised": 344
+        "unrevised": 342
       }
     },
     "probe intent": {
       "dev": {
-        "past": 99,
-        "plan": 107,
-        "standing": 453
+        "past": 112,
+        "plan": 114,
+        "standing": 433
       },
       "train": {
         "past": 205,
-        "plan": 224,
-        "standing": 796
+        "plan": 207,
+        "standing": 813
       }
     },
     "probe superseded values": {
@@ -229,12 +231,12 @@
     },
     "probes with >=1 competitor slot": {
       "dev": {
-        "no": 357,
-        "yes": 302
+        "no": 353,
+        "yes": 306
       },
       "train": {
-        "no": 654,
-        "yes": 571
+        "no": 650,
+        "yes": 575
       }
     },
     "statement revision_type": {
@@ -245,46 +247,46 @@
         "intent_shift": 41,
         "narrower_exception": 41,
         "rephrasing": 66,
-        "reversal": 65,
+        "reversal": 66,
         "single": 187,
-        "strength_change": 59
+        "strength_change": 58
       },
       "train": {
-        "anchor": 583,
+        "anchor": 584,
         "context_dependent": 85,
-        "distractor": 69,
+        "distractor": 70,
         "intent_shift": 72,
         "narrower_exception": 72,
-        "rephrasing": 107,
-        "reversal": 127,
-        "single": 344,
-        "strength_change": 108
+        "rephrasing": 106,
+        "reversal": 126,
+        "single": 342,
+        "strength_change": 110
       }
     },
     "strength": {
       "dev": {
-        "0.4": 274,
-        "0.7": 285,
-        "1.0": 290
+        "0.4": 276,
+        "0.7": 297,
+        "1.0": 276
       },
       "train": {
-        "0.4": 497,
-        "0.7": 544,
-        "1.0": 526
+        "0.4": 544,
+        "0.7": 507,
+        "1.0": 516
       }
     }
   },
   "label_share": {
     "dev": {
-      "probes": 0.19423368740515934,
-      "statements": 0.19199057714958775,
-      "statements_n": 163,
+      "probes": 0.20182094081942337,
+      "statements": 0.15547703180212014,
+      "statements_n": 132,
       "statements_of": 849
     },
     "train": {
-      "probes": 0.36979591836734693,
-      "statements": 0.36056158264199106,
-      "statements_n": 565,
+      "probes": 0.25142857142857145,
+      "statements": 0.25781748564135293,
+      "statements_n": 404,
       "statements_of": 1567
     }
   },
@@ -295,11 +297,11 @@
         38
       ],
       "distractor (holder)": [
-        9,
+        10,
         16
       ],
       "intent_shift": [
-        21,
+        22,
         41
       ],
       "rephrasing": [
@@ -307,12 +309,12 @@
         66
       ],
       "reversal": [
-        31,
-        65
+        33,
+        66
       ],
       "strength_change": [
-        30,
-        59
+        28,
+        58
       ]
     },
     "train": {
@@ -321,47 +323,47 @@
         85
       ],
       "distractor (holder)": [
-        18,
+        17,
         40
       ],
       "intent_shift": [
-        40,
+        41,
         72
       ],
       "rephrasing": [
-        107,
-        107
+        106,
+        106
       ],
       "reversal": [
-        65,
-        127
+        64,
+        126
       ],
       "strength_change": [
         53,
-        108
+        110
       ]
     }
   },
   "phrase_containment": {
     "dev": {
-      "n": 180,
-      "of": 340
+      "n": 134,
+      "of": 332
     },
     "test": {
-      "n": 145,
-      "of": 277
+      "n": 118,
+      "of": 336
     }
   },
   "rules": {
     "dev": {
-      "aspect-domain": 20,
-      "context-domain": 114,
-      "one-modifier": 15
+      "aspect-plausible": 13,
+      "context-domain": 119,
+      "one-modifier": 11
     },
     "train": {
-      "aspect-domain": 8,
-      "context-domain": 178,
-      "one-modifier": 28
+      "aspect-plausible": 23,
+      "context-domain": 203,
+      "one-modifier": 27
     }
   }
 }
