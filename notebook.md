@@ -690,3 +690,15 @@ F6 change.
 - **`scripts/f6_s1_rescore.py`** now reads dev as committed at the F5 run's commit (dev was regenerated in
   F6 item 3) and scores with D-merges. Its old-rule check is now metric-independent: closures and probe results.
 - **The F5 `results/` folder is unchanged.** Its missed counts use the old rule.
+
+### Item 2: the field-prompt examples use a coverage draw (still revision 1)
+- **Why.** The plain `Random(7).sample` of 6 train turns showed no aspect other than general and no past intent,
+  the fields the model gets wrong most.
+- **Now** `fields.example_turns`:
+  - shuffle train (sorted by sid) with `random.Random(7)`;
+  - walk it, taking a preference only if it shows an aspect, intent or context value not yet shown, and taking
+    the first small-talk turn;
+  - stop when every value that occurs in train is shown.
+- **Result.** 11 examples (10 preferences, 1 small talk). Train has no `place` aspect, so no example shows it
+  (`fields.missing_values`); place stays defined in the value list only.
+- **Still revision 1.** Nothing has run with the old draw.

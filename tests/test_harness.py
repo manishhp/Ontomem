@@ -526,18 +526,22 @@ def test_fake_refuses_results_dir():
 
 
 # ---------------------------------------------------------------- F6: field prompt revision 1
-def test_fields_prompt_v2_examples_are_the_train_draw():
-    """The committed examples are random.Random(7).sample(6) of train, answered with gold labels; no dev/test."""
+def test_fields_prompt_v2_examples_are_the_train_coverage_draw():
+    """The committed examples are the Random(7) coverage draw over train, answered with gold labels; no dev/test."""
     from prefrev.bench.io import OUT
-    from prefrev.prompts import load
     train = [json.loads(l) for l in (OUT / "train" / "statements.jsonl").open()]
+    picked = fx.example_turns(train)
     ex = fx.examples_text(train)
     tpl = load(fx.PROMPT)
     assert fx.PROMPT == "f5_fields_v2" and "Examples:\n\n" + ex + "\n\nReply with the JSON object only." in tpl
-    assert ex.count("Message: ") == 6
+    present = {(k, t["gold"][k]) for t in train if t["is_preference"] for k in fx.COVER}
+    shown = {(k, t["gold"][k]) for t in picked if t["is_preference"] for k in fx.COVER}
+    assert shown == present and fx.missing_values(train) == [("aspect", "place")]
+    assert sum(not t["is_preference"] for t in picked) == 1
+    assert ex.count("Message: ") == len(picked)
     for line in ex.splitlines():
         if line.startswith("JSON: "):
             fx.parse_fields(line[6:])                # every example reply is valid under the schema
     with pytest.raises(AssertionError):
-        fx.examples_text([{**train[0], "sid": "dev-u000-t00"}] * 6)
+        fx.example_turns([{**train[0], "sid": "dev-u000-t00"}] * 6)
     assert "<<TURN>>" in tpl and load("f5_fields").count("Examples:") == 0   # revision 0 kept as it was

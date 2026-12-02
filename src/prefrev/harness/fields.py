@@ -16,8 +16,8 @@ from prefrev.prompts import render
 
 from .context import Ctx
 
-PROMPT = "f5_fields_v2"     # F6 revision 1 (made on dev): value definitions + 6 train examples
-N_EXAMPLES, EXAMPLE_SEED = 6, 7
+PROMPT = "f5_fields_v2"     # F6 revision 1 (made on dev): value definitions + coverage-drawn train examples
+EXAMPLE_SEED = 7
 
 HOLDERS = ["self", "partner", "child", "parent", "friend", "colleague"]
 ASPECTS = ["general", "price", "quality", "timing", "place"]
@@ -105,12 +105,46 @@ def gold_reply(turn: dict) -> dict:
             "strength": GOLD_STRENGTH[float(g["strength"])]}
 
 
-def examples_text(train_turns: list[dict]) -> str:
-    """The prompt's fixed examples: random.Random(7).sample of 6 train statements (sorted by sid)."""
+COVER = ("aspect", "intent", "context")
+
+
+def _values(t: dict) -> set[tuple[str, str]]:
+    return {(k, t["gold"][k]) for k in COVER} if t["is_preference"] else set()
+
+
+def missing_values(train_turns: list[dict]) -> list[tuple[str, str]]:
+    """Aspect, intent and context values that no train preference shows (the examples cannot cover them)."""
+    present = set().union(*(_values(t) for t in train_turns))
+    allv = {("aspect", a) for a in ASPECTS} | {("intent", i) for i in INTENTS} | {("context", c) for c in CONTEXTS}
+    return sorted(allv - present)
+
+
+def example_turns(train_turns: list[dict]) -> list[dict]:
+    """Coverage draw: shuffle train (sorted by sid) with random.Random(7); walk it, taking a preference only if it
+    shows an aspect, intent or context value not yet shown, and the first small-talk turn; stop once every value
+    that occurs in train is shown and the small talk is taken."""
     assert all(t["sid"].startswith("train-") for t in train_turns), "examples come from train only"
     pool = sorted(train_turns, key=lambda t: t["sid"])
-    picked = random.Random(EXAMPLE_SEED).sample(pool, N_EXAMPLES)
-    return "\n\n".join(f"Message: {t['text']}\nJSON: {json.dumps(gold_reply(t))}" for t in picked)
+    random.Random(EXAMPLE_SEED).shuffle(pool)
+    target = set().union(*(_values(t) for t in pool))
+    seen: set = set()
+    small_talk, picked = False, []
+    for t in pool:
+        if not t["is_preference"]:
+            if not small_talk:
+                picked.append(t)
+                small_talk = True
+        elif _values(t) - seen:
+            picked.append(t)
+            seen |= _values(t)
+        if seen == target and small_talk:
+            break
+    return picked
+
+
+def examples_text(train_turns: list[dict]) -> str:
+    """The prompt's fixed examples (example_turns), each answered with its gold labels."""
+    return "\n\n".join(f"Message: {t['text']}\nJSON: {json.dumps(gold_reply(t))}" for t in example_turns(train_turns))
 
 
 def from_gold(turn: dict) -> Fields:

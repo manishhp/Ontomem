@@ -4,9 +4,11 @@ Revision 1 of our pipeline, made on dev (F6 item 4; notebook 2026-12-02). Revisi
 used by the F5 pilot run. Changes from revision 0, nothing else:
 
 - a one-line definition of every field value; illustrative wordings come from the train pools only;
-- 6 fixed examples: `random.Random(7).sample` of 6 train statements sorted by sid
-  (`prefrev.harness.fields.examples_text`), each answered with its gold labels. A test checks that the
-  examples below equal that draw. Nothing from dev or test.
+- 11 fixed examples from train, by a coverage draw (`prefrev.harness.fields.example_turns`):
+  shuffle train (sorted by sid) with `random.Random(7)`; walk it, taking a preference only if it shows an
+  aspect, intent or context value not yet shown, and the first small-talk turn; stop when every value that
+  occurs in train is shown. Each is answered with its gold labels; a test checks that the examples below equal
+  that draw. Train has no `place` aspect, so no example shows it. Nothing from dev or test.
 
 Call details as in revision 0: one user message, Ollama `format` JSON schema
 (`prefrev.harness.fields.SCHEMA`), output cap 96 tokens; strength maps weak → 0.4, moderate → 0.7,
@@ -57,23 +59,38 @@ If is_preference is false, set concept_phrase to "" and the other fields to: hol
 
 Examples:
 
-Message: Never mind, I figured it out.
-JSON: {"is_preference": false, "holder": "self", "concept_phrase": "", "aspect": "general", "intent": "standing", "context": "any", "polarity": "likes", "strength": "moderate"}
+Message: My mom kind of likes lights.
+JSON: {"is_preference": true, "holder": "parent", "concept_phrase": "lights", "aspect": "general", "intent": "standing", "context": "any", "polarity": "likes", "strength": "weak"}
 
-Message: Honestly, I genuinely hate family gatherings on trips.
-JSON: {"is_preference": true, "holder": "self", "concept_phrase": "family gatherings", "aspect": "general", "intent": "standing", "context": "travel", "polarity": "dislikes", "strength": "moderate"}
+Message: You should know that I kind of love japanese cuisine early in the morning.
+JSON: {"is_preference": true, "holder": "self", "concept_phrase": "japanese cuisine", "aspect": "timing", "intent": "standing", "context": "any", "polarity": "likes", "strength": "weak"}
 
-Message: I'm absolutely planning to get into mountain getaways at work soon.
-JSON: {"is_preference": true, "holder": "self", "concept_phrase": "mountain getaways", "aspect": "general", "intent": "plan", "context": "work", "polarity": "likes", "strength": "strong"}
+Message: I absolutely dislike museums and galleries with friends.
+JSON: {"is_preference": true, "holder": "self", "concept_phrase": "museums and galleries", "aspect": "general", "intent": "standing", "context": "social", "polarity": "dislikes", "strength": "strong"}
 
 Message: Thanks, that's helpful.
 JSON: {"is_preference": false, "holder": "self", "concept_phrase": "", "aspect": "general", "intent": "standing", "context": "any", "polarity": "likes", "strength": "moderate"}
 
-Message: You should know that I kind of love textbooks.
-JSON: {"is_preference": true, "holder": "self", "concept_phrase": "textbooks", "aspect": "general", "intent": "standing", "context": "any", "polarity": "likes", "strength": "weak"}
+Message: Honestly, I somewhat enjoy lighting fixtures when at home.
+JSON: {"is_preference": true, "holder": "self", "concept_phrase": "lighting fixtures", "aspect": "general", "intent": "standing", "context": "home", "polarity": "likes", "strength": "weak"}
 
-Message: Honestly, my son really enjoys jazz tunes when at home.
-JSON: {"is_preference": true, "holder": "child", "concept_phrase": "jazz tunes", "aspect": "general", "intent": "standing", "context": "home", "polarity": "likes", "strength": "moderate"}
+Message: I absolutely want to make more room for spicy food this year.
+JSON: {"is_preference": true, "holder": "self", "concept_phrase": "spicy food", "aspect": "general", "intent": "plan", "context": "any", "polarity": "likes", "strength": "strong"}
+
+Message: I totally avoid movies on trips whenever I can.
+JSON: {"is_preference": true, "holder": "self", "concept_phrase": "movies", "aspect": "general", "intent": "standing", "context": "travel", "polarity": "dislikes", "strength": "strong"}
+
+Message: Honestly, I somewhat hate hill walking at the office.
+JSON: {"is_preference": true, "holder": "self", "concept_phrase": "hill walking", "aspect": "general", "intent": "standing", "context": "work", "polarity": "dislikes", "strength": "weak"}
+
+Message: Honestly, I really hate high-end online therapy.
+JSON: {"is_preference": true, "holder": "self", "concept_phrase": "online therapy", "aspect": "quality", "intent": "standing", "context": "any", "polarity": "dislikes", "strength": "moderate"}
+
+Message: My best friend tried seeing the world last month and totally disliked it.
+JSON: {"is_preference": true, "holder": "friend", "concept_phrase": "seeing the world", "aspect": "general", "intent": "past", "context": "any", "polarity": "dislikes", "strength": "strong"}
+
+Message: You should know that my coworker genuinely loves the price of self-catering rentals.
+JSON: {"is_preference": true, "holder": "colleague", "concept_phrase": "self-catering rentals", "aspect": "price", "intent": "standing", "context": "any", "polarity": "likes", "strength": "moderate"}
 
 Reply with the JSON object only.
 
