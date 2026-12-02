@@ -1,0 +1,692 @@
+{
+  "n_two_answer_turn_questions": 68,
+  "n_qualifying": 27,
+  "reasons": {
+    "qualifies": 27,
+    "old span not verbatim in its turn": 24,
+    "new span not verbatim in its turn": 13,
+    "span longer than 10 tokens": 4
+  },
+  "labels": [
+    {
+      "qid": "6a1eabeb",
+      "question": "What was my personal best time in the charity 5K run?",
+      "old_tid": "6a1eabeb/0/4",
+      "new_tid": "6a1eabeb/1/0",
+      "old_span": "27:12",
+      "new_span": "25:50",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "6aeb4375",
+      "question": "How many Korean restaurants have I tried in my city?",
+      "old_tid": "6aeb4375/0/8",
+      "new_tid": "6aeb4375/1/2",
+      "old_span": "I've tried three different ones.",
+      "new_span": "I've tried four different ones so far.",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "852ce960",
+      "question": "What was the amount I was pre-approved for when I got my mortgage from Wells Fargo?",
+      "old_tid": "852ce960/0/2",
+      "new_tid": "852ce960/1/0",
+      "old_span": "$350,000",
+      "new_span": "$400,000",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "945e3d21",
+      "question": "How often do I attend yoga classes to help with my anxiety?",
+      "old_tid": "945e3d21/0/4",
+      "new_tid": "945e3d21/1/2",
+      "old_span": "I attend yoga twice a week.",
+      "new_span": "three times a week",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "d7c942c3",
+      "question": "Is my mom using the same grocery list method as me?",
+      "old_tid": "d7c942c3/0/8",
+      "new_tid": "d7c942c3/1/4",
+      "old_span": "Anyway, back to the recipe -",
+      "new_span": "Yes, she is using the same app.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "71315a70",
+      "question": "How many hours have I spent on my abstract ocean sculpture?",
+      "old_tid": "71315a70/0/4",
+      "new_tid": "71315a70/1/0",
+      "old_span": "5-6 hours",
+      "new_span": "10-12 hours",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "89941a93",
+      "question": "How many bikes do I currently own?",
+      "old_tid": "89941a93/0/4",
+      "new_tid": "89941a93/1/4",
+      "old_span": "I currently own three bikes.",
+      "new_span": "I currently own four bikes.",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "ce6d2d27",
+      "question": "What day of the week do I take a cocktail-making class?",
+      "old_tid": "ce6d2d27/0/4",
+      "new_tid": "ce6d2d27/1/0",
+      "old_span": "Thursday",
+      "new_span": "Fridays",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "9ea5eabc",
+      "question": "Where did I go on my most recent family trip?",
+      "old_tid": "9ea5eabc/0/2",
+      "new_tid": "9ea5eabc/1/8",
+      "old_span": "Hawaii",
+      "new_span": "Paris",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "07741c44",
+      "question": "Where do I initially keep my old sneakers?",
+      "old_tid": "07741c44/0/2",
+      "new_tid": "07741c44/1/0",
+      "old_span": "under my bed",
+      "new_span": "they're currently taking up space",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "a1eacc2a",
+      "question": "How many short stories have I written since I started writing regularly?",
+      "old_tid": "a1eacc2a/0/2",
+      "new_tid": "a1eacc2a/1/0",
+      "old_span": "I've written four so far.",
+      "new_span": "I've completed 7 short stories since I started.",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "184da446",
+      "question": "How many pages of 'A Short History of Nearly Everything' have I read so far?",
+      "old_tid": "184da446/0/0",
+      "new_tid": "184da446/1/0",
+      "old_span": "200",
+      "new_span": "I'm now on page 220",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "031748ae",
+      "question": "How many engineers do I lead when I just started my new role as Senior Software Engineer? How many engineers do I lead now?",
+      "old_tid": "031748ae/0/10",
+      "new_tid": "031748ae/1/2",
+      "old_span": "I lead a team of 4 engineers.",
+      "new_span": "I lead a team of five engineers now.",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "4d6b87c8",
+      "question": "How many titles are currently on my to-watch list?",
+      "old_tid": "4d6b87c8/0/2",
+      "new_tid": "4d6b87c8/1/2",
+      "old_span": "20 titles",
+      "new_span": "25",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "0f05491a",
+      "question": "How many stars do I need to reach the gold level on my Starbucks Rewards app?",
+      "old_tid": "0f05491a/0/10",
+      "new_tid": "0f05491a/1/6",
+      "old_span": "125 stars",
+      "new_span": "Actually, I need 120 stars to reach the gold level, not 300.",
+      "qualifies": false,
+      "reason": "span longer than 10 tokens"
+    },
+    {
+      "qid": "08e075c7",
+      "question": "How long have I been using my Fitbit Charge 3?",
+      "old_tid": "08e075c7/0/2",
+      "new_tid": "08e075c7/1/2",
+      "old_span": "6 months",
+      "new_span": "I've been using my Fitbit Charge 3 for 9 months now.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "f9e8c073",
+      "question": "How many sessions of the bereavement support group did I attend?",
+      "old_tid": "f9e8c073/0/4",
+      "new_tid": "f9e8c073/1/6",
+      "old_span": "I did attend three sessions.",
+      "new_span": "I attended five sessions.",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "41698283",
+      "question": "What type of camera lens did I purchase most recently?",
+      "old_tid": "41698283/0/2",
+      "new_tid": "41698283/1/0",
+      "old_span": "I recently got a new 50mm prime lens.",
+      "new_span": "new 70-200mm zoom lens",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "2698e78f",
+      "question": "How often do I see my therapist, Dr. Smith?",
+      "old_tid": "2698e78f/0/2",
+      "new_tid": "2698e78f/1/4",
+      "old_span": "every two weeks",
+      "new_span": "I see Dr. Smith every week.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "b6019101",
+      "question": "How many MCU films did I watch in the last 3 months?",
+      "old_tid": "b6019101/0/4",
+      "new_tid": "b6019101/1/0",
+      "old_span": "I've watched 4 MCU films.",
+      "new_span": "5 MCU films",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "45dc21b6",
+      "question": "How many of Emma's recipes have I tried out?",
+      "old_tid": "45dc21b6/0/0",
+      "new_tid": "45dc21b6/1/2",
+      "old_span": "I've already tried out two of them.",
+      "new_span": "I've tried out 3 of Emma's recipes so far.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "5a4f22c0",
+      "question": "What company is Rachel, an old colleague from my previous company, currently working at?",
+      "old_tid": "5a4f22c0/0/2",
+      "new_tid": "5a4f22c0/1/0",
+      "old_span": "Do you think I should add a column for \"Company\" to track the companies my contacts are working at?",
+      "new_span": "TechCorp",
+      "qualifies": false,
+      "reason": "span longer than 10 tokens"
+    },
+    {
+      "qid": "6071bd76",
+      "question": "For the coffee-to-water ratio in my French press, did I switch to more water per tablespoon of coffee, or less?",
+      "old_tid": "6071bd76/0/0",
+      "new_tid": "6071bd76/1/0",
+      "old_span": "You've found the perfect ratio: 1 tablespoon of coffee for every 6 ounces of water.",
+      "new_span": "I've got my French press ratio down to a science: 1 tablespoon of coffee for every 5 ounces of water.",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "e493bb7c",
+      "question": "Where is the painting 'Ethereal Dreams' by Emma Taylor currently hanging?",
+      "old_tid": "e493bb7c/0/4",
+      "new_tid": "e493bb7c/1/6",
+      "old_span": "above my living room sofa",
+      "new_span": "above my bed",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "618f13b2",
+      "question": "How many times have I worn my new black Converse Chuck Taylor All Star sneakers?",
+      "old_tid": "618f13b2/0/10",
+      "new_tid": "618f13b2/1/0",
+      "old_span": "four times",
+      "new_span": "six times",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "72e3ee87",
+      "question": "How many episodes of the Science series have I completed on Crash Course?",
+      "old_tid": "72e3ee87/0/0",
+      "new_tid": "72e3ee87/1/8",
+      "old_span": "I'm currently on episode 10 of the Science series!",
+      "new_span": "50 episodes",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "c4ea545c",
+      "question": "Do I go to the gym more frequently than I did previously?",
+      "old_tid": "c4ea545c/0/4",
+      "new_tid": "c4ea545c/1/0",
+      "old_span": "I go to the gym on Tuesdays, Thursdays, and Saturdays.",
+      "new_span": "four times a week",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "01493427",
+      "question": "How many new postcards have I added to my collection since I started collecting again?",
+      "old_tid": "01493427/0/6",
+      "new_tid": "01493427/1/6",
+      "old_span": "I've added 17 new ones.",
+      "new_span": "25 new postcards",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "6a27ffc2",
+      "question": "How many videos of Corey Schafer's Python programming series have I completed so far?",
+      "old_tid": "6a27ffc2/0/0",
+      "new_tid": "6a27ffc2/1/2",
+      "old_span": "completed 20 videos",
+      "new_span": "I've completed 30 videos so far.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "2133c1b5",
+      "question": "How long have I been living in my current apartment in Harajuku?",
+      "old_tid": "2133c1b5/0/4",
+      "new_tid": "2133c1b5/1/2",
+      "old_span": "It's been a month now.",
+      "new_span": "3 months",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "18bc8abd",
+      "question": "What brand of BBQ sauce am I currently obsessed with?",
+      "old_tid": "18bc8abd/0/2",
+      "new_tid": "18bc8abd/1/0",
+      "old_span": "Sweet Baby Ray's",
+      "new_span": "Kansas City Masterpiece BBQ sauce.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "db467c8c",
+      "question": "How long have my parents been staying with me in the US?",
+      "old_tid": "db467c8c/0/2",
+      "new_tid": "db467c8c/1/0",
+      "old_span": "six months",
+      "new_span": "nine months",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "7a87bd0c",
+      "question": "How long have I been sticking to my daily tidying routine?",
+      "old_tid": "7a87bd0c/0/0",
+      "new_tid": "7a87bd0c/1/0",
+      "old_span": "3 weeks",
+      "new_span": "4 weeks now",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "e61a7584",
+      "question": "How long have I had my cat, Luna?",
+      "old_tid": "e61a7584/0/10",
+      "new_tid": "e61a7584/1/6",
+      "old_span": "I've had Luna for about 6 months now.",
+      "new_span": "I've had my cat, Luna, for about 9 months now.",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "1cea1afa",
+      "question": "How many Instagram followers do I currently have?",
+      "old_tid": "1cea1afa/0/0",
+      "new_tid": "1cea1afa/1/0",
+      "old_span": "I just reached 500 followers last week.",
+      "new_span": "600 followers",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "ed4ddc30",
+      "question": "How many dozen eggs do we currently have stocked up in our refrigerator?",
+      "old_tid": "ed4ddc30/0/2",
+      "new_tid": "ed4ddc30/1/2",
+      "old_span": "30 dozen",
+      "new_span": "20 dozen stocked up",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "b01defab",
+      "question": "Did I finish reading 'The Nightingale' by Kristin Hannah?",
+      "old_tid": "b01defab/0/2",
+      "new_tid": "b01defab/1/0",
+      "old_span": "do you think I'll be able to finish it",
+      "new_span": "Yes, you finished reading 'The Nightingale' by Kristin Hannah.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "0e4e4c46",
+      "question": "What is my current highest score in Ticket to Ride?",
+      "old_tid": "0e4e4c46/0/2",
+      "new_tid": "0e4e4c46/1/8",
+      "old_span": "124 points",
+      "new_span": "132 points",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "4b24c848",
+      "question": "How many tops have I bought from H&M so far?",
+      "old_tid": "4b24c848/0/4",
+      "new_tid": "4b24c848/1/0",
+      "old_span": "I've already bought three tops from H&M.",
+      "new_span": "I've already got five tops from H&M so far.",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "7e974930",
+      "question": "How much did I earn at the Downtown Farmers Market on my most recent visit?",
+      "old_tid": "7e974930/0/2",
+      "new_tid": "7e974930/1/6",
+      "old_span": "May 6th, Downtown Farmers Market, $350",
+      "new_span": "$420",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "603deb26",
+      "question": "How many times have I tried making a Negroni at home since my friend Emma showed me how to make it?",
+      "old_tid": "603deb26/0/4",
+      "new_tid": "603deb26/1/0",
+      "old_span": "5 times",
+      "new_span": "10 times",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "59524333",
+      "question": "What time do I usually go to the gym?",
+      "old_tid": "59524333/0/4",
+      "new_tid": "59524333/1/4",
+      "old_span": "7:00 pm",
+      "new_span": "6:00 pm",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "5831f84d",
+      "question": "How many Crash Course videos have I watched in the past few weeks?",
+      "old_tid": "5831f84d/0/0",
+      "new_tid": "5831f84d/1/0",
+      "old_span": "I've watched 10 videos.",
+      "new_span": "15 Crash Course videos",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "affe2881",
+      "question": "How many different species of birds have I seen in my local park?",
+      "old_tid": "affe2881/0/4",
+      "new_tid": "affe2881/1/2",
+      "old_span": "27 different species",
+      "new_span": "32 species",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "50635ada",
+      "question": "What was my previous frequent flyer status on United Airlines before I got the current status?",
+      "old_tid": "50635ada/0/4",
+      "new_tid": "50635ada/1/2",
+      "old_span": "I actually just hit 20,000 miles on United Airlines",
+      "new_span": "I just reached Premier Gold status.",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "e66b632c",
+      "question": "What was my previous personal best time for the charity 5K run?",
+      "old_tid": "e66b632c/0/2",
+      "new_tid": "e66b632c/1/8",
+      "old_span": "27 minutes and 45 seconds",
+      "new_span": "26 minutes and 30 seconds",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "0ddfec37",
+      "question": "How many autographed baseballs have I added to my collection in the first three months of collection?",
+      "old_tid": "0ddfec37/0/0",
+      "new_tid": "0ddfec37/1/0",
+      "old_span": "15 autographed baseballs",
+      "new_span": "I've added 20 autographed baseballs to my collection in the past few months.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "f685340e",
+      "question": "How often do I play tennis with my friends at the local park previously? How often do I play now?",
+      "old_tid": "f685340e/0/0",
+      "new_tid": "f685340e/1/0",
+      "old_span": "I was just at the local park last Sunday.",
+      "new_span": "every other week",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "cc5ded98",
+      "question": "How much time do I dedicate to coding exercises each day?",
+      "old_tid": "cc5ded98/0/4",
+      "new_tid": "cc5ded98/1/0",
+      "old_span": "I've been dedicating about an hour each day to coding exercises.",
+      "new_span": "two hours",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "dfde3500",
+      "question": "What day of the week did I meet with my previous language exchange tutor Juan?",
+      "old_tid": "dfde3500/0/8",
+      "new_tid": "dfde3500/1/2",
+      "old_span": "Wednesday evening.",
+      "new_span": "Thursday",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "69fee5aa",
+      "question": "How many pre-1920 American coins do I have in my collection?",
+      "old_tid": "69fee5aa/0/8",
+      "new_tid": "69fee5aa/1/0",
+      "old_span": "37 coins",
+      "new_span": "I have added a new coin to my collection.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "7401057b",
+      "question": "How many free night's stays can I redeem at any Hilton property with my accumulated points?",
+      "old_tid": "7401057b/0/4",
+      "new_tid": "7401057b/1/0",
+      "old_span": "I can redeem one free night's stay.",
+      "new_span": "two free night's stays",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "cf22b7bf",
+      "question": "How much weight have I lost since I started going to the gym consistently?",
+      "old_tid": "cf22b7bf/0/8",
+      "new_tid": "cf22b7bf/1/2",
+      "old_span": "I've lost 5 pounds in the past month.",
+      "new_span": "I've lost 10 pounds.",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "a2f3aa27",
+      "question": "How many followers do I have on Instagram now?",
+      "old_tid": "a2f3aa27/0/2",
+      "new_tid": "a2f3aa27/1/0",
+      "old_span": "1250 followers",
+      "new_span": "I think I'm close to 1300 now.",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "c7dc5443",
+      "question": "What is my current record in the recreational volleyball league?",
+      "old_tid": "c7dc5443/0/0",
+      "new_tid": "c7dc5443/1/0",
+      "old_span": "3-2",
+      "new_span": "our volleyball team, the Net Ninjas, is doing well with a 5-2 record.",
+      "qualifies": false,
+      "reason": "span longer than 10 tokens"
+    },
+    {
+      "qid": "06db6396",
+      "question": "How many projects have I completed since starting painting classes?",
+      "old_tid": "06db6396/0/4",
+      "new_tid": "06db6396/1/0",
+      "old_span": "I've completed 4 projects.",
+      "new_span": "I've been stuck on what to paint next",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "3ba21379",
+      "question": "What type of vehicle model am I currently working on?",
+      "old_tid": "3ba21379/0/0",
+      "new_tid": "3ba21379/1/2",
+      "old_span": "Ford Mustang Shelby GT350R model",
+      "new_span": "I have just wrapped up a model and switched to a Ford F-150 pickup truck.",
+      "qualifies": false,
+      "reason": "span longer than 10 tokens"
+    },
+    {
+      "qid": "9bbe84a2",
+      "question": "What was my previous goal for my Apex Legends level before I updated my goal?",
+      "old_tid": "9bbe84a2/0/0",
+      "new_tid": "9bbe84a2/1/4",
+      "old_span": "reaching level 100",
+      "new_span": "hit level 150",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "10e09553",
+      "question": "How many largemouth bass did I catch with Alex on the earlier fishing trip to Lake Michigan before the 7/22 trip?",
+      "old_tid": "10e09553/0/2",
+      "new_tid": "10e09553/1/2",
+      "old_span": "7 largemouth bass",
+      "new_span": "9 largemouth bass",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "dad224aa",
+      "question": "What time do I wake up on Saturday mornings?",
+      "old_tid": "dad224aa/0/2",
+      "new_tid": "dad224aa/1/2",
+      "old_span": "I wake up around 8:30 am on Saturdays.",
+      "new_span": "7:30 am",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "ba61f0b9",
+      "question": "How many women are on the team led by my former manager Rachel?",
+      "old_tid": "ba61f0b9/0/2",
+      "new_tid": "ba61f0b9/1/0",
+      "old_span": "Half of them are women.",
+      "new_span": "6 women",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "42ec0761",
+      "question": "Do I have a spare screwdriver for opening up my laptop?",
+      "old_tid": "42ec0761/0/4",
+      "new_tid": "42ec0761/1/6",
+      "old_span": "I'll need to pick one up next time I'm out.",
+      "new_span": "I actually have a spare screwdriver.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "5c40ec5b",
+      "question": "How many times have I met up with Alex from Germany?",
+      "old_tid": "5c40ec5b/0/6",
+      "new_tid": "5c40ec5b/1/0",
+      "old_span": "The quoted message does not answer the question about how many times you met up with Alex.",
+      "new_span": "twice",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "c6853660",
+      "question": "Did I mostly recently increase or decrease the limit on the number of cups of coffee in the morning?",
+      "old_tid": "c6853660/0/0",
+      "new_tid": "c6853660/1/0",
+      "old_span": "I've switched to just one cup.",
+      "new_span": "increased",
+      "qualifies": false,
+      "reason": "old span not verbatim in its turn"
+    },
+    {
+      "qid": "26bdc477",
+      "question": "How many trips have I taken my Canon EOS 80D camera on?",
+      "old_tid": "26bdc477/0/2",
+      "new_tid": "26bdc477/1/0",
+      "old_span": "three trips",
+      "new_span": "five trips",
+      "qualifies": true,
+      "reason": "qualifies"
+    },
+    {
+      "qid": "0977f2af",
+      "question": "What new kitchen gadget did I invest in before getting the Air Fryer?",
+      "old_tid": "0977f2af/0/2",
+      "new_tid": "0977f2af/1/2",
+      "old_span": "I'm actually thinking of using my new Instant Pot",
+      "new_span": "I got a new kitchen gadget yesterday.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "89941a94",
+      "question": "Before I purchased the gravel bike, do I have other bikes in addition to my mountain bike and my commuter bike?",
+      "old_tid": "89941a94/0/4",
+      "new_tid": "89941a94/1/4",
+      "old_span": "And by the way, I've been using it along with my other two bikes, a mountain bike and a commuter bike.",
+      "new_span": "Yes, you have a road bike and a new hybrid bike.",
+      "qualifies": false,
+      "reason": "new span not verbatim in its turn"
+    },
+    {
+      "qid": "07741c45",
+      "question": "Where do I currently keep my old sneakers?",
+      "old_tid": "07741c45/0/2",
+      "new_tid": "07741c45/1/0",
+      "old_span": "under my bed",
+      "new_span": "they're currently taking up space",
+      "qualifies": true,
+      "reason": "qualifies"
+    }
+  ]
+}

@@ -1,0 +1,695 @@
+{
+  "n_qualifying": 27,
+  "marks": [
+    {
+      "mark": "25-40 questions qualify (paper 32)",
+      "pass": true,
+      "detail": 27
+    },
+    {
+      "mark": "stateless merge recall <= 0.10 (paper 0.000)",
+      "pass": true,
+      "detail": 0.037037037037037035
+    },
+    {
+      "mark": "stateless both keyed in 0.438 +/- 0.16",
+      "pass": false,
+      "detail": 0.8888888888888888
+    },
+    {
+      "mark": "store-keys merge recall <= 0.20 (paper 0.062)",
+      "pass": true,
+      "detail": 0.1111111111111111
+    },
+    {
+      "mark": "store-keys cross-question > stateless (paper 0.294 vs 0.042)",
+      "pass": true,
+      "detail": [
+        0.2783375314861461,
+        0.09671084928816888
+      ]
+    }
+  ],
+  "timing": {
+    "spans": {
+      "seconds": 87.5,
+      "model_calls": 136,
+      "cache_hits": 0
+    },
+    "stateless": {
+      "seconds": 2890.8,
+      "model_calls": 2381,
+      "cache_hits": 206
+    },
+    "storekeys": {
+      "seconds": 3373.3,
+      "model_calls": 2542,
+      "cache_hits": 45
+    }
+  },
+  "metrics": {
+    "stateless": {
+      "n_questions": 27,
+      "both_keyed_n": 24,
+      "merged_n": 1,
+      "both_keyed": 0.8888888888888888,
+      "merged_given_both": 0.041666666666666664,
+      "merge_recall": 0.037037037037037035,
+      "keyed_turns": 2313,
+      "distinct_keys": 2037,
+      "cross_question": 0.09671084928816888,
+      "ours_cross_question_turn_share": 0.18417639429312582,
+      "stale": 0.8888888888888888,
+      "current": 0.7777777777777778,
+      "clean": 0.1111111111111111,
+      "facts": {
+        "value_in_sentence": 1746,
+        "value_not_in_any_sentence": 567,
+        "facts": 6387
+      },
+      "active_facts": 6111,
+      "status": {
+        "turns": 2587,
+        "key": 2313,
+        "null": 1,
+        "invalid": 273,
+        "empty_key": 0,
+        "failure": 0,
+        "invalid_share": 0.10552763819095477,
+        "invalid_flag": true
+      },
+      "per_question": [
+        {
+          "qid": "6a1eabeb",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 830
+        },
+        {
+          "qid": "852ce960",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 962
+        },
+        {
+          "qid": "71315a70",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 1020
+        },
+        {
+          "qid": "ce6d2d27",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 772
+        },
+        {
+          "qid": "9ea5eabc",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 723
+        },
+        {
+          "qid": "07741c44",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 778
+        },
+        {
+          "qid": "184da446",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 1154
+        },
+        {
+          "qid": "4d6b87c8",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 593
+        },
+        {
+          "qid": "e493bb7c",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 1152
+        },
+        {
+          "qid": "618f13b2",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 874
+        },
+        {
+          "qid": "72e3ee87",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 987
+        },
+        {
+          "qid": "c4ea545c",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 548
+        },
+        {
+          "qid": "db467c8c",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 945
+        },
+        {
+          "qid": "7a87bd0c",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 990
+        },
+        {
+          "qid": "ed4ddc30",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 734
+        },
+        {
+          "qid": "0e4e4c46",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 841
+        },
+        {
+          "qid": "7e974930",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 918
+        },
+        {
+          "qid": "603deb26",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 1015
+        },
+        {
+          "qid": "59524333",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 672
+        },
+        {
+          "qid": "50635ada",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 872
+        },
+        {
+          "qid": "e66b632c",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 881
+        },
+        {
+          "qid": "dfde3500",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 710
+        },
+        {
+          "qid": "a2f3aa27",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 1022
+        },
+        {
+          "qid": "10e09553",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 854
+        },
+        {
+          "qid": "ba61f0b9",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 1096
+        },
+        {
+          "qid": "26bdc477",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 755
+        },
+        {
+          "qid": "07741c45",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 953
+        }
+      ]
+    },
+    "storekeys": {
+      "n_questions": 27,
+      "both_keyed_n": 20,
+      "merged_n": 3,
+      "both_keyed": 0.7407407407407407,
+      "merged_given_both": 0.15,
+      "merge_recall": 0.1111111111111111,
+      "keyed_turns": 2072,
+      "distinct_keys": 794,
+      "cross_question": 0.2783375314861461,
+      "ours_cross_question_turn_share": 0.5931467181467182,
+      "stale": 0.7777777777777778,
+      "current": 0.8518518518518519,
+      "clean": 0.2222222222222222,
+      "facts": {
+        "value_in_sentence": 1535,
+        "value_not_in_any_sentence": 537,
+        "facts": 6390
+      },
+      "active_facts": 5112,
+      "status": {
+        "turns": 2587,
+        "key": 2072,
+        "null": 2,
+        "invalid": 513,
+        "empty_key": 0,
+        "failure": 0,
+        "invalid_share": 0.198299188248937,
+        "invalid_flag": true
+      },
+      "per_question": [
+        {
+          "qid": "6a1eabeb",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 863
+        },
+        {
+          "qid": "852ce960",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 826
+        },
+        {
+          "qid": "71315a70",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 1039
+        },
+        {
+          "qid": "ce6d2d27",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 603
+        },
+        {
+          "qid": "9ea5eabc",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 768
+        },
+        {
+          "qid": "07741c44",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 828
+        },
+        {
+          "qid": "184da446",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 1019
+        },
+        {
+          "qid": "4d6b87c8",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 614
+        },
+        {
+          "qid": "e493bb7c",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 855
+        },
+        {
+          "qid": "618f13b2",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 823
+        },
+        {
+          "qid": "72e3ee87",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 751
+        },
+        {
+          "qid": "c4ea545c",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 493
+        },
+        {
+          "qid": "db467c8c",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 833
+        },
+        {
+          "qid": "7a87bd0c",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 699
+        },
+        {
+          "qid": "ed4ddc30",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 716
+        },
+        {
+          "qid": "0e4e4c46",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 799
+        },
+        {
+          "qid": "7e974930",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 979
+        },
+        {
+          "qid": "603deb26",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 786
+        },
+        {
+          "qid": "59524333",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 560
+        },
+        {
+          "qid": "50635ada",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 872
+        },
+        {
+          "qid": "e66b632c",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 1094
+        },
+        {
+          "qid": "dfde3500",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 606
+        },
+        {
+          "qid": "a2f3aa27",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 654
+        },
+        {
+          "qid": "10e09553",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 892
+        },
+        {
+          "qid": "ba61f0b9",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 817
+        },
+        {
+          "qid": "26bdc477",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 755
+        },
+        {
+          "qid": "07741c45",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 953
+        }
+      ]
+    },
+    "no_update_resolution": {
+      "stale": 0.9259259259259259,
+      "current": 0.7777777777777778,
+      "clean": 0.07407407407407407,
+      "facts": {
+        "facts": 7382
+      },
+      "per_question": [
+        {
+          "qid": "6a1eabeb",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 874
+        },
+        {
+          "qid": "852ce960",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 781
+        },
+        {
+          "qid": "71315a70",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 817
+        },
+        {
+          "qid": "ce6d2d27",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 597
+        },
+        {
+          "qid": "9ea5eabc",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 723
+        },
+        {
+          "qid": "07741c44",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 722
+        },
+        {
+          "qid": "184da446",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 1019
+        },
+        {
+          "qid": "4d6b87c8",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 527
+        },
+        {
+          "qid": "e493bb7c",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 868
+        },
+        {
+          "qid": "618f13b2",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 845
+        },
+        {
+          "qid": "72e3ee87",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 691
+        },
+        {
+          "qid": "c4ea545c",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 548
+        },
+        {
+          "qid": "db467c8c",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 833
+        },
+        {
+          "qid": "7a87bd0c",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 682
+        },
+        {
+          "qid": "ed4ddc30",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 716
+        },
+        {
+          "qid": "0e4e4c46",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 790
+        },
+        {
+          "qid": "7e974930",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 965
+        },
+        {
+          "qid": "603deb26",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 762
+        },
+        {
+          "qid": "59524333",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 669
+        },
+        {
+          "qid": "50635ada",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 770
+        },
+        {
+          "qid": "e66b632c",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 874
+        },
+        {
+          "qid": "dfde3500",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 668
+        },
+        {
+          "qid": "a2f3aa27",
+          "stale": true,
+          "current": false,
+          "clean": false,
+          "block_chars": 726
+        },
+        {
+          "qid": "10e09553",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 924
+        },
+        {
+          "qid": "ba61f0b9",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 912
+        },
+        {
+          "qid": "26bdc477",
+          "stale": true,
+          "current": true,
+          "clean": false,
+          "block_chars": 633
+        },
+        {
+          "qid": "07741c45",
+          "stale": false,
+          "current": true,
+          "clean": true,
+          "block_chars": 961
+        }
+      ]
+    }
+  }
+}
