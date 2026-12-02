@@ -10,8 +10,10 @@ Per turn:
    "0".."n-1" (Mem0's temp_uuid_mapping).
 4. Update: one call with Mem0's update prompt (+ the rules addendum for S1-rules).
    ADD → store the item's text as a new fact from this turn. UPDATE id → store the item's text as a new fact
-   from this turn and close id (supersede). DELETE id → close id. NONE → no change. Items with empty text are
-   skipped, as Mem0 does. Nothing is deleted from the store.
+   from this turn and close id (supersede); but an UPDATE whose text equals the shown memory's text after
+   same_text() normalisation (case, spaces, punctuation) leaves that memory unchanged, as real Mem0 does, so it
+   is treated as NONE: no closure, and the fact keeps its original source (F6 scoring fix). DELETE id → close
+   id. NONE → no change. Items with empty text are skipped, as Mem0 does. Nothing is deleted from the store.
 
 Invalid replies are not retried (temperature 0) and are counted. Unlike Mem0, which silently stores nothing on
 a bad reply, an invalid or failed reply here stores the turn's raw text as one keyless fact (approved F5 plan,
@@ -59,6 +61,13 @@ def _load(raw: str):
             return json.loads(extract_json(raw), strict=False)
         except json.JSONDecodeError as e:
             raise ValueError(f"not JSON: {e.msg}") from e
+
+
+def same_text(a: str, b: str) -> bool:
+    """Equal after lower-casing, dropping punctuation and collapsing whitespace."""
+    def norm(x: str) -> str:
+        return " ".join(re.sub(r"[^\w\s]", " ", x.lower()).split())
+    return norm(a) == norm(b)
 
 
 def parse_facts(raw: str) -> list[str]:
@@ -159,7 +168,9 @@ def make(rules: bool):
                     if not old.active:              # e.g. two items on the same id
                         applied.append((f"{ev}_skipped_closed", old.fid))
                         continue
-                    if ev == "UPDATE":
+                    if ev == "UPDATE" and same_text(it["text"], old.text):
+                        applied.append(("UPDATE_noop", old.fid))
+                    elif ev == "UPDATE":
                         new = store.add(sid, date, it["text"])
                         store.supersede(old.fid, new.fid, reason="update")
                         applied.append(("UPDATE", old.fid, new.fid))
@@ -171,3 +182,69 @@ def make(rules: bool):
 
     run.__name__ = name
     return name, run
+
+
+def replay_decisions(user, decisions: list[dict], noop_fix: bool) -> tuple[FactStore, dict]:
+    """Rebuild one user's S1 store from recorded decisions (no model calls), with or without the F6 no-op rule.
+
+    The recorded run is mirrored step by step to recover its fact ids (asserted against `applied`), and every
+    recorded id is mapped to the rebuilt fact it stands for. A no-op UPDATE maps its recorded new fact onto the
+    old one, so later events on it act on the original fact. This holds the model's replies fixed: under the
+    new rule the real prompts after a no-op would differ slightly (the shown memory keeps its old sid and
+    position), and `diverged` counts those later turns.
+    """
+    turns = {t["sid"]: t for t in user.turns}
+    mirror, store, fmap = FactStore(), FactStore(), {}
+    stats = {"updates": 0, "noop_updates": 0, "diverged": 0}
+    seen_noop = False
+    for d in decisions:
+        t = turns[d["sid"]]
+        sid, date = t["sid"], t["date"]
+        if d["status"] in ("no_facts",):
+            continue
+        if seen_noop:
+            stats["diverged"] += 1
+        if d["status"] != "ok":                      # failures stored the raw turn
+            fmap[mirror.add(sid, date, t["text"]).fid] = store.add(sid, date, t["text"]).fid
+            continue
+        rec = iter(d["applied"])
+        for it in d["items"]:
+            ev = it["event"]
+            if ev == "NONE":
+                continue
+            a = next(rec)
+            if ev == "ADD":
+                mf = mirror.add(sid, date, it["text"])
+                assert a[1] == mf.fid, (sid, a, mf.fid)
+                fmap[mf.fid] = store.add(sid, date, it["text"]).fid
+                continue
+            old_m = d["shown"][int(it["id"])]["fid"]
+            if a[0].endswith("_skipped_closed"):
+                assert not mirror.facts[old_m].active
+            elif ev == "UPDATE":
+                mf = mirror.add(sid, date, it["text"])
+                mirror.supersede(old_m, mf.fid, reason="update")
+                assert list(a) == ["UPDATE", old_m, mf.fid], (sid, a)
+            else:
+                mirror.close(old_m, date, sid, reason="delete")
+            old = store.facts[fmap[old_m]]
+            if not old.active:
+                if ev == "UPDATE" and not a[0].endswith("_skipped_closed"):
+                    fmap[mf.fid] = store.add(sid, date, it["text"]).fid   # Mem0 would skip; keep the text
+                continue
+            if ev == "UPDATE":
+                stats["updates"] += 1
+                if noop_fix and same_text(it["text"], old.text):
+                    stats["noop_updates"] += 1
+                    seen_noop = True
+                    if not a[0].endswith("_skipped_closed"):
+                        fmap[mf.fid] = old.fid
+                    continue
+                new = store.add(sid, date, it["text"])
+                store.supersede(old.fid, new.fid, reason="update")
+                if not a[0].endswith("_skipped_closed"):
+                    fmap[mf.fid] = new.fid
+            else:
+                store.close(old.fid, date, sid, reason="delete")
+        assert next(rec, None) is None, sid
+    return store, stats

@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore
 
 test:
 	.venv/bin/pytest -q
@@ -45,3 +45,7 @@ f5-pilot-fake:
 # Diagnostic only (never headline): S3/S4/S4-lookup read gold fields instead of the extraction call.
 f5-pilot-goldfields:
 	$(PY) scripts/f5_pilot.py --split dev --users 10 --model qwen2.5:7b --gold-fields
+
+# F6 item 1: S1/S1-rules re-scored with the no-op UPDATE rule from the recorded F5 decisions (no model calls).
+f6-s1-rescore:
+	$(PY) scripts/f6_s1_rescore.py

@@ -326,6 +326,43 @@ def test_s1_events(tmp_path, event, closed, active_sids):
     assert st.facts[0].text == "Loves sushi"     # the model's text is stored, as in Mem0
 
 
+@pytest.mark.parametrize("text,noop", [("  loves SUSHI. ", True), ("Loves sushi!!", True), ("Loves sushi rolls", False)])
+def test_s1_update_with_unchanged_text_is_none(tmp_path, text, noop):
+    """F6: UPDATE whose text equals old_memory (case, spaces, punctuation aside) leaves the memory unchanged."""
+    second = [{"id": "0", "text": text, "event": "UPDATE"}]
+    ctx = ctx_with(s1_script([[{"id": "0", "text": "Loves sushi", "event": "ADD"}], second]), tmp_path)
+    _, run = s1.make(rules=False)
+    st, dec = run(s1_user(), ctx)
+    if noop:
+        assert st.closures == [] and len(st.facts) == 1
+        assert [(f.sid, f.text) for f in st.active()] == [("t1", "Loves sushi")]   # original source kept
+        assert dec[1]["applied"] == [("UPDATE_noop", 0)]
+    else:
+        assert [(c.closed_sid, c.closer_sid) for c in st.closures] == [("t1", "t2")]
+        assert [f.sid for f in st.active()] == ["t2"]
+
+
+def test_s1_replay_decisions_matches_run(tmp_path):
+    """Old rule reproduces the recorded store; new rule turns an unchanged UPDATE into NONE."""
+    script = s1_script([[{"id": "0", "text": "Loves sushi", "event": "ADD"}],
+                        [{"id": "0", "text": "loves sushi.", "event": "UPDATE"}]])
+    _, run = s1.make(rules=False)
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(s1, "same_text", lambda a, b: False)     # record the run under the old rule
+        st_old, dec = run(s1_user(), ctx_with(script, tmp_path))
+    dec = [json.loads(json.dumps(d)) for d in dec]   # as read back from decisions/*.jsonl
+    before, _ = s1.replay_decisions(s1_user(), dec, noop_fix=False)
+    assert [(c.closed_sid, c.closer_sid) for c in before.closures] == [(c.closed_sid, c.closer_sid) for c in st_old.closures] == [("t1", "t2")]
+    after, stats = s1.replay_decisions(s1_user(), dec, noop_fix=True)
+    assert after.closures == [] and [f.sid for f in after.active()] == ["t1"]
+    assert stats == {"updates": 1, "noop_updates": 1, "diverged": 0}
+
+
+def test_s1_same_text():
+    assert s1.same_text("Loves  sushi.", "loves sushi") and s1.same_text("real-life films", "Real life films")
+    assert not s1.same_text("Loves sushi", "Hates sushi")
+
+
 def test_s1_unknown_id_is_invalid_and_stored_raw(tmp_path):
     ctx = ctx_with(s1_script([[{"id": "0", "text": "Loves sushi", "event": "ADD"}],
                               [{"id": "7", "text": "Hates sushi", "event": "UPDATE"}]]), tmp_path)

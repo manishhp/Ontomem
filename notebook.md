@@ -622,3 +622,22 @@ a 48-token cap.
   cassette.
 
 **Still open:** no real numbers yet; Harsh runs `make f5-pilot`.
+
+## 2026-12-02 (cont.): F6 pilot review (Roadmap F6)
+
+The F5 pilot run (dev, 10 users, qwen2.5:7b) is committed as recorded in `results/f5-pilot-dev10/`, before any
+F6 change.
+
+### Item 1: S1 scoring fix (fairness)
+- **Rule.** When Mem0 answers UPDATE with text equal to the shown memory after normalising case, spaces and
+  punctuation (`s1.same_text`), real Mem0 leaves that memory unchanged. We now treat it as NONE: no closure, and
+  the fact keeps its original sid. UPDATE with changed text is unchanged.
+- **Why it matters.** Metrics judge a fact by its source sid. Before, a no-op UPDATE re-stored the old text under
+  the new turn's sid, so S1 was credited with the new value it never wrote (e.g. a reversal answered by UPDATE
+  with the old "detest" text).
+- **Re-score without model calls.** A strict cassette replay is impossible: after a no-op the real prompts differ
+  (the shown memory keeps its old sid and position), and those requests were never recorded.
+  `scripts/f6_s1_rescore.py` instead re-applies the recorded replies to a fresh store
+  (`s1.replay_decisions`). The old rule reproduces the committed S1/S1-rules metrics exactly (asserted). Turns
+  whose real prompt would have differed are counted as "diverged turns". Numbers:
+  `results/f6-s1-rescore-dev10/qwen2.5_7b/table.md`. The next real pilot run uses the new rule directly.
