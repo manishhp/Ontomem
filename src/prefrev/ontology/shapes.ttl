@@ -1,0 +1,94 @@
+# SHACL shapes for PrefRev preferences, v0. Checked with pyshacl on the store graph,
+# which holds concepts.ttl and prefs.ttl as well as the preferences themselves.
+#
+# 1. A well-formed preference: one value of each key part from its value set, a polarity,
+#    strength in [0, 1], a concept that exists in prc:scheme, validFrom present (validTo
+#    optional and not earlier), and exactly one source sentence.
+# 2. At most one active preference (no validTo) per slot key.
+# 3. A retired preference has both a validTo and a successor, and the successor has the same key.
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix pr:   <http://example.org/prefrev/> .
+@prefix prc:  <http://example.org/prefrev/concept/> .
+@prefix hld:  <http://example.org/prefrev/holder/> .
+@prefix asp:  <http://example.org/prefrev/aspect/> .
+@prefix int:  <http://example.org/prefrev/intent/> .
+@prefix ctx:  <http://example.org/prefrev/context/> .
+@prefix pol:  <http://example.org/prefrev/polarity/> .
+@prefix prs:  <http://example.org/prefrev/shapes/> .
+
+prs: a owl:Ontology ;
+    sh:declare [ sh:prefix "pr" ; sh:namespace "http://example.org/prefrev/"^^xsd:anyURI ] .
+
+# ---------------------------------------------------------------- 1. well-formed
+prs:PreferenceShape a sh:NodeShape ;
+    sh:targetClass pr:Preference ;
+    sh:property [ sh:path pr:holder ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( hld:self hld:partner hld:child hld:parent hld:friend hld:colleague ) ] ;
+    sh:property [ sh:path pr:concept ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class skos:Concept ; sh:node prs:InConceptScheme ] ;
+    sh:property [ sh:path pr:aspect ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( asp:general asp:price asp:quality asp:timing asp:place ) ] ;
+    sh:property [ sh:path pr:intent ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( int:standing int:past int:plan ) ] ;
+    sh:property [ sh:path pr:context ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( ctx:any ctx:home ctx:work ctx:travel ctx:social ) ] ;
+    sh:property [ sh:path pr:polarity ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( pol:likes pol:dislikes pol:neutral ) ] ;
+    sh:property [ sh:path pr:strength ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+                  sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path pr:validFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+                  sh:lessThanOrEquals pr:validTo ] ;
+    sh:property [ sh:path pr:validTo ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path pr:supersededBy ; sh:maxCount 1 ; sh:class pr:Preference ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class pr:SourceSentence ] ;
+    sh:sparql prs:OneActivePerKey, prs:RetiredHasEndAndSuccessor, prs:SuccessorSameKey .
+
+prs:InConceptScheme a sh:NodeShape ;
+    sh:property [ sh:path skos:inScheme ; sh:hasValue prc:scheme ] .
+
+prs:SourceSentenceShape a sh:NodeShape ;
+    sh:targetClass pr:SourceSentence ;
+    sh:property [ sh:path pr:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+# ---------------------------------------------------------------- 2. one active per key
+prs:OneActivePerKey a sh:SPARQLConstraint ;
+    sh:message "Another active preference has the same slot key: {?other}" ;
+    sh:prefixes prs: ;
+    sh:select """
+        SELECT $this ?other WHERE {
+            $this pr:holder ?h ; pr:concept ?c ; pr:aspect ?a ; pr:intent ?i ; pr:context ?x .
+            ?other a pr:Preference ;
+                   pr:holder ?h ; pr:concept ?c ; pr:aspect ?a ; pr:intent ?i ; pr:context ?x .
+            FILTER (?other != $this)
+            FILTER NOT EXISTS { $this pr:validTo ?t1 }
+            FILTER NOT EXISTS { ?other pr:validTo ?t2 }
+        }""" .
+
+# ---------------------------------------------------------------- 3. retired preferences
+prs:RetiredHasEndAndSuccessor a sh:SPARQLConstraint ;
+    sh:message "A retired preference needs both pr:validTo and pr:supersededBy" ;
+    sh:prefixes prs: ;
+    sh:select """
+        SELECT $this WHERE {
+            { $this pr:validTo ?t . FILTER NOT EXISTS { $this pr:supersededBy ?s } }
+            UNION
+            { $this pr:supersededBy ?s . FILTER NOT EXISTS { $this pr:validTo ?t } }
+        }""" .
+
+prs:SuccessorSameKey a sh:SPARQLConstraint ;
+    sh:message "The successor {?s} has a different slot key" ;
+    sh:prefixes prs: ;
+    sh:select """
+        SELECT $this ?s WHERE {
+            $this pr:supersededBy ?s .
+            FILTER NOT EXISTS {
+                $this pr:holder ?h ; pr:concept ?c ; pr:aspect ?a ; pr:intent ?i ; pr:context ?x .
+                ?s    pr:holder ?h ; pr:concept ?c ; pr:aspect ?a ; pr:intent ?i ; pr:context ?x .
+            }
+        }""" .

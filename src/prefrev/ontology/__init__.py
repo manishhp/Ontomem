@@ -76,3 +76,10 @@ def concepts() -> list[URIRef]:
 
 def label(node: URIRef) -> str:
     return str(_ontology().value(node, SKOS.prefLabel))
+
+
+def validate(data: Graph) -> tuple[bool, str]:
+    """SHACL check of a graph that already holds the ontology (as the store's graph does)."""
+    from pyshacl import validate as _validate
+    conforms, _, text = _validate(data, shacl_graph=shapes(), inference="none", allow_warnings=False)
+    return bool(conforms), text
