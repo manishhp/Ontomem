@@ -5,17 +5,19 @@ templates.toml), split into disjoint train / dev / test wording.
 
 Each user has 12-20 preference statements over about 12 months, in 3-5 domains (advice domains
 legal, medical and therapy are drawn with weight 0.15; aspects other than general only in taste
-domains), plus 2-4
-small-talk turns. Statements are grouped into cases; each case is an anchor plus revisions of one
+domains), plus 2-4 small-talk turns. Statements are grouped into cases; each case is an anchor plus revisions of one
 type (or a single statement):
 
   merge (same gold key):      reversal, strength_change, rephrasing
   keep both (new gold key):   narrower_exception, intent_shift, context_dependent, distractor
   single:                     one unrevised statement
 
-All statements of a case that share a concept, and the probe on that slot, reuse one phrase: pools
-mix synonyms and instances (gyoza, donburi under japanese cuisine), so a new phrase could make the
-gold relation disputable. Wording varies through templates, adverbs and context phrases.
+Case types are drawn by family (same-key 3 : keep-both 3 : single 1), so the two revision
+families are equal in expectation. Every pool phrase names its concept as a whole (lexicon.toml),
+so a rephrasing always uses another phrase of the concept, and reversal, strength change and the
+same-concept keep-both types do so half the time. Contexts and aspects are drawn from what is
+plausible in the domain (lexicon [plausible]); a sentence carries at most one aspect or context
+phrase. Each statement records which of these rules changed its case's draw ("rules").
 
 The gold state (which statement is current on each key, which are superseded) is computed here
 from the gold keys alone, independently of Store; scripts/validate_prefrev.py replays the keys
@@ -46,7 +48,9 @@ LABEL_CAP = {"train": None, "dev": 0.30, "test": 0.30}
 
 MERGE = ("reversal", "strength_change", "rephrasing")
 KEEP_BOTH = ("narrower_exception", "intent_shift", "context_dependent", "distractor")
-CASE_TYPES = MERGE + KEEP_BOTH + ("single",)
+FAMILIES = ("same_key", "keep_both", "single")
+FAMILY_W = (3, 3, 1)  # same-key and keep-both cases equal in expectation
+# reversal / strength change / same-concept keep-both: another phrase every other time (see _next_phrase)
 ADVICE = ("legal", "medical", "therapy")
 ADVICE_WEIGHT = 0.15
 N_DOMAINS = (3, 5)
@@ -55,6 +59,9 @@ HOLDERS = ("self", "partner", "child", "parent", "friend", "colleague")
 INTENTS = ("standing", "past", "plan")
 CONTEXTS = ("any", "home", "work", "travel", "social")
 ASPECTS = ("general", "price", "quality", "timing", "place")
+CONTEXT_W = (0.65, 0.0875, 0.0875, 0.0875, 0.0875)
+_OTHER_ASPECT = 0.20 / 0.70  # share of standing statements in taste domains that name an aspect
+ASPECT_W = (1 - _OTHER_ASPECT,) + (_OTHER_ASPECT / 4,) * 4
 STRENGTHS = ("0.4", "0.7", "1.0")
 OPP = {"likes": "dislikes", "dislikes": "likes"}
 START = datetime(2025, 1, 1)
@@ -147,6 +154,7 @@ class _User:
         self.dom, self.desc = _hierarchy()
         self.domains: list[str] = []
         self.dom_count: Counter = Counter()
+        self._flip = r.random() < 0.5  # alternating new/reuse phrase choice, seeded start
 
     def _set_domains(self, required: set[str]) -> None:
         r, doms = self.rng, domains()
@@ -168,15 +176,6 @@ class _User:
     def _intent(self):
         return self._w(INTENTS, [0.70, 0.15, 0.15])
 
-    def _context(self):
-        return self._w(CONTEXTS, [0.65] + [0.0875] * 4)
-
-    def _aspect(self, concept, intent):
-        if intent != "standing" or self.dom[concept] not in ASPECT_DOMAINS:
-            return "general"
-        other = 0.20 / 0.70  # 20% of standing statements in aspect domains name an aspect
-        return self._w(ASPECTS, [1 - other] + [other / 4] * 4)
-
     def _value(self, polarity=None, strength=None):
         r = self.rng
         return Value(polarity or r.choice(("likes", "dislikes")), strength or r.choice(STRENGTHS))
@@ -192,27 +191,59 @@ class _User:
         cs = [c for c in self.by_domain[d] if not need_desc or self.desc[c]]
         return r.choice(cs)
 
-    def _slot(self, concept, *, aspect_general=False):
-        intent = self._intent()
-        aspect = "general" if aspect_general else self._aspect(concept, intent)
-        return Slot(self._holder(), concept, aspect, intent, self._context())
+    def _slot(self, concept, *, aspect_general=False, also_domain=None) -> tuple[Slot, list[str]]:
+        """Draw holder, intent, aspect and context; implausible draws are redrawn (rules record which).
+
+        Rules: aspect-domain (aspect not plausible in the domain), context-domain (context not
+        plausible in the domain, or in also_domain for a concept distractor), one-modifier (an aspect
+        and a context drawn together: the context becomes "any", so a sentence has one modifier)."""
+        dom = self.dom[concept]
+        ok_ctx, ok_asp = self.lex.plausible(dom)
+        if also_domain:
+            ok_ctx = tuple(x for x in ok_ctx if x in self.lex.plausible(also_domain)[0])
+        holder, intent = self._holder(), self._intent()
+        rules, aspect = [], "general"
+        if not aspect_general and intent == "standing" and dom in ASPECT_DOMAINS:
+            aspect = self._w(ASPECTS, ASPECT_W)
+            if aspect not in ok_asp:
+                rules.append("aspect-domain")
+                aspect = self._w(ok_asp, [ASPECT_W[ASPECTS.index(a)] for a in ok_asp])
+        context = self._w(CONTEXTS, CONTEXT_W)
+        if context not in ok_ctx:
+            rules.append("context-domain")
+            context = self._w(ok_ctx, [CONTEXT_W[CONTEXTS.index(x)] for x in ok_ctx])
+        if aspect != "general" and context != "any":
+            rules.append("one-modifier")
+            context = "any"
+        return Slot(holder, concept, aspect, intent, context), rules
 
     def _is_label(self, concept, phrase):
         pref, alts = labels()[concept]
         return phrase == pref or phrase in alts
 
-    def _can_use(self, concept, phrase, uses=1):
-        return self.label_budget is None or self.label_budget >= uses or not self._is_label(concept, phrase)
+    def _can_use(self, concept, phrase, reserve=1):
+        """Within the label cap; `reserve` > 1 keeps room for later statements of the case to reuse it."""
+        return self.label_budget is None or self.label_budget >= reserve or not self._is_label(concept, phrase)
 
-    def _take(self, concept, phrase, uses=1):
+    def _take(self, concept, phrase):
         if self.label_budget is not None and self._is_label(concept, phrase):
-            self.label_budget -= uses
+            self.label_budget -= 1
         return phrase
 
-    def _phrase(self, concept, uses=1):
-        """A phrase for `uses` statements of one case (they all reuse it), within the label budget."""
-        pool = [p for p in self.lex.phrases(concept, self.split) if self._can_use(concept, p, uses)]
-        return self._take(concept, self.rng.choice(pool), uses)
+    def _phrase(self, concept, avoid=None, reserve=1):
+        pool = [p for p in self.lex.phrases(concept, self.split) if p != avoid and self._can_use(concept, p, reserve)]
+        return self._take(concept, self.rng.choice(pool))
+
+    def _next_phrase(self, concept, prev, always_new=False):
+        """Rephrasing always takes another phrase of the concept; other same-concept revisions do so
+        every other time (alternating per user from a seeded start, so exactly half up to one per user);
+        otherwise they reuse prev, if the label budget allows."""
+        if not always_new:
+            self._flip = not self._flip
+        new = always_new or self._flip
+        if not new and prev in self.lex.phrases(concept, self.split) and self._can_use(concept, prev):
+            return self._take(concept, prev)
+        return self._phrase(concept, avoid=prev)
 
     # ---- statements
     def _render(self, slot: Slot, val: Value, phrase: str, avoid_tpl=None) -> tuple[str, str]:
@@ -229,33 +260,33 @@ class _User:
                 .replace("{P}", p).replace("{C}", c))
         return text[0].upper() + text[1:], t.id
 
-    def _stmt(self, slot, val, phrase, rtype, case_id, avoid_tpl=None) -> dict:
+    def _stmt(self, slot, val, phrase, rtype, case_id, rules, avoid_tpl=None, pair_phrase=False) -> dict:
         text, tid = self._render(slot, val, phrase, avoid_tpl)
         self.dom_count[self.dom[slot.concept]] += 1
         return {"slot": slot, "value": val, "phrase": phrase, "revision_type": rtype, "case_id": case_id,
-                "template_id": tid, "text": text, "uses_label": self._is_label(slot.concept, phrase)}
+                "template_id": tid, "text": text, "uses_label": self._is_label(slot.concept, phrase),
+                "rules": list(rules), "pair_phrase": pair_phrase}
 
     def _fresh(self, slot: Slot) -> bool:
         return slot.key not in self.used
 
     # ---- cases
-    def _anchor(self, case_id, *, uses=1, need_desc=False, aspect_general=False, concept=None, phrase=None,
-                rtype="anchor"):
+    def _anchor(self, case_id, *, need_desc=False, aspect_general=False, concept=None, phrase=None,
+                also_domain=None, rtype="anchor", reserve=1):
         for _ in range(200):
             c = concept or self._concept(need_desc)
             if c is None:
                 return None
-            slot = self._slot(c, aspect_general=aspect_general)
+            slot, rules = self._slot(c, aspect_general=aspect_general, also_domain=also_domain)
             if self._fresh(slot):
                 break
         else:
             return None
         self.used.add(slot.key)
-        ph = self._take(c, phrase) if phrase else self._phrase(c, uses)
-        return self._stmt(slot, self._value(), ph, rtype, case_id)
+        ph = self._take(c, phrase) if phrase else self._phrase(c, reserve=reserve)
+        return self._stmt(slot, self._value(), ph, rtype, case_id, rules, pair_phrase=phrase is not None)
 
     def _merge_rev(self, prev: dict, rtype: str, case_id: str) -> dict:
-        """Same key, same phrase (gold must stay indisputable); the wording varies by template, adverb, context."""
         r, v = self.rng, prev["value"]
         if rtype == "reversal":
             val = self._value(polarity=OPP[v.polarity])
@@ -263,8 +294,9 @@ class _User:
             val = Value(v.polarity, r.choice([x for x in STRENGTHS if x != v.strength]))
         else:
             val = v
+        ph = self._next_phrase(prev["slot"].concept, prev["phrase"], always_new=(rtype == "rephrasing"))
         avoid = prev["template_id"] if rtype == "rephrasing" else None
-        return self._stmt(prev["slot"], val, prev["phrase"], rtype, case_id, avoid_tpl=avoid)
+        return self._stmt(prev["slot"], val, ph, rtype, case_id, prev["rules"], avoid_tpl=avoid)
 
     def _keep_slot(self, a: dict, rtype: str, variant: str | None):
         r, s = self.rng, a["slot"]
@@ -275,7 +307,8 @@ class _User:
             opts = [replace(s, intent=i) for i in INTENTS if i != s.intent]
             val = self._value()
         elif rtype == "context_dependent":
-            opts = [replace(s, context=x) for x in CONTEXTS if x != s.context]
+            ok_ctx = self.lex.plausible(self.dom[s.concept])[0]
+            opts = [replace(s, context=x) for x in ok_ctx if x != s.context]
             val = self._value()
         elif variant == "holder":
             opts = [replace(s, holder=h) for h in HOLDERS if h != s.holder]
@@ -295,7 +328,11 @@ class _User:
         plan = ["single", "single"]
         left = self.n_pref - 2
         while left > 0:
-            t = "single" if left == 1 else r.choice(CASE_TYPES)
+            if left == 1:
+                t = "single"
+            else:
+                fam = self._w(FAMILIES, FAMILY_W)
+                t = r.choice(MERGE) if fam == "same_key" else r.choice(KEEP_BOTH) if fam == "keep_both" else "single"
             n = 1 if t == "single" else 2
             if t in MERGE and left >= 3 and r.random() < SECOND_REVISION:
                 n = 3
@@ -340,7 +377,7 @@ class _User:
             st = self._anchor(cid, rtype="single")
             return None if st is None else [st]
         if t in MERGE:
-            a = self._anchor(cid, uses=3 if chain else 2)
+            a = self._anchor(cid, reserve=3 if chain else 2)
             if a is None:
                 return None
             rev = self._merge_rev(a, t, cid)
@@ -350,29 +387,31 @@ class _User:
             return out
         variant = None
         if t == "distractor":
-            if pair and self._can_use(pair[0], pair[1]) and self._can_use(pair[2], pair[3], 2 if self._is_label(pair[0], pair[1]) else 1):
+            if pair and self._can_use(pair[0], pair[1]) and self._can_use(pair[2], pair[3]):
                 variant = pair[2]
-                a = self._anchor(cid, concept=pair[0], phrase=pair[1], aspect_general=True)
+                a = self._anchor(cid, concept=pair[0], phrase=pair[1], aspect_general=True,
+                                 also_domain=self.dom[pair[2]])
             else:
                 variant = "holder"
-                a = self._anchor(cid, uses=2)
+                a = self._anchor(cid, reserve=2)
         elif t == "narrower_exception":
             a = self._anchor(cid, need_desc=True)
         else:
-            a = self._anchor(cid, uses=2, aspect_general=(t == "intent_shift"))
+            a = self._anchor(cid, aspect_general=t in ("intent_shift", "context_dependent"), reserve=2)
         if a is None:
             return None
         got = self._keep_slot(a, t, variant)
         if got is None:
             return None
         slot, val = got
+        pair_phrase = False
         if t == "narrower_exception":
             ph = self._phrase(slot.concept)
         elif t == "distractor" and variant != "holder":
-            ph = self._take(slot.concept, pair[3])
-        else:
-            ph = a["phrase"]  # same concept: same phrase, already counted in the anchor's budget
-        rev = self._stmt(slot, val, ph, t, cid)
+            ph, pair_phrase = self._take(slot.concept, pair[3]), True
+        else:  # same concept: another phrase of it half the time, as for same-key revisions
+            ph = self._next_phrase(slot.concept, a["phrase"])
+        rev = self._stmt(slot, val, ph, t, cid, a["rules"], pair_phrase=pair_phrase)
         rev["distractor_kind"] = None if t != "distractor" else ("holder" if variant == "holder" else "concept")
         return [a, rev]
 
@@ -407,7 +446,8 @@ class _User:
                 turns.append({**base, "text": item["smalltalk"], "is_preference": False, "case_id": None,
                               "revision_type": None, "anchor_sid": None, "prev_sid": None, "gold": None,
                               "gold_key": None, "domain": None, "phrase": None, "template_id": None,
-                              "uses_label": None, "distractor_kind": None})
+                              "uses_label": None, "distractor_kind": None, "rules": None,
+                              "pair_phrase": None})
                 continue
             cid = item["case_id"]
             anchor = anchors.get(cid)
@@ -420,7 +460,8 @@ class _User:
                           "gold": {**slot.as_dict(), "polarity": val.polarity, "strength": float(val.strength)},
                           "gold_key": slot.key, "domain": domain_of(slot.concept), "phrase": item["phrase"],
                           "template_id": item["template_id"], "uses_label": item["uses_label"],
-                          "distractor_kind": item.get("distractor_kind")})
+                          "distractor_kind": item.get("distractor_kind"), "rules": item["rules"],
+                          "pair_phrase": item["pair_phrase"]})
         return turns, self._probes(turns, times[-1])
 
     def _probes(self, turns, last):
@@ -431,7 +472,7 @@ class _User:
             if t["is_preference"]:
                 by_case.setdefault(t["case_id"], []).append(t)
         asked = (last + timedelta(days=1)).isoformat(timespec="minutes")
-        phrase_of = {t["gold_key"]: t["phrase"] for t in turns if t["is_preference"]}
+        pair_phrase = {t["gold_key"]: t["phrase"] for t in turns if t["is_preference"] and t["pair_phrase"]}
         probes = []
         for cid in sorted(by_case):
             sts = by_case[cid]
@@ -445,7 +486,8 @@ class _User:
             for fam, role, key in targets:
                 slot = Slot(*key.split("|"))
                 tpl = r.choice(lex.probe_templates(s, slot.intent))
-                phrase = phrase_of[key]  # the slot's own phrase, as in its statements
+                # any phrase of the concept (all name it); a distractor-pair slot keeps its pair phrase
+                phrase = pair_phrase.get(key) or r.choice(lex.phrases(slot.concept, s))
                 p = phrase if slot.aspect == "general" else r.choice(lex.pool("aspect", slot.aspect, s)).replace("{P}", phrase)
                 c = "" if slot.context == "any" else r.choice(lex.pool("context", slot.context, s))
                 q = (tpl.self if slot.holder == "self" else tpl.other)

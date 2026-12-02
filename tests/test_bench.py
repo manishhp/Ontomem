@@ -50,10 +50,24 @@ def test_lexicon_check_catches_shared_template(lex):
     assert any("template text in dev and test" in e for e in lx.check(lex.raw, tpls))
 
 
-def test_shares_word():
-    assert lx.shares_word("candles", "candlelit dinners")
-    assert lx.shares_word("a glass of wine", "wine-country road trips")
-    assert not lx.shares_word("swipe apps", "learning platforms")
+def test_shared_words():
+    assert lx.shared_words("spicy food", "spicy thrillers") == {"spicy"}
+    assert lx.shared_words("a glass of wine", "wine-country road trips") == {"wine"}
+    assert not lx.shared_words("candles", "candlelit dinners")  # a prefix is not a shared word
+    assert not lx.shared_words("a coffee", "the cinema")        # stopwords do not count
+
+
+def test_lexicon_check_catches_related_pair_and_member_label(lex):
+    raw = copy.deepcopy(lex.raw)
+    raw["distractor"].append({"split": "dev", "anchor": ["music", "music nights"], "other": ["jazz", "jazz nights"]})
+    raw["concept"]["jazz"]["dev"].append("blues")  # listed in not_synonyms
+    errs = lx.check(raw, list(lex.templates))
+    assert any("ancestor" in e for e in errs) and any("not_synonyms" in e for e in errs)
+
+
+def test_at_least_20_pairs_per_split(lex):
+    for s in ("train", "dev", "test"):
+        assert len(lex.distractors(s)) >= 20
 
 
 # ------------------------------------------------------------------ cases
@@ -70,14 +84,14 @@ def test_case_relations(dev):
         seen.add(typ)
         diff = {f for f in ("holder", "concept", "aspect", "intent", "context") if ga[f] != gr[f]}
         if typ in gen.MERGE:
-            assert diff == set() and rev["phrase"] == a["phrase"]
+            assert diff == set()
         if typ == "reversal":
             assert gr["polarity"] != ga["polarity"]
         if typ == "strength_change":
             assert gr["polarity"] == ga["polarity"] and gr["strength"] != ga["strength"]
         if typ == "rephrasing":
             assert (gr["polarity"], gr["strength"]) == (ga["polarity"], ga["strength"])
-            assert rev["template_id"] != a["template_id"]
+            assert rev["template_id"] != a["template_id"] and rev["phrase"] != a["phrase"]
         if typ == "narrower_exception":
             assert diff == {"concept"} and gr["polarity"] != ga["polarity"]
             assert o.PRC[ga["concept"]] in o.up(o.PRC[gr["concept"]])
@@ -89,7 +103,8 @@ def test_case_relations(dev):
             if rev["distractor_kind"] == "holder":
                 assert diff == {"holder"}
             else:
-                assert diff == {"concept"} and lx.shares_word(a["phrase"], rev["phrase"])
+                assert diff == {"concept"} and lx.shared_words(a["phrase"], rev["phrase"])
+                assert a["pair_phrase"] and rev["pair_phrase"]
         for s in sts[2:]:
             assert s["gold_key"] == a["gold_key"] and s["revision_type"] in gen.MERGE
     assert seen == set(gen.MERGE + gen.KEEP_BOTH)
@@ -132,6 +147,42 @@ def test_splits_use_their_own_wording(lex):
     train_tpl = {t["template_id"] for t in tr if t["is_preference"]}
     dev_tpl = {t["template_id"] for t in dv if t["is_preference"]}
     assert all(x.startswith("tr-") for x in train_tpl) and all(x.startswith("dv-") for x in dev_tpl)
+
+
+def test_plausible_and_one_modifier(dev, lex):
+    for t in dev[0]:
+        if not t["is_preference"]:
+            continue
+        g = t["gold"]
+        contexts, aspects = lex.plausible(t["domain"])
+        assert g["context"] in contexts and g["aspect"] in aspects, t["sid"]
+        assert g["aspect"] == "general" or g["context"] == "any", t["sid"]  # one modifier at most
+        assert g["aspect"] == "general" or (g["intent"] == "standing" and t["domain"] in gen.ASPECT_DOMAINS)
+
+
+def test_phrase_policy(lex):
+    turns, _ = gen.generate_split("dev", 30, lex=lex)
+    new = total = 0
+    for sts in cases(turns).values():
+        for prev, cur in zip(sts, sts[1:]):
+            if prev["gold"]["concept"] != cur["gold"]["concept"]:
+                continue
+            assert cur["pair_phrase"] or cur["phrase"] in lex.phrases(cur["gold"]["concept"], "dev")
+            if cur["revision_type"] == "rephrasing":
+                assert cur["phrase"] != prev["phrase"]
+            elif cur["revision_type"] in ("reversal", "strength_change"):
+                new, total = new + (cur["phrase"] != prev["phrase"]), total + 1
+    assert total and abs(new / total - 0.5) < 0.12
+
+
+def test_family_balance(lex):
+    assert gen.FAMILY_W[0] == gen.FAMILY_W[1]
+    turns, _ = gen.generate_split("train", 40, lex=lex)
+    fam = {"same": 0, "keep": 0}
+    for sts in cases(turns).values():
+        if len(sts) > 1:
+            fam["same" if sts[1]["revision_type"] in gen.MERGE else "keep"] += 1
+    assert 0.8 < fam["same"] / fam["keep"] < 1.25
 
 
 # ------------------------------------------------------------------ gold replay (SHACL on)
