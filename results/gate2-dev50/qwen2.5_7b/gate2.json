@@ -1,0 +1,1602 @@
+{
+ "gate": {
+  "best_s2": "S2-eager-storekeys",
+  "s2_clean": {
+   "S2-eager-stateless": 0.45409869356258037,
+   "S2-eager-storekeys": 0.5681310498883098,
+   "S2-strict-stateless": 0.42985175658295544,
+   "S2-strict-storekeys": 0.42985175658295544
+  },
+  "vs_best_s2": {
+   "point": {
+    "clean": 0.1404860217965207,
+    "missed_rate": -0.3210526315789474,
+    "false_per_pref": -0.14369846878680803
+   },
+   "ci": {
+    "clean": [
+     0.05933864754567297,
+     0.22934933087217346
+    ],
+    "missed_rate": [
+     -0.40512820512820513,
+     -0.241025641025641
+    ],
+    "false_per_pref": [
+     -0.17096018735362997,
+     -0.12056737588652483
+    ]
+   },
+   "a": {
+    "clean": 0.7086170716848305,
+    "missed_rate": 0.2631578947368421,
+    "false_per_pref": 0.0176678445229682
+   },
+   "b": {
+    "clean": 0.5681310498883098,
+    "missed_rate": 0.5842105263157895,
+    "false_per_pref": 0.16136631330977622
+   },
+   "users": 50
+  },
+  "vs_s1": {
+   "point": {
+    "clean": 0.2090164489270967,
+    "missed_rate": -0.46315789473684216,
+    "false_per_pref": -0.018845700824499413
+   },
+   "ci": {
+    "clean": [
+     0.12861869313482222,
+     0.29436576354679794
+    ],
+    "missed_rate": [
+     -0.5459459459459459,
+     -0.3798882681564246
+    ],
+    "false_per_pref": [
+     -0.034753363228699555,
+     -0.004629629629629629
+    ]
+   },
+   "a": {
+    "clean": 0.7086170716848305,
+    "missed_rate": 0.2631578947368421,
+    "false_per_pref": 0.0176678445229682
+   },
+   "b": {
+    "clean": 0.49960062275773376,
+    "missed_rate": 0.7263157894736842,
+    "false_per_pref": 0.03651354534746761
+   },
+   "users": 50
+  },
+  "false_totals": {
+   "S4": 15,
+   "S2-eager-storekeys": 137
+  },
+  "clean_ci_above_zero": true,
+  "false_not_more": true,
+  "pass": true
+ },
+ "gate_users_after_revision": {
+  "best_s2": "S2-eager-storekeys",
+  "s2_clean": {
+   "S2-eager-stateless": 0.4402011125374412,
+   "S2-eager-storekeys": 0.5767115960633291,
+   "S2-strict-stateless": 0.42850877192982456,
+   "S2-strict-storekeys": 0.42850877192982456
+  },
+  "vs_best_s2": {
+   "point": {
+    "clean": 0.11335044929396665,
+    "missed_rate": -0.2980132450331126,
+    "false_per_pref": -0.14434523809523808
+   },
+   "ci": {
+    "clean": [
+     0.012499999999999956,
+     0.20492484809721767
+    ],
+    "missed_rate": [
+     -0.38926174496644295,
+     -0.20348837209302328
+    ],
+    "false_per_pref": [
+     -0.17372262773722627,
+     -0.11538461538461538
+    ]
+   },
+   "a": {
+    "clean": 0.6900620453572958,
+    "missed_rate": 0.271523178807947,
+    "false_per_pref": 0.01488095238095238
+   },
+   "b": {
+    "clean": 0.5767115960633291,
+    "missed_rate": 0.5695364238410596,
+    "false_per_pref": 0.15922619047619047
+   },
+   "users": 40
+  },
+  "vs_s1": {
+   "point": {
+    "clean": 0.18891741548994445,
+    "missed_rate": -0.43046357615894043,
+    "false_per_pref": -0.022321428571428572
+   },
+   "ci": {
+    "clean": [
+     0.095979020979021,
+     0.281437580010431
+    ],
+    "missed_rate": [
+     -0.509933774834437,
+     -0.3409090909090909
+    ],
+    "false_per_pref": [
+     -0.0364500792393027,
+     -0.009049773755656108
+    ]
+   },
+   "a": {
+    "clean": 0.6900620453572958,
+    "missed_rate": 0.271523178807947,
+    "false_per_pref": 0.01488095238095238
+   },
+   "b": {
+    "clean": 0.5011446298673513,
+    "missed_rate": 0.7019867549668874,
+    "false_per_pref": 0.03720238095238095
+   },
+   "users": 40
+  },
+  "false_totals": {
+   "S4": 10,
+   "S2-eager-storekeys": 107
+  },
+  "clean_ci_above_zero": true,
+  "false_not_more": true,
+  "pass": true
+ },
+ "s4_error_causes": {
+  "counts": {
+   "missed": {
+    "field": 24,
+    "concept_shortlist": 4,
+    "concept_chooser": 22,
+    "other": 0
+   },
+   "false": {
+    "field": 4,
+    "concept_shortlist": 3,
+    "concept_chooser": 8,
+    "other": 0
+   }
+  },
+  "examples": {
+   "missed/field": [
+    [
+     "dev-u000-t13",
+     "dev-u000-t18"
+    ],
+    [
+     "dev-u002-t06",
+     "dev-u002-t21"
+    ],
+    [
+     "dev-u006-t04",
+     "dev-u006-t11"
+    ],
+    [
+     "dev-u011-t05",
+     "dev-u011-t14"
+    ],
+    [
+     "dev-u018-t04",
+     "dev-u018-t09"
+    ],
+    [
+     "dev-u018-t06",
+     "dev-u018-t15"
+    ],
+    [
+     "dev-u019-t04",
+     "dev-u019-t13"
+    ],
+    [
+     "dev-u020-t09",
+     "dev-u020-t13"
+    ],
+    [
+     "dev-u022-t06",
+     "dev-u022-t11"
+    ],
+    [
+     "dev-u023-t00",
+     "dev-u023-t11"
+    ],
+    [
+     "dev-u024-t11",
+     "dev-u024-t15"
+    ],
+    [
+     "dev-u026-t05",
+     "dev-u026-t07"
+    ],
+    [
+     "dev-u033-t12",
+     "dev-u033-t17"
+    ],
+    [
+     "dev-u034-t02",
+     "dev-u034-t03"
+    ],
+    [
+     "dev-u038-t05",
+     "dev-u038-t07"
+    ],
+    [
+     "dev-u038-t01",
+     "dev-u038-t08"
+    ],
+    [
+     "dev-u039-t09",
+     "dev-u039-t10"
+    ],
+    [
+     "dev-u041-t01",
+     "dev-u041-t14"
+    ],
+    [
+     "dev-u042-t01",
+     "dev-u042-t04"
+    ],
+    [
+     "dev-u043-t00",
+     "dev-u043-t01"
+    ],
+    [
+     "dev-u043-t02",
+     "dev-u043-t06"
+    ],
+    [
+     "dev-u043-t03",
+     "dev-u043-t07"
+    ],
+    [
+     "dev-u045-t07",
+     "dev-u045-t08"
+    ],
+    [
+     "dev-u048-t09",
+     "dev-u048-t15"
+    ]
+   ],
+   "false/concept_chooser": [
+    [
+     "dev-u000-t03",
+     "dev-u000-t04"
+    ],
+    [
+     "dev-u017-t01",
+     "dev-u017-t04"
+    ],
+    [
+     "dev-u019-t02",
+     "dev-u019-t09"
+    ],
+    [
+     "dev-u021-t10",
+     "dev-u021-t13"
+    ],
+    [
+     "dev-u022-t00",
+     "dev-u022-t07"
+    ],
+    [
+     "dev-u041-t00",
+     "dev-u041-t09"
+    ],
+    [
+     "dev-u041-t17",
+     "dev-u041-t19"
+    ],
+    [
+     "dev-u046-t13",
+     "dev-u046-t15"
+    ]
+   ],
+   "missed/concept_chooser": [
+    [
+     "dev-u001-t14",
+     "dev-u001-t15"
+    ],
+    [
+     "dev-u002-t00",
+     "dev-u002-t10"
+    ],
+    [
+     "dev-u002-t02",
+     "dev-u002-t18"
+    ],
+    [
+     "dev-u008-t05",
+     "dev-u008-t19"
+    ],
+    [
+     "dev-u009-t15",
+     "dev-u009-t17"
+    ],
+    [
+     "dev-u010-t02",
+     "dev-u010-t10"
+    ],
+    [
+     "dev-u010-t05",
+     "dev-u010-t11"
+    ],
+    [
+     "dev-u011-t04",
+     "dev-u011-t07"
+    ],
+    [
+     "dev-u012-t01",
+     "dev-u012-t04"
+    ],
+    [
+     "dev-u012-t04",
+     "dev-u012-t09"
+    ],
+    [
+     "dev-u013-t08",
+     "dev-u013-t11"
+    ],
+    [
+     "dev-u015-t00",
+     "dev-u015-t04"
+    ],
+    [
+     "dev-u020-t03",
+     "dev-u020-t10"
+    ],
+    [
+     "dev-u025-t02",
+     "dev-u025-t21"
+    ],
+    [
+     "dev-u030-t10",
+     "dev-u030-t14"
+    ],
+    [
+     "dev-u032-t01",
+     "dev-u032-t15"
+    ],
+    [
+     "dev-u033-t13",
+     "dev-u033-t14"
+    ],
+    [
+     "dev-u035-t05",
+     "dev-u035-t10"
+    ],
+    [
+     "dev-u042-t10",
+     "dev-u042-t13"
+    ],
+    [
+     "dev-u043-t05",
+     "dev-u043-t09"
+    ],
+    [
+     "dev-u048-t04",
+     "dev-u048-t08"
+    ],
+    [
+     "dev-u049-t00",
+     "dev-u049-t04"
+    ]
+   ],
+   "false/field": [
+    [
+     "dev-u007-t09",
+     "dev-u007-t20"
+    ],
+    [
+     "dev-u008-t07",
+     "dev-u008-t10"
+    ],
+    [
+     "dev-u017-t19",
+     "dev-u017-t22"
+    ],
+    [
+     "dev-u022-t02",
+     "dev-u022-t15"
+    ]
+   ],
+   "missed/concept_shortlist": [
+    [
+     "dev-u008-t01",
+     "dev-u008-t11"
+    ],
+    [
+     "dev-u024-t07",
+     "dev-u024-t08"
+    ],
+    [
+     "dev-u033-t09",
+     "dev-u033-t11"
+    ],
+    [
+     "dev-u046-t12",
+     "dev-u046-t16"
+    ]
+   ],
+   "false/concept_shortlist": [
+    [
+     "dev-u008-t11",
+     "dev-u008-t15"
+    ],
+    [
+     "dev-u008-t15",
+     "dev-u008-t20"
+    ],
+    [
+     "dev-u033-t11",
+     "dev-u033-t13"
+    ]
+   ]
+  }
+ },
+ "by_revision_type": {
+  "S0": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.8289473684210527,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8289473684210527,
+     "lost": 0.0
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.972972972972973,
+     "stale": 0.0,
+     "misattribution": 0.3783783783783784,
+     "clean": 0.6081081081081081,
+     "lost": 0.0
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.8780487804878049,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8780487804878049,
+     "lost": 0.0
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7804878048780488,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.7560975609756098,
+     "lost": 0.0
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.9245283018867925,
+     "stale": 0.11320754716981132,
+     "misattribution": 0.018867924528301886,
+     "clean": 0.8301886792452831,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8333333333333334,
+     "stale": 0.8148148148148148,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.1111111111111111,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.8288770053475936,
+     "stale": 0.0,
+     "misattribution": 0.0213903743315508,
+     "clean": 0.8074866310160428,
+     "lost": 0.0
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.8431372549019608,
+     "stale": 0.9019607843137255,
+     "misattribution": 0.0784313725490196,
+     "clean": 0.058823529411764705,
+     "lost": 0.0
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 65
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 67
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 58
+    }
+   }
+  },
+  "S1": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.6447368421052632,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.6447368421052632,
+     "lost": 0.2894736842105263
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.6891891891891891,
+     "stale": 0.0,
+     "misattribution": 0.2702702702702703,
+     "clean": 0.5675675675675675,
+     "lost": 0.28378378378378377
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.6097560975609756,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.6097560975609756,
+     "lost": 0.2926829268292683
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.6951219512195121,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.6951219512195121,
+     "lost": 0.17073170731707318
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.8867924528301887,
+     "stale": 0.09433962264150944,
+     "misattribution": 0.018867924528301886,
+     "clean": 0.8301886792452831,
+     "lost": 0.09433962264150944
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.46296296296296297,
+     "stale": 0.7222222222222222,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.24074074074074073,
+     "lost": 0.42592592592592593
+    },
+    "single": {
+     "n": 187,
+     "current": 0.7112299465240641,
+     "stale": 0.0,
+     "misattribution": 0.016042780748663103,
+     "clean": 0.7005347593582888,
+     "lost": 0.13368983957219252
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.43137254901960786,
+     "stale": 0.6078431372549019,
+     "misattribution": 0.0784313725490196,
+     "clean": 0.27450980392156865,
+     "lost": 0.47058823529411764
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 54
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 48
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 36
+    }
+   }
+  },
+  "S1-rules": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.5263157894736842,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.5263157894736842,
+     "lost": 0.42105263157894735
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.6486486486486487,
+     "stale": 0.0,
+     "misattribution": 0.2972972972972973,
+     "clean": 0.5,
+     "lost": 0.32432432432432434
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.5487804878048781,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.5487804878048781,
+     "lost": 0.3780487804878049
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.6707317073170732,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.6707317073170732,
+     "lost": 0.18292682926829268
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.8867924528301887,
+     "stale": 0.11320754716981132,
+     "misattribution": 0.018867924528301886,
+     "clean": 0.8113207547169812,
+     "lost": 0.09433962264150944
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.48148148148148145,
+     "stale": 0.6296296296296297,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.25925925925925924,
+     "lost": 0.4074074074074074
+    },
+    "single": {
+     "n": 187,
+     "current": 0.6951871657754011,
+     "stale": 0.0,
+     "misattribution": 0.016042780748663103,
+     "clean": 0.679144385026738,
+     "lost": 0.13368983957219252
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.45098039215686275,
+     "stale": 0.5490196078431373,
+     "misattribution": 0.058823529411764705,
+     "clean": 0.29411764705882354,
+     "lost": 0.45098039215686275
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 53
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 44
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 33
+    }
+   }
+  },
+  "S2-strict-stateless": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.8289473684210527,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8289473684210527,
+     "lost": 0.0
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.972972972972973,
+     "stale": 0.0,
+     "misattribution": 0.3783783783783784,
+     "clean": 0.6081081081081081,
+     "lost": 0.0
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.8780487804878049,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8780487804878049,
+     "lost": 0.0
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7804878048780488,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.7560975609756098,
+     "lost": 0.0
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.9245283018867925,
+     "stale": 0.11320754716981132,
+     "misattribution": 0.018867924528301886,
+     "clean": 0.8301886792452831,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8333333333333334,
+     "stale": 0.8148148148148148,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.1111111111111111,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.8288770053475936,
+     "stale": 0.0,
+     "misattribution": 0.0213903743315508,
+     "clean": 0.8074866310160428,
+     "lost": 0.0
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.8431372549019608,
+     "stale": 0.9019607843137255,
+     "misattribution": 0.0784313725490196,
+     "clean": 0.058823529411764705,
+     "lost": 0.0
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 65
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 67
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 57
+    }
+   }
+  },
+  "S2-strict-storekeys": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.8289473684210527,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8289473684210527,
+     "lost": 0.0
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.972972972972973,
+     "stale": 0.0,
+     "misattribution": 0.3783783783783784,
+     "clean": 0.6081081081081081,
+     "lost": 0.0
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.8780487804878049,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8780487804878049,
+     "lost": 0.0
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7804878048780488,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.7560975609756098,
+     "lost": 0.0
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.9245283018867925,
+     "stale": 0.11320754716981132,
+     "misattribution": 0.018867924528301886,
+     "clean": 0.8301886792452831,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8333333333333334,
+     "stale": 0.8148148148148148,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.1111111111111111,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.8288770053475936,
+     "stale": 0.0,
+     "misattribution": 0.0213903743315508,
+     "clean": 0.8074866310160428,
+     "lost": 0.0
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.8431372549019608,
+     "stale": 0.9019607843137255,
+     "misattribution": 0.0784313725490196,
+     "clean": 0.058823529411764705,
+     "lost": 0.0
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 65
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 67
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 58
+    }
+   }
+  },
+  "S2-eager-stateless": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.8157894736842105,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8157894736842105,
+     "lost": 0.013157894736842105
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.9594594594594594,
+     "stale": 0.0,
+     "misattribution": 0.36486486486486486,
+     "clean": 0.6216216216216216,
+     "lost": 0.013513513513513514
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.8780487804878049,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8780487804878049,
+     "lost": 0.0
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7682926829268293,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.7439024390243902,
+     "lost": 0.012195121951219513
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.9245283018867925,
+     "stale": 0.11320754716981132,
+     "misattribution": 0.018867924528301886,
+     "clean": 0.8301886792452831,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8333333333333334,
+     "stale": 0.8148148148148148,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.1111111111111111,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.8235294117647058,
+     "stale": 0.0,
+     "misattribution": 0.0213903743315508,
+     "clean": 0.8021390374331551,
+     "lost": 0.0
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.8431372549019608,
+     "stale": 0.7843137254901961,
+     "misattribution": 0.0784313725490196,
+     "clean": 0.1568627450980392,
+     "lost": 0.0
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 65
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 66
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 47
+    }
+   }
+  },
+  "S2-eager-storekeys": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.6973684210526315,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.6973684210526315,
+     "lost": 0.2236842105263158
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.6486486486486487,
+     "stale": 0.0,
+     "misattribution": 0.3108108108108108,
+     "clean": 0.5135135135135135,
+     "lost": 0.32432432432432434
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.7195121951219512,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.7195121951219512,
+     "lost": 0.2073170731707317
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.6219512195121951,
+     "stale": 0.0,
+     "misattribution": 0.012195121951219513,
+     "clean": 0.6219512195121951,
+     "lost": 0.15853658536585366
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.8301886792452831,
+     "stale": 0.05660377358490566,
+     "misattribution": 0.0,
+     "clean": 0.7924528301886793,
+     "lost": 0.07547169811320754
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.7777777777777778,
+     "stale": 0.46296296296296297,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.3333333333333333,
+     "lost": 0.1111111111111111
+    },
+    "single": {
+     "n": 187,
+     "current": 0.7754010695187166,
+     "stale": 0.0,
+     "misattribution": 0.0106951871657754,
+     "clean": 0.7647058823529411,
+     "lost": 0.0962566844919786
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.7450980392156863,
+     "stale": 0.39215686274509803,
+     "misattribution": 0.0784313725490196,
+     "clean": 0.43137254901960786,
+     "lost": 0.13725490196078433
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 44
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 39
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 28
+    }
+   }
+  },
+  "S3": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.868421052631579,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.868421052631579,
+     "lost": 0.0
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.972972972972973,
+     "stale": 0.0,
+     "misattribution": 0.3783783783783784,
+     "clean": 0.6081081081081081,
+     "lost": 0.0
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.9024390243902439,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.9024390243902439,
+     "lost": 0.0
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7926829268292683,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.7682926829268293,
+     "lost": 0.0
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.9245283018867925,
+     "stale": 0.09433962264150944,
+     "misattribution": 0.018867924528301886,
+     "clean": 0.8490566037735849,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8703703703703703,
+     "stale": 0.48148148148148145,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.4074074074074074,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.8342245989304813,
+     "stale": 0.0,
+     "misattribution": 0.0213903743315508,
+     "clean": 0.8128342245989305,
+     "lost": 0.0
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.803921568627451,
+     "stale": 0.47058823529411764,
+     "misattribution": 0.09803921568627451,
+     "clean": 0.43137254901960786,
+     "lost": 0.0
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 65
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 41
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 28
+    }
+   }
+  },
+  "S4-lookup": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.8552631578947368,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8552631578947368,
+     "lost": 0.0
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.972972972972973,
+     "stale": 0.0,
+     "misattribution": 0.3783783783783784,
+     "clean": 0.6081081081081081,
+     "lost": 0.0
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.9024390243902439,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.9024390243902439,
+     "lost": 0.0
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7926829268292683,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.7682926829268293,
+     "lost": 0.0
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.9056603773584906,
+     "stale": 0.09433962264150944,
+     "misattribution": 0.018867924528301886,
+     "clean": 0.8301886792452831,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8703703703703703,
+     "stale": 0.48148148148148145,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.4074074074074074,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.8288770053475936,
+     "stale": 0.0,
+     "misattribution": 0.0213903743315508,
+     "clean": 0.8074866310160428,
+     "lost": 0.0
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.803921568627451,
+     "stale": 0.47058823529411764,
+     "misattribution": 0.09803921568627451,
+     "clean": 0.43137254901960786,
+     "lost": 0.0
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 63
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 41
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 28
+    }
+   }
+  },
+  "S4": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.8552631578947368,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8552631578947368,
+     "lost": 0.013157894736842105
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.8513513513513513,
+     "stale": 0.0,
+     "misattribution": 0.3918918918918919,
+     "clean": 0.5,
+     "lost": 0.12162162162162163
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.926829268292683,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.926829268292683,
+     "lost": 0.0
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7439024390243902,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.7195121951219512,
+     "lost": 0.036585365853658534
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.8301886792452831,
+     "stale": 0.05660377358490566,
+     "misattribution": 0.018867924528301886,
+     "clean": 0.7735849056603774,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8518518518518519,
+     "stale": 0.2222222222222222,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.6296296296296297,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.8502673796791443,
+     "stale": 0.0,
+     "misattribution": 0.016042780748663103,
+     "clean": 0.8342245989304813,
+     "lost": 0.0
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.8823529411764706,
+     "stale": 0.21568627450980393,
+     "misattribution": 0.09803921568627451,
+     "clean": 0.6274509803921569,
+     "lost": 0.0
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 20
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 18
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 12
+    }
+   }
+  },
+  "Oracle": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.868421052631579,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.868421052631579,
+     "lost": 0.0
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.972972972972973,
+     "stale": 0.0,
+     "misattribution": 0.3918918918918919,
+     "clean": 0.5945945945945946,
+     "lost": 0.0
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.926829268292683,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.926829268292683,
+     "lost": 0.0
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7682926829268293,
+     "stale": 0.0,
+     "misattribution": 0.012195121951219513,
+     "clean": 0.7560975609756098,
+     "lost": 0.0
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.8113207547169812,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8113207547169812,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8333333333333334,
+     "stale": 0.0,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.8148148148148148,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.8556149732620321,
+     "stale": 0.0,
+     "misattribution": 0.0213903743315508,
+     "clean": 0.8342245989304813,
+     "lost": 0.0
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.9019607843137255,
+     "stale": 0.0,
+     "misattribution": 0.09803921568627451,
+     "clean": 0.803921568627451,
+     "lost": 0.0
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 0
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 0
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 0
+    }
+   }
+  },
+  "Sim(p=0.1,q=0.0)": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.8552631578947368,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8552631578947368,
+     "lost": 0.0
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.972972972972973,
+     "stale": 0.0,
+     "misattribution": 0.3918918918918919,
+     "clean": 0.5945945945945946,
+     "lost": 0.0
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.9024390243902439,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.9024390243902439,
+     "lost": 0.0
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7682926829268293,
+     "stale": 0.0,
+     "misattribution": 0.024390243902439025,
+     "clean": 0.7439024390243902,
+     "lost": 0.0
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.8113207547169812,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8113207547169812,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8148148148148148,
+     "stale": 0.05555555555555555,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.7407407407407407,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.8502673796791443,
+     "stale": 0.0,
+     "misattribution": 0.0213903743315508,
+     "clean": 0.8288770053475936,
+     "lost": 0.0
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.9215686274509803,
+     "stale": 0.1568627450980392,
+     "misattribution": 0.09803921568627451,
+     "clean": 0.6862745098039216,
+     "lost": 0.0
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 5
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 7
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 8
+    }
+   }
+  },
+  "Sim(p=0.0,q=0.1)": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.7368421052631579,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.7368421052631579,
+     "lost": 0.17105263157894737
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.9054054054054054,
+     "stale": 0.0,
+     "misattribution": 0.3918918918918919,
+     "clean": 0.527027027027027,
+     "lost": 0.06756756756756757
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.7804878048780488,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.7804878048780488,
+     "lost": 0.13414634146341464
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7195121951219512,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.7195121951219512,
+     "lost": 0.07317073170731707
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.7735849056603774,
+     "stale": 0.03773584905660377,
+     "misattribution": 0.0,
+     "clean": 0.7358490566037735,
+     "lost": 0.03773584905660377
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.7962962962962963,
+     "stale": 0.05555555555555555,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.7222222222222222,
+     "lost": 0.037037037037037035
+    },
+    "single": {
+     "n": 187,
+     "current": 0.7647058823529411,
+     "stale": 0.0,
+     "misattribution": 0.0213903743315508,
+     "clean": 0.7433155080213903,
+     "lost": 0.10160427807486631
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.8823529411764706,
+     "stale": 0.1568627450980392,
+     "misattribution": 0.09803921568627451,
+     "clean": 0.6862745098039216,
+     "lost": 0.058823529411764705
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 7
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 7
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 11
+    }
+   }
+  },
+  "Sim(p=0.05,q=0.05)": {
+   "probes": {
+    "context_dependent": {
+     "n": 76,
+     "current": 0.8421052631578947,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8421052631578947,
+     "lost": 0.02631578947368421
+    },
+    "distractor": {
+     "n": 74,
+     "current": 0.9324324324324325,
+     "stale": 0.0,
+     "misattribution": 0.36486486486486486,
+     "clean": 0.6081081081081081,
+     "lost": 0.04054054054054054
+    },
+    "intent_shift": {
+     "n": 82,
+     "current": 0.8658536585365854,
+     "stale": 0.0,
+     "misattribution": 0.0,
+     "clean": 0.8658536585365854,
+     "lost": 0.06097560975609756
+    },
+    "narrower_exception": {
+     "n": 82,
+     "current": 0.7560975609756098,
+     "stale": 0.0,
+     "misattribution": 0.012195121951219513,
+     "clean": 0.7439024390243902,
+     "lost": 0.036585365853658534
+    },
+    "rephrasing": {
+     "n": 53,
+     "current": 0.8301886792452831,
+     "stale": 0.018867924528301886,
+     "misattribution": 0.0,
+     "clean": 0.8301886792452831,
+     "lost": 0.0
+    },
+    "reversal": {
+     "n": 54,
+     "current": 0.8333333333333334,
+     "stale": 0.14814814814814814,
+     "misattribution": 0.018518518518518517,
+     "clean": 0.7037037037037037,
+     "lost": 0.0
+    },
+    "single": {
+     "n": 187,
+     "current": 0.7807486631016043,
+     "stale": 0.0,
+     "misattribution": 0.016042780748663103,
+     "clean": 0.7700534759358288,
+     "lost": 0.0748663101604278
+    },
+    "strength_change": {
+     "n": 51,
+     "current": 0.8823529411764706,
+     "stale": 0.058823529411764705,
+     "misattribution": 0.09803921568627451,
+     "clean": 0.7843137254901961,
+     "lost": 0.0196078431372549
+    }
+   },
+   "merges": {
+    "rephrasing": {
+     "expected": 65,
+     "missed": 11
+    },
+    "reversal": {
+     "expected": 67,
+     "missed": 10
+    },
+    "strength_change": {
+     "expected": 58,
+     "missed": 5
+    }
+   }
+  }
+ }
+}

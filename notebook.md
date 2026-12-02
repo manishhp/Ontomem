@@ -771,3 +771,10 @@ F6 change.
   `rewrite.status` (accepted, rejected with the failing checks, invalid, failure). Failures are counted and
   mark the run incomplete.
 - **Not yet run.** It needs the GPU, which `make gate2` holds; one Ollama server at a time.
+
+### Gate 2 result (full dev, 50 users, qwen2.5:7b)
+- **Run.** `make gate2` at 226968d. Complete, with no failures, invalid replies, retries or transport errors.
+  `summary.json` says dirty only because the cassettes grew during the run.
+- **Result: PASS** on the pre-registered mark (best S2 = S2-eager-storekeys). It also passes on users 10–49
+  alone, the users not used for field-prompt revision 1.
+- **Full report:** `results/gate2-dev50/qwen2.5_7b/gate2.md` (`scripts/gate2_report.py`).
