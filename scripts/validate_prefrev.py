@@ -111,6 +111,7 @@ def wordings(lex: lx.Lexicon, split: str) -> dict[str, set[str]]:
         w[tab] = {p.strip() for n in raw[tab] for p in raw[tab][n][split]}
     w["smalltalk"] = set(raw["smalltalk"][split])
     w["template"] = {x for t in lex.templates if t.split == split for x in (t.self, t.other)}
+    w["distractor phrase"] = {x for d in lex.distractors(split) for x in (d[1], d[3])}
     return {k: {x.lower() for x in v} for k, v in w.items()}
 
 
@@ -137,14 +138,18 @@ def hygiene(lex, data) -> tuple[list[str], dict]:
     for s, (turns, probes) in data.items():
         for t in turns:
             if t["is_preference"]:
-                if t["phrase"] not in lex.phrases(t["gold"]["concept"], s):
+                pairs = {(c, p) for d in lex.distractors(s) for c, p in ((d[0], d[1]), (d[2], d[3]))}
+                if t["pair_phrase"] and (t["gold"]["concept"], t["phrase"]) not in pairs:
+                    errs.append(f"{t['sid']}: pair phrase {t['phrase']!r} not a {s} pair")
+                elif not t["pair_phrase"] and t["phrase"] not in lex.phrases(t["gold"]["concept"], s):
                     errs.append(f"{t['sid']}: phrase {t['phrase']!r} not in {s} pool")
                 if tpl_split[t["template_id"]] != s:
                     errs.append(f"{t['sid']}: template {t['template_id']} not {s}")
             elif t["text"] not in lex.smalltalk(s):
                 errs.append(f"{t['sid']}: small talk not from {s}")
         for p in probes:
-            if p["phrase"] not in lex.phrases(p["slot"]["concept"], s) or tpl_split[p["template_id"]] != s:
+            pair_ok = p["phrase"] in {x for d in lex.distractors(s) for x in (d[1], d[3])}
+            if (p["phrase"] not in lex.phrases(p["slot"]["concept"], s) and not pair_ok) or tpl_split[p["template_id"]] != s:
                 errs.append(f"{p['pid']}: probe wording not from {s}")
     # report only: dev/test phrases containing a whole train phrase as a token run
     train_toks = [(p, lx.tokens(p)) for p in ws["train"]["concept phrase"]]
@@ -183,6 +188,52 @@ def determinism() -> list[str]:
 
 
 # ------------------------------------------------------------------------------ reports
+def phrase_change(turns) -> dict[str, list[int]]:
+    """case type -> [revisions whose concept phrase differs from the statement before, revisions],
+    over revisions on the same concept as the statement before (same key, or keep-both same concept)."""
+    out = defaultdict(lambda: [0, 0])
+    for sts in case_lists(turns).values():
+        for prev, cur in zip(sts, sts[1:]):
+            if prev["gold"]["concept"] != cur["gold"]["concept"]:
+                continue
+            typ = cur["revision_type"]
+            if typ == "distractor":
+                typ = f"distractor ({cur['distractor_kind']})"
+            out[typ][0] += prev["phrase"] != cur["phrase"]
+            out[typ][1] += 1
+    return out
+
+
+def case_lists(turns) -> dict[str, list[dict]]:
+    cases = defaultdict(list)
+    for t in turns:
+        if t["is_preference"]:
+            cases[t["case_id"]].append(t)
+    return cases
+
+
+def contains_label(phrase: str) -> bool:
+    tp = lx.tokens(phrase)
+    return any(contained(tp, lx.tokens(lab)) for lab in lx.all_labels())
+
+
+def label_containment(lex, data) -> list[list]:
+    rows = []
+    for s in ("train", "dev", "test"):
+        ps = sorted({p for c in lex.stateable() for p in lex.phrases(c, s)}
+                    | {x for d in lex.distractors(s) for x in (d[1], d[3])})
+        exact = sum(p in lx.all_labels() for p in ps)
+        cont = sum(contains_label(p) for p in ps)
+        row = [f"{s} pool + pair phrases", len(ps), f"{exact / len(ps):.3f}", f"{cont / len(ps):.3f}"]
+        rows.append(row)
+        if s in data:
+            prefs = [t for t in data[s][0] if t["is_preference"]]
+            exact = sum(t["phrase"] in lx.all_labels() for t in prefs)
+            cont = sum(contains_label(t["phrase"]) for t in prefs)
+            rows.append([f"{s} statements", len(prefs), f"{exact / len(prefs):.3f}", f"{cont / len(prefs):.3f}"])
+    return rows
+
+
 def case_types(turns) -> Counter:
     cases = defaultdict(list)
     for t in turns:
@@ -257,7 +308,8 @@ def examples(turns, k=3) -> str:
                 g = t["gold"]
                 out.append(f"  - {t['date'][:10]} [{t['revision_type']}] \"{t['text']}\"  \n"
                            f"    key `{t['gold_key']}`, {g['polarity']} {g['strength']}"
-                           f"{', label' if t['uses_label'] else ''}")
+                           f"{', label' if t['uses_label'] else ''}"
+                           f"{', rules: ' + ', '.join(t['rules']) if t['rules'] else ''}")
     return "\n".join(out)
 
 
@@ -334,14 +386,46 @@ def main() -> int:
                   "probes min", "median", "max", "median span (days)"]),
            "", f"Advice-domain share of statements (legal, medical, therapy): "
                + ", ".join(f"{s} {advice[s]:.1%}" for s in SPLITS) + "."]
+    fam_of = {**{m: "same-key" for m in gen.MERGE}, **{k: "keep-both" for k in gen.KEEP_BOTH}, "single": "single"}
+    md += ["", "## Case mix by family", "",
+           dist_table({s: Counter(fam_of[k] for k, v in d["case type"][s].items() for _ in range(v)) for s in SPLITS},
+                      ["same-key", "keep-both", "single"])]
+    md += ["", "## Concept phrase changed within a case", "",
+           "Revisions on the same concept as the statement before them; share whose concept phrase differs. "
+           "Rephrasing: always. Reversal, strength change and the same-concept keep-both types (intent shift, "
+           "context, holder distractor; the latter by our choice, so a phrase change does not signal a same-key "
+           "revision): every other such revision of a user, from a seeded start, so half by design.", ""]
+    pc = {s: phrase_change(data[s][0]) for s in SPLITS}
+    order = [*gen.MERGE, "intent_shift", "context_dependent", "distractor (holder)"]
+    md.append(table([[k] + [f"{pc[s][k][0]}/{pc[s][k][1]} = {pc[s][k][0] / pc[s][k][1]:.2f}" if pc[s][k][1] else "-"
+                            for s in SPLITS] for k in order]
+                    + [["same-key total"] + [f"{sum(pc[s][k][0] for k in gen.MERGE)}/{sum(pc[s][k][1] for k in gen.MERGE)}"
+                                             f" = {sum(pc[s][k][0] for k in gen.MERGE) / sum(pc[s][k][1] for k in gen.MERGE):.2f}"
+                                             for s in SPLITS]], ["revision type", *SPLITS]))
+    rules = {s: Counter(r for t in data[s][0] if t["is_preference"] for r in t["rules"]) for s in SPLITS}
+    nst = {s: sum(t["is_preference"] for t in data[s][0]) for s in SPLITS}
+    md += ["", "## Plausibility rules", "",
+           "Statements whose case draw was changed by each rule (lexicon [plausible]): aspect-domain (aspect not "
+           "plausible in the domain, redrawn), context-domain (context not plausible in the domain, redrawn), "
+           "one-modifier (aspect and context both drawn: context set to any). A statement can count under more "
+           "than one rule.", "",
+           table([[k] + [f"{rules[s][k]} / {nst[s]}" for s in SPLITS] for k in ("aspect-domain", "context-domain", "one-modifier")]
+                 + [["any rule"] + [f"{sum(1 for t in data[s][0] if t['is_preference'] and t['rules'])} / {nst[s]}" for s in SPLITS]],
+                 ["rule", *SPLITS])]
     md += ["", "## Label share (exact prefLabel or altLabel as the concept phrase)", "",
            table([[s, f"{label[s]['statements_n']} / {label[s]['statements_of']} = {label[s]['statements']:.3f}",
                    f"{label[s]['probes']:.3f}", "none" if s == "train" else "0.30"] for s in SPLITS],
                  ["split", "statements", "probe questions", "cap"])]
+    md += ["", "Exact label vs whole-word containment (any ontology prefLabel or altLabel, of any concept, "
+               "appearing as a whole-word run inside the phrase; exact matches count as contained). Report only.", "",
+           table(label_containment(lex, data), ["phrases", "n", "exact label", "contains a label"])]
     md += ["", "## Phrase pools", "",
            table(pool_sizes(lex), ["split", "concepts", "phrases", "of which labels", "min / concept", "median",
                                    "max", "distractor pairs", "statement templates", "probe templates"]),
            "", f"Container concepts with no phrases (not stated by users): {', '.join(sorted(lex.containers))}.", "",
+           "AltLabels kept out of the pools because they name a member, not the concept (candidates for an "
+           "ontology fix): " + "; ".join(f"{c}: {', '.join(lex.raw['concept'][c]['not_synonyms'])}"
+                                       for c in lex.stateable() if lex.raw["concept"][c].get("not_synonyms")) + ".", "",
            "Report only: dev/test phrases that contain a whole train phrase as a token run "
            + "; ".join(f"{s}: {contain[s]['n']} of {contain[s]['of']}" for s in contain) + ". Examples: "
            + "; ".join(f"{p!r} ⊃ {q}" for s in contain for p, q in contain[s]["examples"][:4]) + "."]
@@ -370,7 +454,8 @@ def main() -> int:
     (OUT / "validation.md").write_text("\n".join(md))
     js = {"checks": {k: {"pass": not v, "errors": v[:50]} for k, v in checks.items()}, "label_share": label,
           "advice_share": advice, "distributions": {k: {s: dict(sorted(c.items())) for s, c in v.items()} for k, v in d.items()},
-          "calls_dev": call_info, "phrase_containment": {s: {"n": v["n"], "of": v["of"]} for s, v in contain.items()}}
+          "calls_dev": call_info, "phrase_change": {s: dict(v) for s, v in pc.items()},
+          "rules": {s: dict(v) for s, v in rules.items()}, "phrase_containment": {s: {"n": v["n"], "of": v["of"]} for s, v in contain.items()}}
     (OUT / "validation.json").write_text(json.dumps(js, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
     for k, v in checks.items():
         print(f"{'PASS' if not v else 'FAIL'}  {k}" + ("" if not v else f": {v[:3]}"))

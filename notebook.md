@@ -361,3 +361,84 @@ Code: `src/prefrev/bench/` (`lexicon.toml`, `templates.toml`, `lexicon.py`, `gen
 - 101 of 307 dev phrases contain a whole train phrase as a token run, e.g. "a glass of wine" ⊃ "wine". This is
   reported only. Exact phrases are disjoint, but token overlap is not controlled.
 - There are only 8 concept-distractor pairs per split, so the same pair recurs across users.
+
+## 2026-12-02 (cont.): F4 part B review: five fixes (Harsh)
+
+**Accepted as proposed:** the 12 never-stated container concepts, aspects only on standing statements in taste
+domains, no neutral polarity, and the dirty-tree lock. Train and dev are regenerated. Every number below is from
+`results/prefrev/validation.md`. All four checks pass, and a second `make prefrev` gave identical sha256 for
+the data files and `MANIFEST.json`.
+
+1. **Phrases name the concept, and rephrasings rephrase it.**
+   - **Pools rewritten.** Every pool phrase in `lexicon.toml` is now a paraphrase of the whole concept
+     ("japanese food", "japanese cooking", "food from japan"), never a member. Gyoza, tempura, punk rock, metal
+     and the like are gone. This applies to leaves too, so that any two phrases of a concept name the same slot.
+   - **AltLabels kept out.** 20 ontology altLabels name a member rather than the concept, so they are listed
+     in `not_synonyms` and stay out of the pools. They are blues (jazz), steak (beef), sashimi and sushi rolls
+     (sushi), espresso and lattes (coffee), red and white wine, shellfish, spaghetti, indie rock, epic fantasy,
+     picnics, tinder, mutual funds, bitcoin, arbitration, acupuncture, anki, and video calls (phone calls).
+     They are candidates for an ontology fix.
+   - **Phrase policy.**
+     - Rephrasing always uses another pool phrase.
+     - Reversal and strength change use another phrase every other time per user, from a seeded start, so
+       exactly half up to one per user.
+     - A plain seeded coin gave 133/225 = 0.59 in dev, so I made the split exact.
+     - **My addition:** intent shift, context-dependent and holder distractors (keep-both types on the same
+       concept) follow the same half rule. A phrase change then does not signal a same-key revision.
+   - **Anchors** take a label phrase only if the label cap leaves room for the case's later statements to reuse it.
+   - **Probes** use a random pool phrase of the slot's concept. Distractor-pair slots keep the pair phrase.
+   - **Share of revisions whose concept phrase differs from the statement before (dev):**
+
+     | type | different | share |
+     | --- | --- | --- |
+     | reversal | 31/65 | 0.48 |
+     | strength change | 30/59 | 0.51 |
+     | rephrasing | 66/66 | 1.00 |
+     | intent shift | 21/41 | 0.51 |
+     | context-dependent | 20/38 | 0.53 |
+     | holder distractor | 9/16 | 0.56 |
+     | all same-key | 127/190 | 0.67 |
+
+     Train: reversal 0.51, strength change 0.49, all same-key 0.66.
+   - This supersedes part B's "same concept means the same phrase within a case".
+2. **Plausible combinations.**
+   - `lexicon.toml [plausible.<domain>]` lists the contexts and aspects that make sense per domain. Examples:
+     therapy allows home and work, and finance allows only work.
+   - An implausible draw is redrawn among the allowed values. If both an aspect and a context are drawn, the
+     context becomes `any`, so a sentence has at most one aspect or context phrase.
+   - Statements changed per rule, dev (train):
+     - aspect-domain: 20/849 (8/1,567)
+     - context-domain: 114/849 (178/1,567)
+     - one-modifier: 15/849 (28/1,567)
+     - any rule: 140/849 (214/1,567)
+   - Dev context any is now 72.2%; aspect general is 90.7%.
+3. **Distractor pairs.**
+   - There are 21 hand-written pairs per split. Their phrases are disjoint across splits and from other splits'
+     pools.
+   - Each pair shares a whole word that is not a stopword. The 5-letter-prefix rule is dropped.
+   - The two concepts are never ancestor and descendant.
+   - Pair phrases live in the pair entry, not the pool, because "spicy thrillers" names a kind of thriller.
+   - Dev cases: 21 concept and 16 holder distractors.
+4. **Case mix.**
+   - Families are drawn same-key 3 : keep-both 3 : single 1.
+   - Dev has 158 same-key, 157 keep-both and 187 single cases; train has 285, 298 and 344.
+   - Dev probes: 158 revised, 314 keep-both, 187 unrevised.
+5. **Label containment** (report only). A phrase "contains a label" when any ontology label or altLabel
+   appears in it as whole words.
+
+   | phrases | exact label | contains a label |
+   | --- | --- | --- |
+   | dev pool and pair phrases | 0.193 | 0.719 |
+   | dev statements | 0.192 | 0.687 |
+   | test pool and pair phrases | 0.023 | 0.608 |
+
+   - Dev/test phrases containing a whole train phrase: 180 of 340 dev and 145 of 277 test. Paraphrases of a
+     concept naturally repeat its noun ("a coffee" ⊃ "coffee").
+   - The dev exact-label share is 0.192, under the 0.30 cap.
+
+**Still weak** (seen in the dev examples):
+- Aspect wordings ignore number, as in "how much short-term holiday rentals costs".
+- The possessive past template gives "A close friend of mine's last go at …".
+- Plausibility is per domain, not per concept: "local places that do shows to binge" puts a place aspect on tv
+  series.
+- One altLabel pairing is debatable as a synonym: budgeting / "saving money".
