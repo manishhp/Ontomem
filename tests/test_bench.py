@@ -64,11 +64,31 @@ def test_lexicon_check_catches_related_pair_and_article(lex):
     raw["plausible"]["books"]["aspects"].append("place")
     errs = lx.check(raw, list(lex.templates))
     assert any("ancestor" in e for e in errs) and any("article" in e for e in errs)
-    assert any("place is set per concept" in e for e in errs)
+    assert any("are set per concept" in e for e in errs)
+
+
+def test_aspects_per_concept(lex):
+    turns, _ = gen.generate_split("dev", 50, lex=lex)
+    aspects = {t["gold"]["aspect"] for t in turns if t["is_preference"]}
+    assert {"price", "quality", "timing", "place"} <= aspects  # place occurs
+    for genre in ("horror_films", "rock", "fiction", "jazz", "comedy_films"):
+        assert set(lex.plausible(o_dom(genre), genre)[1]) <= {"general", "timing"}
+    assert {"price", "quality", "place"} <= set(lex.plausible("food", "sushi")[1])
+
+
+def o_dom(concept):
+    return gen.domain_of(concept)
+
+
+def test_misplaced_aspect_concepts_fails(lex):
+    raw = copy.deepcopy(lex.raw)
+    raw["concept"]["group_therapy"]["place"] = raw.pop("aspect_concepts")["place"]  # TOML pitfall: key after a table
+    errs = lx.check(raw, list(lex.templates))
+    assert any("aspect_concepts" in e for e in errs) and any("not allowed" in e for e in errs)
 
 
 def test_removed_altlabels_are_gone(lex):
-    for gone in ("blues", "steak", "picnics", "docs", "series", "learning", "saving money", "noodle soup"):
+    for gone in ("blues", "steak", "picnics", "docs", "series", "learning", "saving money", "noodle soup", "airbnb"):
         assert gone not in lx.all_labels()
     assert "ramen noodle soup" in lx.labels()["ramen"][1]
     assert "viewing" in lex.containers and "family_gatherings" in lex.stateable()
@@ -164,10 +184,11 @@ def test_plausible_and_one_modifier(dev, lex):
             continue
         g = t["gold"]
         contexts, aspects = lex.plausible(t["domain"], g["concept"])
-        assert g["aspect"] != "place" or g["concept"] in lex.raw["place_concepts"]
+        if g["aspect"] in ("price", "quality", "place"):
+            assert g["concept"] in lex.raw["aspect_concepts"][g["aspect"]], t["sid"]
         assert g["context"] in contexts and g["aspect"] in aspects, t["sid"]
         assert g["aspect"] == "general" or g["context"] == "any", t["sid"]  # one modifier at most
-        assert g["aspect"] == "general" or (g["intent"] == "standing" and t["domain"] in gen.ASPECT_DOMAINS)
+        assert g["aspect"] == "general" or g["intent"] == "standing"
 
 
 def test_phrase_policy(lex):

@@ -63,11 +63,11 @@ class Lexicon:
 
     def plausible(self, domain: str, concept: str | None = None) -> tuple[tuple[str, ...], tuple[str, ...]]:
         """(contexts, aspects) allowed in the domain, each including "any" / "general". With a concept,
-        the place aspect is added when the concept has venues (place_concepts)."""
+        price, quality and place are added when [aspect_concepts] lists the concept."""
         p = self.raw["plausible"][domain]
         aspects = ("general", *p["aspects"])
-        if concept is not None and concept in self.raw.get("place_concepts", []) and p["aspects"]:
-            aspects += ("place",)
+        if concept is not None:
+            aspects += tuple(a for a in ("price", "quality", "place") if concept in self.raw["aspect_concepts"][a])
         return ("any", *p["contexts"]), aspects
 
     def distractors(self, split: str) -> list[tuple[str, str, str, str]]:
@@ -212,11 +212,19 @@ def check(raw: dict, templates: list[Template]) -> list[str]:
     pl = raw.get("plausible", {})
     if set(pl) != doms:
         errs.append(f"plausible: domains {sorted(set(pl) ^ doms)} missing or unknown")
-    if set(raw.get("place_concepts", [])) - set(concepts):
-        errs.append("place_concepts: unknown or container concepts")
+    ac = raw.get("aspect_concepts")
+    if not isinstance(ac, dict) or set(ac) != {"price", "quality", "place"}:
+        errs.append("aspect_concepts: top-level table with price, quality and place lists is required")
+    else:
+        for a, cs in ac.items():
+            if not cs or set(cs) - set(concepts):
+                errs.append(f"aspect_concepts.{a}: empty, or lists unknown or container concepts")
+    for c, pools in concepts.items():
+        if set(pools) != set(SPLITS):
+            errs.append(f"concept.{c}: keys {sorted(set(pools) - set(SPLITS))} not allowed (misplaced top-level key?)")
     for dname, v in pl.items():
-        if "place" in v.get("aspects", []):
-            errs.append(f"plausible.{dname}: place is set per concept (place_concepts), not per domain")
+        if set(v.get("aspects", [])) - {"timing"}:
+            errs.append(f"plausible.{dname}: price, quality and place are set per concept ([aspect_concepts])")
         if set(v.get("contexts", [])) - set(CONTEXTS):
             errs.append(f"plausible.{dname}: unknown contexts")
         if set(v.get("aspects", [])) - set(ASPECTS):

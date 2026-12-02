@@ -134,7 +134,7 @@ prc:lodging a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:travel 
 prc:hotels a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:lodging ;
     skos:prefLabel "hotels"@en ; skos:altLabel "hotel"@en, "resorts"@en .
 prc:holiday_rentals a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:lodging ;
-    skos:prefLabel "holiday rentals"@en ; skos:altLabel "vacation rentals"@en, "airbnb"@en .
+    skos:prefLabel "holiday rentals"@en ; skos:altLabel "vacation rentals"@en .
 prc:travel_activities a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:travel ;
     skos:prefLabel "travel activities"@en ; skos:altLabel "sightseeing"@en .
 prc:hiking a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:travel_activities ;

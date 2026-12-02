@@ -54,13 +54,12 @@ FAMILY_W = (3, 3, 1)  # same-key and keep-both cases equal in expectation
 ADVICE = ("legal", "medical", "therapy")
 ADVICE_WEIGHT = 0.15
 N_DOMAINS = (3, 5)
-ASPECT_DOMAINS = ("books", "food", "home_decoration", "movies", "music", "travel")
 HOLDERS = ("self", "partner", "child", "parent", "friend", "colleague")
 INTENTS = ("standing", "past", "plan")
 CONTEXTS = ("any", "home", "work", "travel", "social")
 ASPECTS = ("general", "price", "quality", "timing", "place")
 CONTEXT_W = (0.65, 0.0875, 0.0875, 0.0875, 0.0875)
-_OTHER_ASPECT = 0.20 / 0.70  # share of standing statements in taste domains that name an aspect
+_OTHER_ASPECT = 0.20 / 0.70  # share of standing statements (concepts that allow an aspect) that name one
 ASPECT_W = (1 - _OTHER_ASPECT,) + (_OTHER_ASPECT / 4,) * 4
 STRENGTHS = ("0.4", "0.7", "1.0")
 OPP = {"likes": "dislikes", "dislikes": "likes"}
@@ -194,7 +193,7 @@ class _User:
     def _slot(self, concept, *, aspect_general=False, also_domain=None) -> tuple[Slot, list[str]]:
         """Draw holder, intent, aspect and context; implausible draws are redrawn (rules record which).
 
-        Rules: aspect-plausible (aspect not plausible in the domain, or place for a concept without venues), context-domain (context not
+        Rules: aspect-plausible (aspect not plausible for the concept), context-domain (context not
         plausible in the domain, or in also_domain for a concept distractor), one-modifier (an aspect
         and a context drawn together: the context becomes "any", so a sentence has one modifier)."""
         dom = self.dom[concept]
@@ -203,11 +202,11 @@ class _User:
             ok_ctx = tuple(x for x in ok_ctx if x in self.lex.plausible(also_domain)[0])
         holder, intent = self._holder(), self._intent()
         rules, aspect = [], "general"
-        if not aspect_general and intent == "standing" and dom in ASPECT_DOMAINS:
+        if not aspect_general and intent == "standing" and len(ok_asp) > 1:
             aspect = self._w(ASPECTS, ASPECT_W)
-            if aspect not in ok_asp:
+            if aspect not in ok_asp:  # keep "names an aspect"; pick one the concept allows, uniformly
                 rules.append("aspect-plausible")
-                aspect = self._w(ok_asp, [ASPECT_W[ASPECTS.index(a)] for a in ok_asp])
+                aspect = self.rng.choice([a for a in ok_asp if a != "general"])
         context = self._w(CONTEXTS, CONTEXT_W)
         if context not in ok_ctx:
             rules.append("context-domain")

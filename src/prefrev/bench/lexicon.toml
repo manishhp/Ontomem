@@ -16,11 +16,20 @@
 #   their own wording (they may name a kind, e.g. spicy thrillers under mystery and thriller); they
 #   are used only for that case and are disjoint across splits. At least 20 pairs per split.
 # - [plausible.<domain>]: contexts and aspects that make sense in the domain; "any" and "general"
-#   are always allowed. Aspects other than general only in taste domains; the place aspect only for
-#   the concepts in `place_concepts` (those with venues).
+#   are always allowed. Timing is allowed per domain here; price, quality and place per concept in
+#   [aspect_concepts].
 # - holder / context / aspect / strength / smalltalk pools are split the same way.
 
 containers = ["film_genres", "music_genres", "decor_styles", "destinations", "lodging", "travel_activities", "date_activities", "learning_formats", "study_methods", "therapy_approaches", "therapy_formats", "treatment", "viewing"]
+
+# Aspects other than general, per concept (standing statements only). Price and quality only where a
+# price or quality makes sense (food and drink, lodging, venues, furnishings and decor styles, courses,
+# therapy and legal services), never on genres; place only for concepts with venues. Timing is set per
+# domain in [plausible].
+[aspect_concepts]
+price   = ["beef", "bohemian_decor", "chicken", "cinema_outings", "coffee", "drinks", "food", "furnishings", "group_therapy", "holiday_rentals", "hotels", "italian_cuisine", "japanese_cuisine", "lawyers", "legal_help", "lighting", "live_concerts", "meat", "mediation", "minimalist_decor", "omakase", "online_courses", "online_therapy", "pasta", "pizza", "prawns", "ramen", "seafood", "spicy_food", "sushi", "therapy", "wine"]
+quality = ["beef", "bohemian_decor", "chicken", "cinema_outings", "coffee", "drinks", "food", "furnishings", "group_therapy", "holiday_rentals", "hotels", "italian_cuisine", "japanese_cuisine", "lawyers", "legal_help", "lighting", "live_concerts", "meat", "mediation", "minimalist_decor", "omakase", "online_courses", "online_therapy", "pasta", "pizza", "prawns", "ramen", "seafood", "spicy_food", "sushi", "therapy", "wine"]
+place   = ["beef", "chicken", "cinema_outings", "coffee", "drinks", "food", "hotels", "italian_cuisine", "japanese_cuisine", "live_concerts", "meat", "museums", "omakase", "pasta", "pizza", "prawns", "ramen", "seafood", "spicy_food", "sushi", "wine"]
 
 # ------------------------------------------------------------------ books
 [concept.books]
@@ -249,7 +258,7 @@ test  = ["hotel", "staying at a hotel", "hotel bookings", "nights in hotels"]
 
 [concept.holiday_rentals]
 train = ["holiday rentals", "holiday lets", "renting a place on holiday", "self-catering rentals"]
-dev   = ["airbnb", "rental homes on holiday", "holiday homes to rent", "short-term holiday rentals"]
+dev   = ["rental homes on holiday", "holiday homes to rent", "short-term holiday rentals", "rented holiday places"]
 test  = ["vacation rentals", "rented holiday homes", "holiday apartments", "vacation lets"]
 
 [concept.hiking]
@@ -296,7 +305,7 @@ test  = ["lamps", "light fixtures", "lamps and lights", "room lighting"]
 # ------------------------------------------------------------------ dating
 [concept.dating]
 train = ["dating", "going on dates", "dating people", "the dating game"]
-dev   = ["the dating scene", "seeing people", "dating in general"]
+dev   = ["the dating scene", "meeting people to date", "dating in general"]
 test  = ["romantic dating", "meeting people for dates", "courtship"]
 
 [concept.dinner_dates]
@@ -481,29 +490,26 @@ dev   = ["support groups", "group therapy sessions", "therapy in a group", "supp
 test  = ["group treatment", "group-based therapy", "therapy circles"]
 
 # ------------------------------------------------------------------ plausible contexts and aspects per domain
-# The place aspect ("where to get ...", "the venues for ...") only for concepts with venues.
-place_concepts = ["beef", "chicken", "cinema_outings", "coffee", "drinks", "food", "hotels", "italian_cuisine", "japanese_cuisine", "live_concerts", "meat", "museums", "omakase", "pasta", "pizza", "prawns", "ramen", "seafood", "spicy_food", "sushi", "wine"]
-
 # "any" and "general" are always allowed. Aspects other than general are used only on standing
-# statements, and only in taste domains.
+# statements.
 [plausible.books]
 contexts = ["home", "travel", "social"]
-aspects  = ["price", "quality", "timing"]
+aspects  = ["timing"]
 [plausible.movies]
 contexts = ["home", "travel", "social"]
-aspects  = ["price", "quality", "timing"]
+aspects  = ["timing"]
 [plausible.music]
 contexts = ["home", "work", "travel", "social"]
-aspects  = ["price", "quality", "timing"]
+aspects  = ["timing"]
 [plausible.food]
 contexts = ["home", "work", "travel", "social"]
-aspects  = ["price", "quality", "timing"]
+aspects  = ["timing"]
 [plausible.travel]
 contexts = ["work", "social"]
-aspects  = ["price", "quality", "timing"]
+aspects  = ["timing"]
 [plausible.home_decoration]
 contexts = ["home", "work"]
-aspects  = ["price", "quality"]
+aspects  = []
 [plausible.dating]
 contexts = ["travel", "social"]
 aspects  = []
