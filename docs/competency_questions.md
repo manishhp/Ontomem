@@ -8,8 +8,11 @@ It runs each query on the example below and checks the exact answer.
 Parameters, such as a domain or a date, are written as concrete values for the example, and
 marked `# param`.
 
-The "most specific wins" rule and inherited confidence are read-time Python (`Store.stance`), not
-SPARQL; `tests/test_store.py` covers them. CQ3 and CQ7 are their SPARQL side.
+The "most specific wins" rule, the "mixed" stance (opposite polarities tied at the same
+specificity, e.g. dislikes seafood and likes japanese cuisine, asked about sushi) and inherited
+confidence are read-time Python (`Store.stance`), not SPARQL; `tests/test_store.py` covers them.
+CQ3 and CQ7 are their SPARQL side. The hierarchy is a polyhierarchy, and `skos:broader*` follows
+every path.
 
 ## Example (built with `Store.add`, in this order)
 
@@ -208,5 +211,5 @@ SELECT ?concept WHERE {
 }
 ```
 
-Expected: food, italian cuisine, pizza, pasta, spicy food, drinks, wine and omakase. Japanese
-cuisine, ramen, sushi and coffee have preferences.
+Expected: food, italian cuisine, pizza, pasta, spicy food, drinks, wine, omakase, seafood, prawns,
+meat, chicken and beef. Japanese cuisine, ramen, sushi and coffee have preferences.

@@ -7,6 +7,9 @@
 # Levels: domain -> category -> item. Some items sit directly under a domain (depth 2);
 # omakase sits under sushi (depth 4).
 # Only skos:broader is stated; skos:narrower is its inverse and is not repeated.
+# Polyhierarchy is allowed: a concept may have several broader concepts (sushi is under both
+# japanese cuisine, a dish branch, and seafood, an ingredient branch). The graph must stay acyclic;
+# prefrev.ontology checks this on load.
 # Every concept has one prefLabel and 1-3 altLabels; labels are lower case and unique across concepts.
 
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -81,7 +84,7 @@ prc:food a skos:Concept ; skos:inScheme prc:scheme ; skos:topConceptOf prc:schem
     skos:prefLabel "food"@en ; skos:altLabel "eating"@en, "cuisine"@en .
 prc:japanese_cuisine a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
     skos:prefLabel "japanese cuisine"@en ; skos:altLabel "japanese food"@en .
-prc:sushi a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:japanese_cuisine ;
+prc:sushi a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:japanese_cuisine, prc:seafood ;
     skos:prefLabel "sushi"@en ; skos:altLabel "sashimi"@en, "sushi rolls"@en .
 prc:omakase a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:sushi ;
     skos:prefLabel "omakase"@en ; skos:altLabel "omakase dinner"@en, "chef's choice sushi"@en .
@@ -95,6 +98,16 @@ prc:pasta a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:italian_c
     skos:prefLabel "pasta"@en ; skos:altLabel "spaghetti"@en, "pasta dishes"@en .
 prc:spicy_food a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
     skos:prefLabel "spicy food"@en ; skos:altLabel "hot food"@en, "spicy dishes"@en .
+prc:seafood a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
+    skos:prefLabel "seafood"@en ; skos:altLabel "fish and seafood"@en, "shellfish"@en .
+prc:prawns a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:seafood ;
+    skos:prefLabel "prawns"@en ; skos:altLabel "shrimp"@en .
+prc:meat a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
+    skos:prefLabel "meat"@en ; skos:altLabel "meat dishes"@en .
+prc:chicken a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:meat ;
+    skos:prefLabel "chicken"@en ; skos:altLabel "poultry"@en .
+prc:beef a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:meat ;
+    skos:prefLabel "beef"@en ; skos:altLabel "steak"@en .
 prc:drinks a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:food ;
     skos:prefLabel "drinks"@en ; skos:altLabel "beverages"@en .
 prc:coffee a skos:Concept ; skos:inScheme prc:scheme ; skos:broader prc:drinks ;

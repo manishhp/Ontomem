@@ -5,10 +5,16 @@ and SHACL (every add) see the same data. Key assignment is not done here; caller
 
 Read-time stance (fixed Python, no model): among active preferences of the same holder and
 intent that apply to the query (same concept or an ancestor, same context or a broader one, same
-aspect or "general"), the most specific wins: fewest concept levels up, then nearest context, then
-a specific aspect over "general", then the latest. A preference inherited from an ancestor concept
-gives an inferred stance ("probably likes/dislikes") whose confidence is strength * INHERIT_DECAY
-per level, so any explicit statement on the concept itself overrides it.
+aspect or "general"), the most specific wins: fewest concept levels up (shortest path in the
+polyhierarchy), then nearest context, then a specific aspect over "general". If the most specific
+preferences include both likes and dislikes (e.g. dislikes seafood, likes japanese cuisine, asked
+about sushi), the stance is MIXED and carries all of them; otherwise the latest of them wins.
+A preference inherited from an ancestor concept gives an inferred stance ("probably likes/
+dislikes") whose confidence is strength * inherit_decay per level, so any explicit statement on
+the concept itself overrides it.
+
+SHACL runs on every add by default. Bulk runs may pass validate=False and call check() once per
+user instead, provided every stored preference is validated before metrics are computed.
 """
 from __future__ import annotations
 
@@ -21,7 +27,8 @@ from rdflib.namespace import RDF
 
 from prefrev import ontology as o
 
-INHERIT_DECAY = 0.5  # v0 constant, not validated; recorded in notebook.md
+INHERIT_DECAY = 0.5  # default; a Store parameter for the -defaults ablation (notebook.md)
+MIXED = o.POL.mixed  # read-time only: never stored (not in the shapes' polarity list)
 OPPOSITE = {o.POL.likes: o.POL.dislikes, o.POL.dislikes: o.POL.likes}
 _KEY_PROPS = ("holder", "concept", "aspect", "intent", "context")
 
@@ -65,27 +72,30 @@ class Record:
 
 @dataclass(frozen=True)
 class Stance:
-    polarity: URIRef
-    confidence: float
-    inferred: bool
+    polarity: URIRef               # likes, dislikes, neutral, or MIXED
+    confidence: float | None       # None when MIXED
+    inferred: bool                 # True if the deciding preferences sit on an ancestor concept
     levels_up: int
-    source: Record
+    sources: tuple[Record, ...]    # the winner, or every tied like and dislike when MIXED
 
 
 class Store:
-    def __init__(self, validate: bool = True):
+    def __init__(self, validate: bool = True, inherit_decay: float = INHERIT_DECAY):
         self.g: Graph = o.ontology()
         self.validate = validate
+        self.inherit_decay = inherit_decay
         self._n = 0
 
     # ------------------------------------------------------------------ writing
     def add(self, pref: Pref, source_text: str, source_id: str) -> URIRef:
         """Store pref; an active preference with the same key gets validTo = pref.valid_from and
         supersededBy = the new one. Raises InvalidPreference (store unchanged) if SHACL rejects it."""
-        g = Graph()
-        for t in self.g:
-            g.add(t)
-        o.bind(g)
+        if self.validate:
+            g = o.bind(Graph())
+            for t in self.g:
+                g.add(t)
+        else:
+            g = self.g
         iri = o.PR[f"pref/{self._n + 1}"]
         src = self._source(g, source_id, source_text)
         g.add((iri, RDF.type, o.PR.Preference))
@@ -104,6 +114,12 @@ class Store:
                 raise InvalidPreference(report)
         self.g, self._n = g, self._n + 1
         return iri
+
+    def check(self) -> None:
+        """SHACL over the whole store; raises InvalidPreference. For bulk runs with validate=False."""
+        ok, report = o.validate(self.g)
+        if not ok:
+            raise InvalidPreference(report)
 
     @staticmethod
     def _source(g: Graph, source_id: str, text: str) -> URIRef:
@@ -150,7 +166,7 @@ class Store:
     def stance(self, holder: URIRef, concept: URIRef, aspect: URIRef = o.ASP.general,
                intent: URIRef = o.INT.standing, context: URIRef = o.CTX.any, at: datetime | None = None
                ) -> Stance | None:
-        up_c, up_x = o.ancestors(concept), o.ancestors(context)
+        up_c, up_x = o.up(concept), o.up(context)
         ranked = []
         for r in (self.as_of(at) if at else self.active()):
             k = r.key
@@ -158,12 +174,17 @@ class Store:
                 continue
             if k.aspect not in (aspect, o.ASP.general):
                 continue
-            levels = up_c.index(k.concept)
-            ranked.append(((levels, up_x.index(k.context), k.aspect != aspect, -r.valid_from.timestamp()), levels, r))
+            ranked.append(((up_c[k.concept], up_x[k.context], k.aspect != aspect), r))
         if not ranked:
             return None
-        _, levels, r = min(ranked, key=lambda x: x[0])
-        return Stance(r.polarity, r.strength * INHERIT_DECAY ** levels, levels > 0, levels, r)
+        best = min(spec for spec, _ in ranked)
+        tied = [r for spec, r in ranked if spec == best]
+        levels = best[0]
+        opposed = [r for r in tied if r.polarity in OPPOSITE]
+        if {r.polarity for r in opposed} == set(OPPOSITE):
+            return Stance(MIXED, None, levels > 0, levels, tuple(sorted(opposed, key=lambda r: r.valid_from)))
+        r = max(tied, key=lambda r: r.valid_from)
+        return Stance(r.polarity, r.strength * self.inherit_decay ** levels, levels > 0, levels, (r,))
 
     def exceptions(self) -> list[tuple[Record, Record]]:
         """(narrower, broader) pairs of active preferences with opposite polarity, same holder and
@@ -173,8 +194,8 @@ class Store:
         for n in act:
             for b in act:
                 if (b is not n and b.key.holder == n.key.holder and b.key.intent == n.key.intent
-                        and b.key.concept in o.ancestors(n.key.concept)[1:]
-                        and b.key.context in o.ancestors(n.key.context)
+                        and b.key.concept != n.key.concept and b.key.concept in o.up(n.key.concept)
+                        and b.key.context in o.up(n.key.context)
                         and b.key.aspect in (n.key.aspect, o.ASP.general)
                         and OPPOSITE.get(b.polarity) == n.polarity):
                     out.append((n, b))

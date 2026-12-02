@@ -100,5 +100,6 @@ def test_cq9_provenance(store):
 
 
 def test_cq10_coverage_gaps(store):
-    names = ["food", "italian_cuisine", "pizza", "pasta", "spicy_food", "drinks", "wine", "omakase"]
+    names = ["food", "italian_cuisine", "pizza", "pasta", "spicy_food", "drinks", "wine", "omakase",
+             "seafood", "prawns", "meat", "chicken", "beef"]
     assert set(run(store, "CQ10")) == {(str(o.PRC[n]),) for n in names}

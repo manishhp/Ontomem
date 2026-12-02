@@ -4,7 +4,7 @@ import pytest
 from rdflib.namespace import RDF
 
 from prefrev import ontology as o
-from prefrev.store import INHERIT_DECAY, InvalidPreference, Key, Pref, Store
+from prefrev.store import INHERIT_DECAY, MIXED, InvalidPreference, Key, Pref, Store
 
 D = lambda *a: datetime(2024, *a)  # noqa: E731
 
@@ -120,3 +120,49 @@ def test_exceptions(s):
     s.add(like(o.PRC.pizza, D(1, 4), holder=o.HLD.partner), "My partner likes pizza.", "t4")
     pairs = [(n.key.concept, b.key.concept) for n, b in s.exceptions()]
     assert pairs == [(o.PRC.sushi, o.PRC.japanese_cuisine)]
+
+
+def test_mixed_when_opposite_polarities_tie(s):
+    """dislikes seafood + likes japanese cuisine: sushi sits under both, one level up from each."""
+    a = s.add(like(o.PRC.seafood, D(1, 1), polarity=o.POL.dislikes), "I don't like seafood.", "t1")
+    b = s.add(like(o.PRC.japanese_cuisine, D(2, 1)), "I love Japanese food.", "t2")
+    st = s.stance(o.HLD.self, o.PRC.sushi)
+    assert st.polarity == MIXED and st.confidence is None and st.inferred and st.levels_up == 1
+    assert [r.iri for r in st.sources] == [a, b]
+    om = s.stance(o.HLD.self, o.PRC.omakase)
+    assert om.polarity == MIXED and om.levels_up == 2
+    pr = s.stance(o.HLD.self, o.PRC.prawns)
+    assert pr.polarity == o.POL.dislikes and pr.inferred and [r.iri for r in pr.sources] == [a]
+    assert s.stance(o.HLD.self, o.PRC.ramen).polarity == o.POL.likes
+    # an explicit statement on sushi ends the mix
+    s.add(like(o.PRC.sushi, D(3, 1)), "Sushi is fine, though.", "t3")
+    st2 = s.stance(o.HLD.self, o.PRC.sushi)
+    assert st2.polarity == o.POL.likes and not st2.inferred
+    assert s.stance(o.HLD.self, o.PRC.omakase).polarity == o.POL.likes  # one level up from sushi now wins
+
+
+def test_same_polarity_tie_is_not_mixed(s):
+    s.add(like(o.PRC.seafood, D(1, 1), polarity=o.POL.dislikes), "No seafood.", "t1")
+    b = s.add(like(o.PRC.japanese_cuisine, D(2, 1), polarity=o.POL.dislikes), "No Japanese food.", "t2")
+    st = s.stance(o.HLD.self, o.PRC.sushi)
+    assert st.polarity == o.POL.dislikes and [r.iri for r in st.sources] == [b]  # latest of the tie
+
+
+def test_mixed_is_never_stored(s):
+    with pytest.raises(InvalidPreference):
+        s.add(like(o.PRC.sushi, D(1, 1), polarity=MIXED), "?", "t1")
+
+
+def test_inherit_decay_is_a_parameter():
+    s = Store(inherit_decay=1.0)
+    s.add(like(o.PRC.japanese_cuisine, D(1, 1), polarity=o.POL.dislikes, strength=0.6), "No Japanese food.", "t1")
+    assert s.stance(o.HLD.self, o.PRC.ramen).confidence == pytest.approx(0.6)
+
+
+def test_bulk_mode_validates_once():
+    s = Store(validate=False)
+    s.add(like(o.PRC.sushi, D(1, 1)), "I love sushi.", "t1")
+    s.check()
+    s.add(like(o.PRC.ramen, D(1, 1), strength=1.5), "I love ramen more than anything.", "t2")  # not checked yet
+    with pytest.raises(InvalidPreference):
+        s.check()
