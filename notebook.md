@@ -751,3 +751,23 @@ F6 change.
   as a check; it is not the mark.
 - **Order of work.** CLAUDE.md now has Gate 2 on the template dev first, with the rewording pass built
   alongside (Harsh, 2026-12-02).
+
+### Item 4: rewording pass built (fake-model tests only; no real run yet)
+- **Code.** `src/prefrev/bench/reword.py`, prompt `docs/prompts/reword.md`, `scripts/reword_prefrev.py`
+  (`make reword`, `make reword-fake`).
+- **Rewriter.** qwen2:7b, temperature 0, seed 7, cap 80 tokens (card App. F), through the recorder.
+- **Scope.** Only preference statements are rewritten. Small talk and probes are unchanged. The test split is
+  refused before prereg.
+- **Kept spans.** Recovered from the split pools: concept phrase, holder words, strength adverb, context
+  phrase, aspect wording. The prompt asks for them word for word.
+- **Acceptance.**
+  - Hard (Harsh): the phrase and holder words survive verbatim; no ontology label is added.
+  - Proposed, on by default and switchable with `--checks`: context (phrase kept, no new context cue), intent
+    (plan/past cue words outside the kept spans), polarity (strong cue verbs decide, weak cues only if there
+    is none, a negation within 3 words flips a cue), and strength and aspect verbatim.
+- **Self-test.** Every train and dev template sentence, and every template form of all three splits, passes
+  every check unchanged.
+- **Rejected or failed rewrites keep the template sentence.** Each row records `template_text` and
+  `rewrite.status` (accepted, rejected with the failing checks, invalid, failure). Failures are counted and
+  mark the run incomplete.
+- **Not yet run.** It needs the GPU, which `make gate2` holds; one Ollama server at a time.

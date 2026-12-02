@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report reword reword-fake
 
 test:
 	.venv/bin/pytest -q
@@ -72,3 +72,11 @@ gate2-replay:
 
 gate2-report:
 	$(PY) scripts/gate2_report.py --run results/gate2-dev50/qwen2.5_7b
+
+# Rewording pass (card §4): qwen2:7b rewrites train and dev preference statements; only checked rewrites are kept.
+# Needs the GPU: do not run while another Ollama job (e.g. make gate2) is running.
+reword:
+	$(PY) scripts/reword_prefrev.py --split train dev
+
+reword-fake:
+	$(PY) scripts/reword_prefrev.py --fake --split dev
