@@ -1,0 +1,507 @@
+{
+ "S1": {
+  "3a": {
+   "updates": 69,
+   "reply_in_cassette": 69,
+   "raw_matches_cassette": 69,
+   "old_memory_present": 69,
+   "text_eq_old_memory": 56,
+   "text_eq_shown": 61,
+   "noop_but_old_memory_differs": 5
+  },
+  "3b_counts": {
+   "replaces": 8,
+   "combines": 0,
+   "other": 0
+  },
+  "3b_same_gold_slot": {
+   "replaces": 3,
+   "combines": 0,
+   "other": 0
+  },
+  "3b_items": [
+   {
+    "sid": "dev-u001-t15",
+    "class": "replaces",
+    "old_memory": "Into meeting people to date on the road",
+    "new_facts": [
+     "Utterly detest meeting people to date on vacation"
+    ],
+    "update_text": "Utterly detest meeting people to date on vacation",
+    "old_sid": "dev-u001-t14",
+    "same_gold_slot": true,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u002-t15",
+    "class": "replaces",
+    "old_memory": "Boyfriend is mildly put off by minimal decor during the workday",
+    "new_facts": [
+     "Boyfriend is into minimal decor during the workday"
+    ],
+    "update_text": "Boyfriend is into minimal decor during the workday",
+    "old_sid": "dev-u002-t08",
+    "same_gold_slot": true,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u004-t04",
+    "class": "replaces",
+    "old_memory": "Little one avoids episodic TV at get-togethers",
+    "new_facts": [
+     "Little one avoids flashcard decks"
+    ],
+    "update_text": "Little one avoids flashcard decks",
+    "old_sid": "dev-u004-t00",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u004-t07",
+    "class": "replaces",
+    "old_memory": "Mildly steer clear of boho decor on work days",
+    "new_facts": [
+     "Mildly into decorating the home"
+    ],
+    "update_text": "Mildly into decorating the home",
+    "old_sid": "dev-u004-t02",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u005-t02",
+    "class": "replaces",
+    "old_memory": "Girlfriend's last live performance experience was unhappy",
+    "new_facts": [
+     "Experienced biographical writing and regretted it"
+    ],
+    "update_text": "Experienced biographical writing and regretted it",
+    "old_sid": "dev-u005-t00",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u006-t11",
+    "class": "replaces",
+    "old_memory": "Appreciates jazz music in the afternoon",
+    "new_facts": [
+     "Steer clear of jazz music in the afternoon"
+    ],
+    "update_text": "Steer clear of jazz music in the afternoon",
+    "old_sid": "dev-u006-t04",
+    "same_gold_slot": true,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u009-t10",
+    "class": "replaces",
+    "old_memory": "Experienced boho on work days and sort of liked it",
+    "new_facts": [
+     "Experienced biographical writing and regretted it"
+    ],
+    "update_text": "Experienced biographical writing and regretted it",
+    "old_sid": "dev-u009-t08",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u009-t11",
+    "class": "replaces",
+    "old_memory": "Experienced biographical writing and regretted it",
+    "new_facts": [
+     "Experienced minimalist design and regretted it"
+    ],
+    "update_text": "Experienced minimalist design and regretted it",
+    "old_sid": "dev-u009-t10",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   }
+  ]
+ },
+ "S1-rules": {
+  "3a": {
+   "updates": 78,
+   "reply_in_cassette": 78,
+   "raw_matches_cassette": 78,
+   "old_memory_present": 78,
+   "text_eq_old_memory": 40,
+   "text_eq_shown": 49,
+   "noop_but_old_memory_differs": 9
+  },
+  "3b_counts": {
+   "replaces": 14,
+   "combines": 14,
+   "other": 1
+  },
+  "3b_same_gold_slot": {
+   "replaces": 4,
+   "combines": 0,
+   "other": 0
+  },
+  "3b_items": [
+   {
+    "sid": "dev-u001-t15",
+    "class": "replaces",
+    "old_memory": "Into meeting people to date on the road",
+    "new_facts": [
+     "Utterly detest meeting people to date on vacation"
+    ],
+    "update_text": "Utterly detest meeting people to date on vacation",
+    "old_sid": "dev-u001-t14",
+    "same_gold_slot": true,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u002-t02",
+    "class": "replaces",
+    "old_memory": "Utterly mean to drop plants",
+    "new_facts": [
+     "Mildly intends to quit pizza of any kind on the road"
+    ],
+    "update_text": "Mildly intends to quit pizza of any kind on the road",
+    "old_sid": "dev-u002-t00",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u002-t04",
+    "class": "replaces",
+    "old_memory": "Mildly intends to quit pizza of any kind on the road",
+    "new_facts": [
+     "Definitely detest refreshments among friends"
+    ],
+    "update_text": "Definitely detest refreshments among friends",
+    "old_sid": "dev-u002-t02",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u004-t02",
+    "class": "replaces",
+    "old_memory": "Little one avoids episodic TV at get-togethers",
+    "new_facts": [
+     "Mildly steer clear of boho decor on work days"
+    ],
+    "update_text": "Mildly steer clear of boho decor on work days",
+    "old_sid": "dev-u004-t00",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u004-t07",
+    "class": "replaces",
+    "old_memory": "Mildly steer clear of boho decor on work days",
+    "new_facts": [
+     "Mildly into decorating the home"
+    ],
+    "update_text": "Mildly into decorating the home",
+    "old_sid": "dev-u004-t02",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u004-t16",
+    "class": "replaces",
+    "old_memory": "Mildly into decorating the home",
+    "new_facts": [
+     "Mildly into motion pictures in the afternoon"
+    ],
+    "update_text": "Mildly into motion pictures in the afternoon",
+    "old_sid": "dev-u004-t07",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u005-t02",
+    "class": "replaces",
+    "old_memory": "Girlfriend's last live performance experience was unhappy",
+    "new_facts": [
+     "Experienced biographical writing and regretted it"
+    ],
+    "update_text": "Experienced biographical writing and regretted it",
+    "old_sid": "dev-u005-t00",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u005-t03",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it",
+    "new_facts": [
+     "Gave life histories on vacation a go and enjoyed it"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it",
+    "old_sid": "dev-u005-t02",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t04",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it",
+    "new_facts": [
+     "Liked Japanese cuisine"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine",
+    "old_sid": "dev-u005-t03",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t05",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine",
+    "new_facts": [
+     "Little one is mildly put off by novels in the afternoon"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon",
+    "old_sid": "dev-u005-t04",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t06",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon",
+    "new_facts": [
+     "Definitely appreciate meat-heavy dinners on the road"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road",
+    "old_sid": "dev-u005-t05",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t07",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road",
+    "new_facts": [
+     "Colleague detests beef dinners"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners",
+    "old_sid": "dev-u005-t06",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t08",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners",
+    "new_facts": [
+     "Steer clear of gigs at get-togethers"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers",
+    "old_sid": "dev-u005-t07",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t09",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers",
+    "new_facts": [
+     "Completely appreciate going to gigs on the road"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road",
+    "old_sid": "dev-u005-t08",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t10",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road",
+    "new_facts": [
+     "Truly appreciate rap music"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music",
+    "old_sid": "dev-u005-t09",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t12",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music",
+    "new_facts": [
+     "Mildly steers clear of fictional books in the afternoon"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon",
+    "old_sid": "dev-u005-t10",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t13",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon",
+    "new_facts": [
+     "Intends to take up meat dishes on vacation"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon, Intends to take up meat dishes on vacation",
+    "old_sid": "dev-u005-t12",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t14",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon, Intends to take up meat dishes on vacation",
+    "new_facts": [
+     "Girlfriend is hoping to try more live performances in the coming months"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon, Intends to take up meat dishes on vacation, Girlfriend is hoping to try more live performances in the coming months",
+    "old_sid": "dev-u005-t13",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t15",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon, Intends to take up meat dishes on vacation, Girlfriend is hoping to try more live performances in the coming months",
+    "new_facts": [
+     "Favourite books are fictional"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon, Intends to take up meat dishes on vacation, Girlfriend is hoping to try more live performances in the coming months, Favourite books are fictional",
+    "old_sid": "dev-u005-t14",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t16",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon, Intends to take up meat dishes on vacation, Girlfriend is hoping to try more live performances in the coming months, Favourite books are fictional",
+    "new_facts": [
+     "Mildly into Japanese fare"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Mildly into Japanese fare, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon, Intends to take up meat dishes on vacation, Girlfriend is hoping to try more live performances in the coming months, Favourite books are fictional",
+    "old_sid": "dev-u005-t15",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u005-t18",
+    "class": "combines",
+    "old_memory": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Mildly into Japanese fare, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon, Intends to take up meat dishes on vacation, Girlfriend is hoping to try more live performances in the coming months, Favourite books are fictional",
+    "new_facts": [
+     "Disliked rap music"
+    ],
+    "update_text": "Experienced biographical writing and regretted it, Gave life histories on vacation a go and enjoyed it, Liked Japanese cuisine, Mildly into Japanese fare, Little one is mildly put off by novels in the afternoon, Definitely appreciate meat-heavy dinners on the road, Colleague detests beef dinners, Steer clear of gigs at get-togethers, Completely appreciate going to gigs on the road, Truly appreciate rap music, Mildly steers clear of fictional books in the afternoon, Intends to take up meat dishes on vacation, Girlfriend is hoping to try more live performances in the coming months, Favourite books are fictional, Disliked rap music",
+    "old_sid": "dev-u005-t16",
+    "same_gold_slot": false,
+    "keeps_new": 1.0,
+    "keeps_old_only": 1.0
+   },
+   {
+    "sid": "dev-u006-t03",
+    "class": "replaces",
+    "old_memory": "Put off by the dating scene",
+    "new_facts": [
+     "Mother avoids hip-hop albums in the afternoon"
+    ],
+    "update_text": "Mother avoids hip-hop albums in the afternoon",
+    "old_sid": "dev-u006-t00",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u006-t11",
+    "class": "replaces",
+    "old_memory": "Appreciates jazz music in the afternoon",
+    "new_facts": [
+     "Steer clear of jazz music in the afternoon"
+    ],
+    "update_text": "Steer clear of jazz music in the afternoon",
+    "old_sid": "dev-u006-t04",
+    "same_gold_slot": true,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u006-t16",
+    "class": "replaces",
+    "old_memory": "Into jazz albums around the house",
+    "new_facts": [
+     "Definitely detest jazz concerts in the home"
+    ],
+    "update_text": "Definitely detest jazz concerts in the home",
+    "old_sid": "dev-u006-t14",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u007-t18",
+    "class": "replaces",
+    "old_memory": "Girlfriend intends to quit television shows",
+    "new_facts": [
+     "Girlfriend sort of steers clear of evening dinner dates, as a rule"
+    ],
+    "update_text": "Girlfriend sort of steers clear of evening dinner dates, as a rule",
+    "old_sid": "dev-u007-t17",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u008-t20",
+    "class": "replaces",
+    "old_memory": "Prefers real-life films among friends",
+    "new_facts": [
+     "Mildly prefer real-life films at get-togethers"
+    ],
+    "update_text": "Mildly prefer real-life films at get-togethers",
+    "old_sid": "dev-u008-t11",
+    "same_gold_slot": true,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u009-t10",
+    "class": "other",
+    "old_memory": "Experienced boho on work days and sort of liked it",
+    "new_facts": [
+     "Experienced biographical writing and regretted it"
+    ],
+    "update_text": "Experienced boho on work days and regretted it",
+    "old_sid": "dev-u009-t08",
+    "same_gold_slot": false,
+    "keeps_new": 0.5,
+    "keeps_old_only": 0.6
+   },
+   {
+    "sid": "dev-u009-t11",
+    "class": "replaces",
+    "old_memory": "Experienced boho on work days and regretted it",
+    "new_facts": [
+     "Experienced minimalist design and regretted it"
+    ],
+    "update_text": "Experienced minimalist design and regretted it",
+    "old_sid": "dev-u009-t10",
+    "same_gold_slot": false,
+    "rule": "equals a new fact"
+   },
+   {
+    "sid": "dev-u009-t13",
+    "class": "replaces",
+    "old_memory": "Close friend liked food from Japan",
+    "new_facts": [
+     "Close friend had a bad experience at a Japanese restaurant"
+    ],
+    "update_text": "Close friend had a bad experience at a Japanese restaurant",
+    "old_sid": "dev-u009-t07",
+    "same_gold_slot": true,
+    "rule": "equals a new fact"
+   }
+  ]
+ }
+}

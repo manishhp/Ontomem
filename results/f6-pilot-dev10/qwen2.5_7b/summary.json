@@ -1,0 +1,249 @@
+{
+  "model": [
+    {
+      "role": "fields",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 96,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s1_extract",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 256,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s1_update",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 512,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s2",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 48,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s4_choose",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 16,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "embed",
+      "backend": "ollama",
+      "tag": "nomic-embed-text:latest",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "quantisation": "F16",
+      "parameter_size": "137M",
+      "family": "nomic-bert",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 2048
+      }
+    }
+  ],
+  "git": {
+    "commit": "d48c84317c51bd476f729409352b074623bfd590",
+    "dirty": true
+  },
+  "seed": 7,
+  "started_at": "2026-12-02T14:01:39+00:00",
+  "finished_at": "2026-12-02T15:09:29+00:00",
+  "complete": true,
+  "calls": {
+    "asked": 2368,
+    "answered": 2368,
+    "failed": 0,
+    "retried": 0,
+    "transport_errors": 0,
+    "invalid_replies": 0,
+    "complete": true,
+    "failures": []
+  },
+  "split": "dev",
+  "users": [
+    "dev-u000",
+    "dev-u001",
+    "dev-u002",
+    "dev-u003",
+    "dev-u004",
+    "dev-u005",
+    "dev-u006",
+    "dev-u007",
+    "dev-u008",
+    "dev-u009"
+  ],
+  "gold_fields": false,
+  "sims": [
+    [
+      0.1,
+      0.0
+    ],
+    [
+      0.0,
+      0.1
+    ],
+    [
+      0.05,
+      0.05
+    ]
+  ],
+  "calls_by_pass": [
+    {
+      "pass": "fields (shared: S3, S4, S4-lookup)",
+      "asked": 201,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 185,
+      "cache_hits": 16,
+      "seconds_per_reply": 3.89,
+      "wall_seconds": 724.4
+    },
+    {
+      "pass": "S1",
+      "asked": 378,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 143,
+      "cache_hits": 235,
+      "seconds_per_reply": 7.421,
+      "wall_seconds": 1640.3
+    },
+    {
+      "pass": "S1-rules",
+      "asked": 378,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 125,
+      "cache_hits": 253,
+      "seconds_per_reply": 6.478,
+      "wall_seconds": 1533.9
+    },
+    {
+      "pass": "S2-strict-stateless",
+      "asked": 201,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 22,
+      "cache_hits": 179,
+      "seconds_per_reply": 0.295,
+      "wall_seconds": 8.3
+    },
+    {
+      "pass": "S2-strict-storekeys",
+      "asked": 201,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 22,
+      "cache_hits": 179,
+      "seconds_per_reply": 0.24,
+      "wall_seconds": 6.1
+    },
+    {
+      "pass": "S2-eager-stateless",
+      "asked": 201,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 22,
+      "cache_hits": 179,
+      "seconds_per_reply": 1.008,
+      "wall_seconds": 24.4
+    },
+    {
+      "pass": "S2-eager-storekeys",
+      "asked": 201,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 62,
+      "cache_hits": 139,
+      "seconds_per_reply": 0.884,
+      "wall_seconds": 60.3
+    },
+    {
+      "pass": "S4 embed (nomic)",
+      "asked": 430,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 9,
+      "cache_hits": 421,
+      "seconds_per_reply": 0.056,
+      "wall_seconds": 6.1
+    },
+    {
+      "pass": "S4 choose",
+      "asked": 177,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 38,
+      "cache_hits": 139,
+      "seconds_per_reply": 1.104,
+      "wall_seconds": 51.1
+    }
+  ]
+}
