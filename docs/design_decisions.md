@@ -82,3 +82,22 @@ be recovered.
 
 **Sources.** Harsh, Roadmap F6 follow-up (2026-12-02); card §2 as quoted. Re-score of the F5 run:
 `results/f6-merges-rescore-dev10/qwen2.5_7b/table.md`.
+
+## D-scoring: facts are scored by provenance, including Mem0's combined memories
+
+**Decision.** Each stored fact is judged by the gold labels of its *source statement*: the turn that wrote it.
+That gives its R (right slot), I (right holder) and V (value still current), as card §2 defines them per fact.
+- **Combined memories.** When Mem0 (S1, S1-rules) answers UPDATE with a memory that combines the old memory and
+  the new fact, that memory takes the sid of the turn that wrote it. It is scored as that statement only. The
+  older content carried inside it is neither credited as current nor counted as stale.
+- **Reported in every table.** Every table carries a "combined memories" count per system (merges table,
+  `harness/run.py`; classifier `s1.classify_update`). Keyed systems store each turn verbatim, so their count is
+  0 by construction.
+
+**Why.**
+- Card §2 defines R, I and V per fact. Judging a combined text against several statements would need a model
+  judge, which the card's metrics don't use.
+- The exposure is small and visible. F6 pilot: S1 0, S1-rules 14, all from one user (dev-u005), whose memories
+  pile up into one growing list (`results/f6-s1-checks-f6-pilot-dev10/qwen2.5_7b/report.md`).
+
+**Sources.** Harsh, Roadmap F6 → Gate 2 (2026-12-02); `docs/PAPER-CARD-PFM.md` §2.

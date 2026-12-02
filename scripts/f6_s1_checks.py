@@ -19,7 +19,6 @@ from __future__ import annotations
 import argparse
 import json
 import random
-import re
 from pathlib import Path
 
 from prefrev.harness.data import load_split_at
@@ -27,31 +26,7 @@ from prefrev.harness.systems import s1
 from prefrev.recorder import DEFAULT_CASSETTE_DIR, cassette_name, request_key
 
 ROOT = Path(__file__).resolve().parent.parent
-STOP = set("a an the and or of to in on at for with by is are was were be been it its this that i my me "
-           "user's users user their they them he she his her s".split())
-
-
-def words(s: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP}
-
-
-def cover(part: set[str], whole: set[str]) -> float:
-    return len(part & whole) / len(part) if part else 0.0
-
-
-def classify(text: str, old: str, facts: list[str]) -> tuple[str, dict]:
-    t, o = words(text), words(old)
-    if any(s1.same_text(text, f) for f in facts):
-        return "replaces", {"rule": "equals a new fact"}
-    n = max((words(f) for f in facts), key=lambda w: cover(w, t), default=set())
-    o_only = o - n
-    kn, ko = cover(n, t), cover(o_only, t)
-    info = {"keeps_new": round(kn, 2), "keeps_old_only": round(ko, 2)}
-    if kn >= 0.6 and ko < 0.5:
-        return "replaces", info
-    if kn >= 0.75 and ko >= 0.75:
-        return "combines", info
-    return "other", info
+classify = s1.classify_update
 
 
 def main() -> int:

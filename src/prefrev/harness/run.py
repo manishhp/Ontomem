@@ -89,6 +89,9 @@ def run(users, ctx: Ctx, sims=DEFAULT_SIMS, log=print) -> dict:
         system(*gold.make_sim(p, q))
 
     evals = {name: mx.evaluate(stores[name], users, ctx.split) for name in stores}
+    for name, e in evals.items():     # D-scoring: Mem0 memories that combine old and new (0 for keyed systems)
+        e["merges"]["combines"] = (s1.combines([d for ds in decisions[name].values() for d in ds])
+                                   if name in ("S1", "S1-rules") else 0)
     diag = {"fields": mx.field_accuracy(ctx.fields, users),
             "S4": mx.s4_diagnostics(decisions["S4"], users),
             "S4-lookup": mx.lookup_diagnostics(decisions["S4-lookup"], users),
@@ -218,12 +221,12 @@ def table(res: dict, header: str) -> str:
             "served from the cache). Seconds per call = recorded model time per reply, the same on replay. "
             "Live calls vs cache hits per run are in summary.json (`calls_by_pass`).", "",
             "## 2. Merges (card §2 in words; operational rule D-merges)", "",
-            "| system | expected | missed | missed rate | x closed earlier (not missed) | false | false per pref. statement | false: closer is keep-both | false within case |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+            "| system | expected | missed | missed rate | x closed earlier (not missed) | false | false per pref. statement | false: closer is keep-both | false within case | combined memories |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for n, e in ev.items():
         m = e["merges"]
         out.append(f"| {n} | {m['expected']} | {m['missed']} | {_f(m['missed_rate'])} | {m['x_closed_earlier']} | {m['false']} | "
-                   f"{_f(m['false_per_pref_statement'])} | {m['false_closer_keep_both']} | {m['false_within_case']} |")
+                   f"{_f(m['false_per_pref_statement'])} | {m['false_closer_keep_both']} | {m['false_within_case']} | {m.get('combines', 0)} |")
     out += ["", "## 3. Paper-comparable mix (0.8 × revised + 0.2 × unrevised), user-level 95% CI", "",
             "| system | current | stale | misattribution | clean | clean 95% CI | lost |", "| --- | --- | --- | --- | --- | --- | --- |"]
     for n, e in ev.items():

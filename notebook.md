@@ -725,3 +725,10 @@ F6 change.
 - **Stated in `gold.py`:** all settings use seed 7, so they read the same uniform stream (common random numbers)
   until a false-merge choice shifts it. Kept, since it lowers variance across settings. The noise is not
   independent between settings.
+
+### Item 2: D-scoring logged; combines count in every table
+- **Logged** in `docs/design_decisions.md` as D-scoring.
+- **The classifier moved** from `scripts/f6_s1_checks.py` to `s1.classify_update` without change (both reports
+  regenerate byte-identically).
+- **New column.** The harness merges table has a "combined memories" column: S1/S1-rules from their decisions,
+  0 for keyed systems.

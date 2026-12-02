@@ -248,3 +248,49 @@ def replay_decisions(user, decisions: list[dict], noop_fix: bool) -> tuple[FactS
                 store.close(old.fid, date, sid, reason="delete")
         assert next(rec, None) is None, sid
     return store, stats
+
+
+# ---- F6: sorting UPDATEs whose text changed (report only; storage is unaffected)
+_STOP = set("a an the and or of to in on at for with by is are was were be been it its this that i my me "
+            "user's users user their they them he she his her s".split())
+
+
+def _words(s: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in _STOP}
+
+
+def _cover(part: set[str], whole: set[str]) -> float:
+    return len(part & whole) / len(part) if part else 0.0
+
+
+def classify_update(text: str, old: str, facts: list[str]) -> tuple[str, dict]:
+    """A changed-text UPDATE: replaces (T is a new fact, or keeps >= 60% of the new fact N and < 50% of the old
+    memory's own words O'), combines (keeps >= 75% of both: old and new in one memory), or other."""
+    t, o = _words(text), _words(old)
+    if any(same_text(text, f) for f in facts):
+        return "replaces", {"rule": "equals a new fact"}
+    n = max((_words(f) for f in facts), key=lambda w: _cover(w, t), default=set())
+    kn, ko = _cover(n, t), _cover(o - n, t)
+    info = {"keeps_new": round(kn, 2), "keeps_old_only": round(ko, 2)}
+    if kn >= 0.6 and ko < 0.5:
+        return "replaces", info
+    if kn >= 0.75 and ko >= 0.75:
+        return "combines", info
+    return "other", info
+
+
+def combines(decisions: list[dict]) -> int:
+    """Applied UPDATEs (text changed) that keep both the old memory and a new fact in one memory."""
+    n = 0
+    for d in decisions:
+        if d.get("status") != "ok":
+            continue
+        applied = iter(d["applied"])
+        for it in d["items"]:
+            if it["event"] == "NONE":
+                continue
+            a = next(applied)
+            if a[0] == "UPDATE":
+                old = d["shown"][int(it["id"])]["text"]
+                n += classify_update(it["text"], old, d["facts"])[0] == "combines"
+    return n

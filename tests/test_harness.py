@@ -413,6 +413,17 @@ def test_s1_replay_decisions_matches_run(tmp_path):
     assert stats == {"updates": 1, "noop_updates": 1, "diverged": 0}
 
 
+def test_s1_combines_counts_only_applied_combined_updates(tmp_path):
+    script = s1_script([[{"id": "0", "text": "Loves sushi", "event": "ADD"}],
+                        [{"id": "0", "text": "Loves sushi, really hate sushi these days", "event": "UPDATE"}]])
+    _, run = s1.make(rules=False)
+    _, dec = run(s1_user(), ctx_with(script, tmp_path))
+    assert s1.classify_update("Loves sushi, really hate sushi these days", "Loves sushi",
+                              ["I really hate sushi these days"])[0] == "combines"
+    assert s1.classify_update("I really hate sushi these days", "Loves sushi", ["I really hate sushi these days"])[0] == "replaces"
+    assert s1.combines(json.loads(json.dumps(dec))) == 1
+
+
 def test_s1_same_text():
     assert s1.same_text("Loves  sushi.", "loves sushi") and s1.same_text("real-life films", "Real life films")
     assert not s1.same_text("Loves sushi", "Hates sushi")
