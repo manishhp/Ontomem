@@ -714,3 +714,14 @@ F6 change.
   check of whether the replaced memory was the same slot. Findings:
   - S1's are all "replaces", mostly of an unrelated memory.
   - S1-rules' "combines" are nearly all one user (dev-u005), whose memories pile up into one growing blob.
+
+## 2026-12-02 (cont.): Roadmap F6 → Gate 2
+
+### Item 1: the three Sim settings (not a bug)
+- **Each (p, q) has its own rng and stores.** A test shows that running other Sims first changes nothing.
+- **Outcomes do differ per probe.** The equal paper-mix current, stale and clean in the F6 pilot are an
+  arithmetic coincidence. One Sim gains revised probes and loses unrevised ones in amounts that cancel under
+  0.8/0.2; `lost` differs. Per-probe list: `results/f6-sim-check-f6-pilot-dev10/qwen2.5_7b/table.md`.
+- **Stated in `gold.py`:** all settings use seed 7, so they read the same uniform stream (common random numbers)
+  until a false-merge choice shifts it. Kept, since it lowers variance across settings. The noise is not
+  independent between settings.

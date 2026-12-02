@@ -6,6 +6,11 @@ statement, in date order, two uniforms are drawn from one random.Random(seed) st
 - false merge: with probability q, the statement takes the key of a random other active keyed fact of the
   same holder (gold) whose gold key differs, so it closes that fact. False merges stay with the right
   entity, as the paper observed for model keys (Table 11). If there is no such fact, nothing is injected.
+
+Each (p, q) gets its own random.Random(seed) and its own stores, so Sims never share state. With the same seed
+they read the same uniform stream (common random numbers) until a false-merge choice shifts it: settings differ
+only in their thresholds, which lowers the variance of comparisons across (p, q). The noise is therefore not
+independent between settings (F6 Gate-2 item 1).
 """
 from __future__ import annotations
 

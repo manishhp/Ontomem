@@ -499,6 +499,28 @@ def test_sim_rates_and_determinism():
     assert [d["key"] for d in a(users[0], None)[1]] == [d["key"] for d in b(users[0], None)[1]]
 
 
+def test_sims_share_no_state_and_use_common_random_numbers():
+    """Each (p, q) has its own rng and stores: running other Sims first changes nothing. Same seed => same draws."""
+    users = load_split("train", 5)
+
+    def keys(p, q, before=()):
+        for bp, bq in before:                       # run other Sims first, in this order
+            _, r = gold.make_sim(bp, bq)
+            for u in users:
+                r(u, None)
+        _, r = gold.make_sim(p, q)
+        return [[d["key"] for d in r(u, None)[1]] for u in users]
+    for pq in ((0.1, 0.0), (0.0, 0.1), (0.05, 0.05)):
+        others = [x for x in ((0.1, 0.0), (0.0, 0.1), (0.05, 0.05)) if x != pq]
+        assert keys(*pq) == keys(*pq, before=others) == keys(*pq, before=others[::-1])
+    # common random numbers: with q = 0 the stream is never shifted, so p = 0.1's misses are a subset of p = 0.3's
+    _, a = gold.make_sim(0.1, 0.0)
+    _, b = gold.make_sim(0.3, 0.0)
+    ma = {d["sid"] for u in users for d in a(u, None)[1] if d["status"] == "injected_miss"}
+    mb = {d["sid"] for u in users for d in b(u, None)[1] if d["status"] == "injected_miss"}
+    assert ma and ma <= mb
+
+
 # ---------------------------------------------------------------- pipeline
 def test_fake_pilot_end_to_end(tmp_path):
     out = tmp_path / "run"
