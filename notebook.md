@@ -201,3 +201,38 @@ quoted from files under `results/`; the file is named next to each.
   The paper's sentence "Copy, verbatim and in at most eight words, the span that answered the
   question at that time." is kept verbatim. Our closing line becomes "Reply with the span only,
   taken from the quoted message." Matching rules are unchanged: no punctuation stripping.
+
+## 2026-12-02: Gate 1 closed (run 2 final; tag `gate1-run2`)
+
+- **Gate 1 FAILS one mark:** stateless both keyed 0.889 against 0.438 ± 0.16. The other four marks
+  pass, and 27 questions qualify. Source: `results/gate1-run2/table.md`, commit `1d38ba9`, tag
+  `gate1-run2`. `make gate1-run2-replay` reproduces it offline; the outputs are byte-identical.
+- **The qualitative result reproduces.**
+  - Merge recall is 0.037 (stateless) and 0.111 (store-keys).
+  - Cross-question share is 0.097 and 0.278, against the paper's 0.042 and 0.294.
+  - Adding the store to the prompt raises both, as in the paper.
+- **Cause.** The paper's key prompt is unpublished: it is described in words only (App. E, p. 14),
+  and the prompts are in the authors' materials (App. F, p. 15). Our two wordings key 14% (run 1,
+  null allowed) and 89% (run 2, no null option) of stateless turns, against the paper's 51%
+  (1,198 of 2,369, App. E, p. 14). "Both keyed" follows the keying rate.
+- **Decision: S2 keeps both wordings as variants.**
+  - **S2-strict** is run 1's prompt (`docs/prompts/gate1_s2_*.md`, null allowed).
+  - **S2-eager** is run 2's prompt (`docs/prompts/gate1_s2_*_v2.md`, no null option).
+  - They bracket the paper's keying rate, so main-study claims must hold for both.
+  - Key output cap: on PrefRev, S2 uses the paper's 48 tokens for controlled-benchmark keys ("48 for
+    a key", App. F, p. 15). 32 stays for LongMemEval ("at most 32 tokens for an open-domain key",
+    App. F, p. 15).
+  - This is implemented when PrefRev S2 is built (Order of work 4); no code changes now.
+- **Invalid key replies** (`results/gate1/invalid_replies.md`, from `scripts/gate1_invalid_report.py`):
+  - Nearly all of them are truncated JSON: the reply stops mid-JSON, usually inside the value string.
+  - The rest are a handful of malformed-JSON replies (`"value": "A" or "B"`) and one prose reply.
+    There are no wrong-field replies.
+  - Without the null option the model writes long values (whole phrases or sentences of the turn), which run past
+    the 32-token cap. The cassette doesn't record `done_reason`, so the cap is the likely cause, not a
+    checked one.
+- **Stale exposure is higher than the paper's.** With no update resolution it is 0.926, against
+  0.719.
+  - This is likely a retrieval difference. Our ranker is plain BM25 over active facts, with no
+    recency term. The paper's ranker adds recency, with a half-life of 30 days and a floor of 0.15
+    (card §3, App. A). That would favour the newer of two matching facts.
+  - Nothing is changed.

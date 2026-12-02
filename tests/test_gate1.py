@@ -301,3 +301,20 @@ def test_revision_selects_prompts_and_fidelity_row(mini_questions, tmp_path):
     assert [f["paper"] for f in r2["fidelity"]] == [1198, 1657]
     assert all(f["paper_turns"] == 2369 and f["ours_turns"] == len(turns) for f in r2["fidelity"])
     assert "Fidelity (not a pass mark)" in r2["table"] and "1,198 / 2,369" in r2["table"]
+
+
+def test_invalid_reply_classifier():
+    import importlib.util
+    from pathlib import Path
+    path = Path(__file__).resolve().parent.parent / "scripts" / "gate1_invalid_report.py"
+    spec = importlib.util.spec_from_file_location("gate1_invalid_report", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    c = mod.classify
+    assert c('{"entity": "film", "attribute": "role", "value": "I would like to know') == "truncated JSON"
+    assert c('{"entity": "x", "attribute": "y", "value') == "truncated JSON"
+    assert c('{"entity": "x", "attribute": "y", "value": [{"day": "Tue", "time": "6:30') == "truncated JSON"
+    assert c("The message does not contain a property.") == "prose"
+    assert c('{"entity": "x", "value": "z"}') == "wrong fields"
+    assert c('{"entity": 3, "attribute": "y", "value": "z"}') == "wrong fields"
+    assert c('{"entity": "x", "attribute": "y", "value": "A" or "B"}') == "other"

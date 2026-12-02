@@ -115,6 +115,7 @@ Exact replication on the controlled benchmark is impossible: its data and code a
    - Stateless: merge recall ≤ 0.10 (paper 0.000), and both keyed within 0.438 ± 0.16.
    - Store-keys: merge recall ≤ 0.20 (paper 0.062), with a cross-question share above stateless (paper 0.294 vs 0.042).
    - This also shows our S2 matches the paper's key assigner.
+   - *Result (2026-12-02): FAIL on one mark.* Stateless both keyed is 0.889, against 0.438 ± 0.16. The other four marks pass, and 27 questions qualify. The qualitative result reproduces: merge recall is 0.037 (stateless) and 0.111 (store-keys), and cross-question share is 0.097 and 0.278, against the paper's 0.042 and 0.294. The cause is that the key prompt is unpublished: our two wordings key 14% and 89% of turns, against the paper's 51%. Source: `results/gate1-run2/table.md` (tag `gate1-run2`); the decision is in `notebook.md` (2026-12-02).
 2. **Check the shape against Table 16 on PrefRev.** Run the simulated keyer (gold keys with injected missed and false merges at rates p and q) across the same p × q grid with slot probes. The numbers won't match, because the benchmarks differ. The shape should: stale rises with p and approaches the keyless store; lost and clean move with q as in the table. Write down any gap and its cause.
 
 ## 6. Not settled from the HTML
