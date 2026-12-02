@@ -663,3 +663,17 @@ F6 change.
 - **Regenerated train and dev; validator passes.** Ids, gold labels and template ids are unchanged; only text
   differs. Changed counts (dev statements and probes; train none) are in the F6 commit message, from a diff of
   the old and new jsonl. The test split stays ungenerated.
+
+### Item 4: revision 1 of our pipeline, made on dev (shared field-extraction prompt)
+- **What changed.** `docs/prompts/f5_fields_v2.md` replaces `f5_fields.md` (kept, revision 0) for S3, S4 and
+  S4-lookup alike. It adds a one-line definition of every field value, with illustrative wordings from the
+  train pools only (one dev-only word, "regretted", was swapped for train's "let down"). It also adds 6 fixed
+  examples: `random.Random(7).sample` of 6 train statements sorted by sid, answered with their gold labels
+  (`fields.examples_text`; a test checks the committed examples equal that draw). The draw is 2 small-talk
+  turns and 4 standing/plan preferences; it has no past intent and no non-general aspect.
+- **Unchanged.** The S1 and S2 prompts, the schema and the output cap.
+- **Why it's on dev.** The F5 pilot's field accuracy (`results/f5-pilot-dev10/.../table.md` §5) showed context and
+  strength as the weakest fields. This is the one documented revision; it is counted against dev, so dev is no
+  longer clean for these three systems.
+- **Rerun:** `make f6-pilot` → `results/f6-pilot-dev10/qwen2.5_7b`. The F5 run is left in place.
+  `make f5-pilot-replay` no longer reproduces it: dev text, the S1 rule and the field prompt all changed since.

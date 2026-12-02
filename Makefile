@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay
 
 test:
 	.venv/bin/pytest -q
@@ -49,3 +49,11 @@ f5-pilot-goldfields:
 # F6 item 1: S1/S1-rules re-scored with the no-op UPDATE rule from the recorded F5 decisions (no model calls).
 f6-s1-rescore:
 	$(PY) scripts/f6_s1_rescore.py
+
+# F6 rerun: the 10-user pilot on the regenerated dev, with the S1 no-op rule and field prompt revision 1.
+# Record mode, resumable. Writes results/f6-pilot-dev10/qwen2.5_7b (the F5 run stays as it was).
+f6-pilot:
+	$(PY) scripts/f5_pilot.py --split dev --users 10 --model qwen2.5:7b --out results/f6-pilot-dev10/qwen2.5_7b
+
+f6-pilot-replay:
+	$(PY) scripts/f5_pilot.py --split dev --users 10 --model qwen2.5:7b --out results/f6-pilot-dev10/qwen2.5_7b --replay

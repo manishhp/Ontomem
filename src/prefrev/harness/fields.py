@@ -1,4 +1,4 @@
-"""The shared field-extraction call for S3, S4 and S4-lookup (docs/prompts/f5_fields.md).
+"""The shared field-extraction call for S3, S4 and S4-lookup (docs/prompts/f5_fields_v2.md; v1 = f5_fields.md).
 
 One call per turn, schema-constrained. Gold-fields mode builds the same object from the gold statement; it is
 a diagnostic only and never feeds a headline number.
@@ -6,6 +6,7 @@ a diagnostic only and never feeds a headline number.
 from __future__ import annotations
 
 import json
+import random
 import re
 from dataclasses import asdict, dataclass
 
@@ -14,6 +15,9 @@ from prefrev.gate1 import norm_key_part
 from prefrev.prompts import render
 
 from .context import Ctx
+
+PROMPT = "f5_fields_v2"     # F6 revision 1 (made on dev): value definitions + 6 train examples
+N_EXAMPLES, EXAMPLE_SEED = 6, 7
 
 HOLDERS = ["self", "partner", "child", "parent", "friend", "colleague"]
 ASPECTS = ["general", "price", "quality", "timing", "place"]
@@ -87,7 +91,26 @@ def parse_fields(raw: str) -> dict:
 
 
 def messages(text: str) -> list[dict]:
-    return [{"role": "user", "content": render("f5_fields", TURN=text)}]
+    return [{"role": "user", "content": render(PROMPT, TURN=text)}]
+
+
+def gold_reply(turn: dict) -> dict:
+    """The reply the prompt asks for, built from a statement's gold labels (field order as in SCHEMA)."""
+    if not turn["is_preference"]:
+        return {"is_preference": False, "holder": "self", "concept_phrase": "", "aspect": "general",
+                "intent": "standing", "context": "any", "polarity": "likes", "strength": "moderate"}
+    g = turn["gold"]
+    return {"is_preference": True, "holder": g["holder"], "concept_phrase": turn["phrase"], "aspect": g["aspect"],
+            "intent": g["intent"], "context": g["context"], "polarity": g["polarity"],
+            "strength": GOLD_STRENGTH[float(g["strength"])]}
+
+
+def examples_text(train_turns: list[dict]) -> str:
+    """The prompt's fixed examples: random.Random(7).sample of 6 train statements (sorted by sid)."""
+    assert all(t["sid"].startswith("train-") for t in train_turns), "examples come from train only"
+    pool = sorted(train_turns, key=lambda t: t["sid"])
+    picked = random.Random(EXAMPLE_SEED).sample(pool, N_EXAMPLES)
+    return "\n\n".join(f"Message: {t['text']}\nJSON: {json.dumps(gold_reply(t))}" for t in picked)
 
 
 def from_gold(turn: dict) -> Fields:

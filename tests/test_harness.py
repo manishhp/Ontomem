@@ -468,3 +468,21 @@ def test_fake_refuses_results_dir():
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "f5_pilot.py"), "--fake", "--out", str(ROOT / "results" / "x")],
                        capture_output=True, text=True, cwd=ROOT)
     assert r.returncode != 0 and "must not write under results/" in r.stderr
+
+
+# ---------------------------------------------------------------- F6: field prompt revision 1
+def test_fields_prompt_v2_examples_are_the_train_draw():
+    """The committed examples are random.Random(7).sample(6) of train, answered with gold labels; no dev/test."""
+    from prefrev.bench.io import OUT
+    from prefrev.prompts import load
+    train = [json.loads(l) for l in (OUT / "train" / "statements.jsonl").open()]
+    ex = fx.examples_text(train)
+    tpl = load(fx.PROMPT)
+    assert fx.PROMPT == "f5_fields_v2" and "Examples:\n\n" + ex + "\n\nReply with the JSON object only." in tpl
+    assert ex.count("Message: ") == 6
+    for line in ex.splitlines():
+        if line.startswith("JSON: "):
+            fx.parse_fields(line[6:])                # every example reply is valid under the schema
+    with pytest.raises(AssertionError):
+        fx.examples_text([{**train[0], "sid": "dev-u000-t00"}] * 6)
+    assert "<<TURN>>" in tpl and load("f5_fields").count("Examples:") == 0   # revision 0 kept as it was
