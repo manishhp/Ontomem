@@ -126,3 +126,37 @@ def test_offline_picks_description_by_options(tmp_path):
     assert rep.chat(MSG) == "y"
     with pytest.raises(UnrecordedRequest):
         Recorder.offline("fake:test", cassette_dir=tmp_path, options={"num_predict": 1})
+
+
+def test_embed_record_replay_and_elapsed(tmp_path):
+    model = FakeModel([], embedder=lambda t: [1.0, 2.0])
+    rec = Recorder(model, cassette_dir=tmp_path)
+    assert rec.embed("hi") == [1.0, 2.0] and rec.model_calls == 1
+    line = json.loads(rec.path.read_text().splitlines()[0])
+    assert line["request"] == {"endpoint": "embed", "input": "hi"} and line["elapsed_s"] >= 0
+    off = Recorder.offline("fake:test", cassette_dir=tmp_path)
+    assert off.embed("hi") == [1.0, 2.0] and off.timed_replies == 1
+    with pytest.raises(UnrecordedRequest):
+        off.embed("other")
+    # chat and embed share one cassette without clashing
+    rec2 = Recorder(FakeModel(["r"]), cassette_dir=tmp_path)
+    rec2.chat([{"role": "user", "content": "hi"}])
+    assert rec2.embed("hi") == [1.0, 2.0]
+
+
+def test_old_cassette_without_elapsed_still_replays(tmp_path):
+    rec = Recorder(FakeModel(["r"]), cassette_dir=tmp_path)
+    rec.chat(MSG)
+    lines = [json.loads(l) for l in rec.path.read_text().splitlines()]
+    for l in lines:
+        del l["elapsed_s"]
+    rec.path.write_text("".join(json.dumps(l) + "\n" for l in lines))
+    off = Recorder.offline("fake:test", cassette_dir=tmp_path)
+    assert off.chat(MSG) == "r" and off.timed_replies == 0 and off.seconds_per_reply() is None
+
+
+def test_offline_does_not_confuse_tag_prefixes(tmp_path):
+    Recorder(FakeModel(["a"], tag="fake:f5", digest="0" * 64), cassette_dir=tmp_path).chat(MSG)
+    Recorder(FakeModel(["b"], tag="fake:f5-embed", digest="1" * 64), cassette_dir=tmp_path).chat(MSG)
+    assert Recorder.offline("fake:f5", cassette_dir=tmp_path).chat(MSG) == "a"
+    assert Recorder.offline("fake:f5-embed", cassette_dir=tmp_path).chat(MSG) == "b"
