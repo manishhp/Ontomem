@@ -3,21 +3,21 @@
     "generate.py": "d8c36d26a09c9166ee75a7636b7c46e979a902a0bedcc2c444978822f647c1e6",
     "io.py": "ea0131e812c9c8140c4ef240d44c5323826047682d29c997a27b53b898178d65",
     "lexicon.py": "01d4cec575934ad9e2fa8d97e81615a3cf75b004ce40829abf47ce3c8b7482ea",
-    "lexicon.toml": "cfdde2a898cebd45354592daa8b632128d5d9b95c540fee32de37718d2416ba5",
-    "templates.toml": "84c34c73cc12a1e0aaced22d34241b2fec55997352fa52b8327cdfb8a6053988"
+    "lexicon.toml": "d4e74117f306a1e5edb37002615f4efdaa51f4a5c15063f3776c623fc4912f4a",
+    "templates.toml": "7b48b8d738fd9a7438cdf28512b883ef906245fcdbc9f6e7e66bff0221b8e6d9"
   },
   "splits": {
     "dev": {
       "files": {
         "probes.jsonl": {
-          "bytes": 553295,
+          "bytes": 553205,
           "rows": 659,
-          "sha256": "c096d8c6e827d870ad0e3be2e6deb31699d911991204086e0f871601778576a7"
+          "sha256": "43e9773554fc81cf6ac3e71f5ea4a7880cbb68d0a5ab3901254a49a645905dfb"
         },
         "statements.jsonl": {
-          "bytes": 594945,
+          "bytes": 594216,
           "rows": 992,
-          "sha256": "ba17e7a2d4d8aed431722b762cb51196d33b69874986caa7109d385ecfa6606a"
+          "sha256": "8f9052328e1412f2b1557ae6655c8b841adbec57dffa9d45cd148080b1b46b8b"
         }
       },
       "n_users": 50,

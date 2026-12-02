@@ -314,9 +314,9 @@ Ingest total: 9920 calls per model, 19840 for qwen2.5:7b and llama3.2:3b (about 
 **strength_change**
 
 - case `dev-u000-c09`
-  - 2025-06-13 [anchor] "For the record, I mildly appreciate time at the beach at the end of the day."  
+  - 2025-06-13 [anchor] "For the record, I mildly appreciate time at the beach in the afternoon."  
     key `self|beach_holidays|timing|standing|any`, likes 0.4
-  - 2025-08-06 [strength_change] "For the record, I completely appreciate time at the beach at the end of the day."  
+  - 2025-08-06 [strength_change] "For the record, I completely appreciate time at the beach in the afternoon."  
     key `self|beach_holidays|timing|standing|any`, likes 1.0
 - case `dev-u001-c07`
   - 2025-06-10 [anchor] "I gave date nights at restaurants a go the other week and utterly disliked it."  
@@ -334,7 +334,7 @@ Ingest total: 9920 calls per model, 19840 for qwen2.5:7b and llama3.2:3b (about 
 - case `dev-u002-c10`
   - 2025-02-12 [anchor] "Going forward I utterly mean to drop plants."  
     key `self|houseplants|general|plan|any`, dislikes 1.0, label
-  - 2025-07-11 [rephrasing] "I utterly intend to spend less time on pot plants."  
+  - 2025-07-11 [rephrasing] "I utterly intend to quit pot plants."  
     key `self|houseplants|general|plan|any`, dislikes 1.0
 - case `dev-u002-c11`
   - 2025-05-22 [anchor] "I'm sort of put off by top-notch ramen soup."  
@@ -414,9 +414,9 @@ Ingest total: 9920 calls per model, 19840 for qwen2.5:7b and llama3.2:3b (about 
   - 2025-10-28 [distractor] "For the record, I utterly appreciate fantasy movies at get-togethers."  
     key `self|movies|general|standing|social`, likes 1.0
 - case `dev-u015-c03`
-  - 2025-06-07 [anchor] "I completely intend to spend less time on bottles of wine."  
+  - 2025-06-07 [anchor] "I completely intend to quit bottles of wine."  
     key `self|wine|general|plan|any`, dislikes 1.0
-  - 2025-06-25 [distractor] "I completely intend to spend less time on wine bar dates."  
+  - 2025-06-25 [distractor] "I completely intend to quit wine bar dates."  
     key `self|dating|general|plan|any`, dislikes 1.0
 
 **distractor (holder)**
@@ -429,7 +429,7 @@ Ingest total: 9920 calls per model, 19840 for qwen2.5:7b and llama3.2:3b (about 
 - case `dev-u008-c08`
   - 2025-07-25 [anchor] "I'm mildly put off by beaches on weekends."  
     key `self|beach_holidays|timing|standing|any`, dislikes 0.4, label, rules: aspect-plausible
-  - 2025-11-27 [distractor] "My father is utterly put off by time at the beach at the end of the day."  
+  - 2025-11-27 [distractor] "My father is utterly put off by time at the beach in the afternoon."  
     key `parent|beach_holidays|timing|standing|any`, dislikes 1.0, rules: aspect-plausible
 - case `dev-u009-c04`
   - 2025-04-07 [anchor] "I utterly go for dating in general, as a rule."  

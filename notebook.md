@@ -651,3 +651,15 @@ F6 change.
   chain as one missed merge (t11, t20) plus two false merges (t11, t15) and (t15, t20).
 - **Count in every system:** `scripts/f6_merge_chains.py` → `results/f6-merge-chains-dev10/qwen2.5_7b/table.md`
   (S1 rows are from the pre-item-1 run). The metric is not changed yet.
+
+### Item 3: timing collisions in the templates
+- **Plan templates no longer mention time or schedules**, which read as the timing aspect:
+  - dev `dv-pl-l1` "spend more time on" → "take up"
+  - dev `dv-pl-d1` "spend less time on" → "quit"
+  - test `te-pl-l1` "fit more … into my schedule" → "make … a bigger part of my life"
+  - test `te-pl-d1` "phase out … from my schedule" → "phase out …"
+  Train had no such wording. The new verbs avoid train's ("make room", "get into", "give up").
+- **Dev timing wrapper** "{P} at the end of the day" (an idiom for "ultimately") → "{P} in the afternoon".
+- **Regenerated train and dev; validator passes.** Ids, gold labels and template ids are unchanged; only text
+  differs. Changed counts (dev statements and probes; train none) are in the F6 commit message, from a diff of
+  the old and new jsonl. The test split stays ungenerated.
