@@ -1,0 +1,89 @@
+# PrefRev preference schema, v0.
+#
+# A preference is its own node. Its slot key is (holder, concept, aspect, intent, context);
+# polarity and strength are the value, not part of the key, so a reversal lands on the same key.
+# A new preference with the same key closes the old one (pr:validTo, pr:supersededBy); nothing
+# is deleted. Each preference is derived from one source sentence (prov:wasDerivedFrom).
+# Value sets are SKOS concept schemes of named individuals. Every context except "any" is
+# narrower than "any". Decision D-intent (docs/design_decisions.md) explains the intent values.
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix pr:   <http://example.org/prefrev/> .
+@prefix hld:  <http://example.org/prefrev/holder/> .
+@prefix asp:  <http://example.org/prefrev/aspect/> .
+@prefix int:  <http://example.org/prefrev/intent/> .
+@prefix ctx:  <http://example.org/prefrev/context/> .
+@prefix pol:  <http://example.org/prefrev/polarity/> .
+
+# ---------------------------------------------------------------- classes
+pr:Preference a rdfs:Class ;
+    rdfs:comment "One stated preference: a slot key, a value (polarity, strength), a validity interval and its source." .
+pr:SourceSentence a rdfs:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "The sentence a preference was read from." .
+
+# ---------------------------------------------------------------- key properties
+pr:holder  a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range skos:Concept ;
+    rdfs:comment "Whose preference it is." .
+pr:concept a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range skos:Concept ;
+    rdfs:comment "What it is about: a concept of prc:scheme (concepts.ttl)." .
+pr:aspect  a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range skos:Concept ;
+    rdfs:comment "Which side of the concept it is about." .
+pr:intent  a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range skos:Concept ;
+    rdfs:comment "Standing taste, past experience, or plan (D-intent)." .
+pr:context a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range skos:Concept ;
+    rdfs:comment "Where it applies; every context is narrower than ctx:any." .
+
+# ---------------------------------------------------------------- value and validity
+pr:polarity a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range skos:Concept .
+pr:strength a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range xsd:decimal ;
+    rdfs:comment "0 to 1 inclusive." .
+pr:validFrom a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range xsd:dateTime .
+pr:validTo a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range xsd:dateTime ;
+    rdfs:comment "Absent while the preference is active." .
+pr:supersededBy a rdf:Property ; rdfs:domain pr:Preference ; rdfs:range pr:Preference ;
+    rdfs:comment "The later preference with the same slot key that closed this one." .
+pr:text a rdf:Property ; rdfs:domain pr:SourceSentence ; rdfs:range xsd:string .
+pr:sourceId a rdf:Property ; rdfs:domain pr:SourceSentence ; rdfs:range xsd:string .
+pr:personaMemTopic a rdf:Property ; rdfs:domain skos:Concept ; rdfs:range xsd:string ;
+    rdfs:comment "PersonaMem topic value a top-level domain covers." .
+
+# ---------------------------------------------------------------- value sets
+pr:holders a skos:ConceptScheme ; skos:prefLabel "holders"@en .
+hld:self      a skos:Concept ; skos:inScheme pr:holders ; skos:prefLabel "self"@en .
+hld:partner   a skos:Concept ; skos:inScheme pr:holders ; skos:prefLabel "partner"@en .
+hld:child     a skos:Concept ; skos:inScheme pr:holders ; skos:prefLabel "child"@en .
+hld:parent    a skos:Concept ; skos:inScheme pr:holders ; skos:prefLabel "parent"@en .
+hld:friend    a skos:Concept ; skos:inScheme pr:holders ; skos:prefLabel "friend"@en .
+hld:colleague a skos:Concept ; skos:inScheme pr:holders ; skos:prefLabel "colleague"@en .
+
+pr:aspects a skos:ConceptScheme ; skos:prefLabel "aspects"@en .
+asp:general a skos:Concept ; skos:inScheme pr:aspects ; skos:prefLabel "general"@en .
+asp:price   a skos:Concept ; skos:inScheme pr:aspects ; skos:prefLabel "price"@en .
+asp:quality a skos:Concept ; skos:inScheme pr:aspects ; skos:prefLabel "quality"@en .
+asp:timing  a skos:Concept ; skos:inScheme pr:aspects ; skos:prefLabel "timing"@en .
+asp:place   a skos:Concept ; skos:inScheme pr:aspects ; skos:prefLabel "place"@en .
+
+pr:intents a skos:ConceptScheme ; skos:prefLabel "intents"@en .
+int:standing a skos:Concept ; skos:inScheme pr:intents ; skos:prefLabel "standing"@en ;
+    skos:definition "An ongoing taste."@en .
+int:past     a skos:Concept ; skos:inScheme pr:intents ; skos:prefLabel "past"@en ;
+    skos:definition "An experience the holder had."@en .
+int:plan     a skos:Concept ; skos:inScheme pr:intents ; skos:prefLabel "plan"@en ;
+    skos:definition "A wish, intention or purchase to come."@en .
+
+pr:contexts a skos:ConceptScheme ; skos:prefLabel "contexts"@en .
+ctx:any    a skos:Concept ; skos:inScheme pr:contexts ; skos:topConceptOf pr:contexts ; skos:prefLabel "any"@en .
+ctx:home   a skos:Concept ; skos:inScheme pr:contexts ; skos:broader ctx:any ; skos:prefLabel "home"@en .
+ctx:work   a skos:Concept ; skos:inScheme pr:contexts ; skos:broader ctx:any ; skos:prefLabel "work"@en .
+ctx:travel a skos:Concept ; skos:inScheme pr:contexts ; skos:broader ctx:any ; skos:prefLabel "travel"@en .
+ctx:social a skos:Concept ; skos:inScheme pr:contexts ; skos:broader ctx:any ; skos:prefLabel "social"@en .
+
+pr:polarities a skos:ConceptScheme ; skos:prefLabel "polarities"@en .
+pol:likes    a skos:Concept ; skos:inScheme pr:polarities ; skos:prefLabel "likes"@en .
+pol:dislikes a skos:Concept ; skos:inScheme pr:polarities ; skos:prefLabel "dislikes"@en .
+pol:neutral  a skos:Concept ; skos:inScheme pr:polarities ; skos:prefLabel "neutral"@en .
