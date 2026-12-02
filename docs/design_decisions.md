@@ -57,3 +57,28 @@ the keep-both family reports false-merge cost on its own.
 
 **Sources.** Card §4 (`docs/PAPER-CARD-PFM.md`); the base paper's controlled benchmark revises 80% of chains
 (§6, App. B).
+
+## D-merges: a missed merge needs the earlier revision still active
+
+**Decision.** For each user, the expected merges are the consecutive gold same-key preference pairs (x, y).
+- **Merged:** some closure closes a fact from x while y is processed.
+- **Missed:** not merged, and a fact from x is still active right after y's turn is processed.
+- **Neither:** another turn closed x before y arrived. The pair is not missed, because the closure that removed
+  x is already counted as a false merge.
+- **False merges are unchanged:** every closure whose two statements do not share a gold key.
+
+**Why.** The card defines merges in words only (`docs/PAPER-CARD-PFM.md` §2): "Missed and false merges are
+described in words, not formulas. A missed merge means revisions get different keys and both stay active. A
+false merge means a revision gets a wrong slot's key and can remove a current value." The earlier rule counted
+every unmerged pair as missed. So one wrong key could count twice: once as the false merge that closed x, and
+again as a missed merge. Example: dev-u008 in the F5 S4 run. t15 took t11's key and closed it, then t20 closed
+t15. That used to count as 2 false and 1 missed; it is now 2 false and 0 missed. See
+`tests/test_harness.py::test_dev_u008_chain_counts_two_false_and_no_missed`.
+
+**Reading for systems that may store nothing.** S1 (Mem0) may answer NONE, or a no-op UPDATE, and store no fact
+for y. The rule only asks that x stay active, so the pair is still missed (the revision did not take effect).
+These pairs are reported separately (`missed_y_stored_nothing`), so the stricter "both stay active" reading can
+be recovered.
+
+**Sources.** Harsh, Roadmap F6 follow-up (2026-12-02); card §2 as quoted. Re-score of the F5 run:
+`results/f6-merges-rescore-dev10/qwen2.5_7b/table.md`.

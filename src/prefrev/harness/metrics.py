@@ -10,9 +10,11 @@ lost = no *active* fact has R·I·V (Table 10).
 Ours (diagnostic, never headline): other-slot exposure = ∃f∈S with the probe's holder and concept, a different
 intent or context, and the polarity opposite to the current value.
 
-Merges (ours; the card defines them in words): expected merges E = consecutive gold same-key statement pairs
-per user. A closure (closed fact's sid, closer sid) is correct when both are preferences with the same gold
-key, and a false merge otherwise. Missed = E pairs with no closure between them.
+Merges (the card defines them in words; D-merges in docs/design_decisions.md): expected merges E = consecutive
+gold same-key statement pairs (x, y) per user. A closure (closed fact's sid, closer sid) is correct when both
+are preferences with the same gold key, and a false merge otherwise. A pair is merged if a closure (x, y)
+exists; otherwise it is missed only if a fact from x is still active right after y's turn ("both stay
+active"). If another turn closed x before y, the pair is not missed: that closure is already a false merge.
 
 Families (D-probes): revised, keep-both (ours), unrevised. Paper mix = 0.8 × revised + 0.2 × unrevised.
 """
@@ -95,13 +97,25 @@ def merge_rows(store: FactStore, turns: list[dict]) -> dict:
         if pair not in pairs:
             pairs.append(pair)
     exp = expected_merges(turns)
-    missed = [e for e in exp if e not in pairs]
+    order = {t["sid"]: i for i, t in enumerate(turns)}           # turns are in date order
+    closed_at = {c.closed_fid: order[c.closer_sid] for c in store.closures}
+    facts_of: dict[str, list] = {}
+    for f in store.facts:
+        facts_of.setdefault(f.sid, []).append(f)
+
+    def x_active_after(x, y):
+        return any(closed_at.get(f.fid, len(turns)) > order[y] for f in facts_of.get(x, []))
+    unmerged = [e for e in exp if e not in pairs]
+    missed = [e for e in unmerged if x_active_after(*e)]
+    x_closed_earlier = [e for e in unmerged if not x_active_after(*e)]
+    y_stored_nothing = [e for e in missed if not facts_of.get(e[1])]
 
     def correct(a, b):
         sa, sb = stmts[a], stmts[b]
         return sa["is_preference"] and sb["is_preference"] and sa["gold_key"] == sb["gold_key"]
     false = [p for p in pairs if not correct(*p)]
-    return {"expected": exp, "missed": missed, "closures": pairs, "false": false,
+    return {"expected": exp, "missed": missed, "x_closed_earlier": x_closed_earlier,
+            "missed_y_stored_nothing": y_stored_nothing, "closures": pairs, "false": false,
             "n_pref": sum(t["is_preference"] for t in turns)}
 
 
@@ -120,6 +134,8 @@ def summarise_merges(per_user: dict[str, dict], stmts: dict[str, dict]) -> dict:
     keep_both = sum(1 for _, b in false if _closer_type(stmts, b) in KEEP_BOTH_TYPES)
     missed_by_type = Counter(stmts[b]["revision_type"] for m in per_user.values() for _, b in m["missed"])
     return {"expected": n_exp, "missed": n_missed, "missed_rate": n_missed / n_exp if n_exp else None,
+            "x_closed_earlier": sum(len(m["x_closed_earlier"]) for m in per_user.values()),
+            "missed_y_stored_nothing": sum(len(m["missed_y_stored_nothing"]) for m in per_user.values()),
             "missed_by_revision_type": dict(sorted(missed_by_type.items())),
             "closures": sum(len(m["closures"]) for m in per_user.values()),
             "false": len(false), "false_per_pref_statement": len(false) / n_pref if n_pref else None,

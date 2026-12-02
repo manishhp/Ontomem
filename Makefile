@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore
 
 test:
 	.venv/bin/pytest -q
@@ -57,3 +57,7 @@ f6-pilot:
 
 f6-pilot-replay:
 	$(PY) scripts/f5_pilot.py --split dev --users 10 --model qwen2.5:7b --out results/f6-pilot-dev10/qwen2.5_7b --replay
+
+# F6 follow-up item 1: F5 missed merges before vs after D-merges, from the recorded decisions (no model calls).
+f6-merges-rescore:
+	$(PY) scripts/f6_merges_rescore.py

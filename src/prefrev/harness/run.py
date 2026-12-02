@@ -217,12 +217,12 @@ def table(res: dict, header: str) -> str:
     out += ["", "Model calls = questions asked (identical requests count each time; S1-rules repeats S1's extraction, "
             "served from the cache). Seconds per call = recorded model time per reply, the same on replay. "
             "Live calls vs cache hits per run are in summary.json (`calls_by_pass`).", "",
-            "## 2. Merges (ours: the card defines them in words)", "",
-            "| system | expected | missed | missed rate | false | false per pref. statement | false: closer is keep-both | false within case |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+            "## 2. Merges (card §2 in words; operational rule D-merges)", "",
+            "| system | expected | missed | missed rate | x closed earlier (not missed) | false | false per pref. statement | false: closer is keep-both | false within case |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for n, e in ev.items():
         m = e["merges"]
-        out.append(f"| {n} | {m['expected']} | {m['missed']} | {_f(m['missed_rate'])} | {m['false']} | "
+        out.append(f"| {n} | {m['expected']} | {m['missed']} | {_f(m['missed_rate'])} | {m['x_closed_earlier']} | {m['false']} | "
                    f"{_f(m['false_per_pref_statement'])} | {m['false_closer_keep_both']} | {m['false_within_case']} |")
     out += ["", "## 3. Paper-comparable mix (0.8 × revised + 0.2 × unrevised), user-level 95% CI", "",
             "| system | current | stale | misattribution | clean | clean 95% CI | lost |", "| --- | --- | --- | --- | --- | --- | --- |"]

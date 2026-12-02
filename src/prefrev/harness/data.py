@@ -26,3 +26,18 @@ def load_split(split: str, n_users: int | None = None, root: Path = PREFREV_DIR)
         ts = sorted((t for t in turns if t["uid"] == u), key=lambda t: (t["date"], t["sid"]))
         out.append(User(u, ts, [p for p in probes if p["uid"] == u]))
     return out
+
+
+def load_split_at(commit: str, split: str, n_users: int | None = None) -> list[User]:
+    """The split as committed at `commit` (e.g. the git commit a results summary.json records), read via git."""
+    import subprocess
+    import tempfile
+    root = Path(PREFREV_DIR).parents[1]
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp) / split
+        d.mkdir()
+        for name in ("statements.jsonl", "probes.jsonl"):
+            rel = (Path(PREFREV_DIR) / split / name).relative_to(root)
+            (d / name).write_bytes(subprocess.run(["git", "-C", str(root), "show", f"{commit}:{rel}"],
+                                                  check=True, capture_output=True).stdout)
+        return load_split(split, n_users, root=Path(tmp))

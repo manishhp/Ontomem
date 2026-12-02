@@ -8,12 +8,14 @@
    },
    "merges": {
     "expected": 39,
-    "missed": 15,
-    "missed_rate": 0.38461538461538464,
+    "missed": 11,
+    "missed_rate": 0.28205128205128205,
+    "x_closed_earlier": 4,
+    "missed_y_stored_nothing": 2,
     "missed_by_revision_type": {
-     "rephrasing": 7,
-     "reversal": 5,
-     "strength_change": 3
+     "rephrasing": 5,
+     "reversal": 4,
+     "strength_change": 2
     },
     "closures": 63,
     "false": 39,
@@ -53,12 +55,14 @@
    },
    "merges": {
     "expected": 39,
-    "missed": 36,
-    "missed_rate": 0.9230769230769231,
+    "missed": 31,
+    "missed_rate": 0.7948717948717948,
+    "x_closed_earlier": 5,
+    "missed_y_stored_nothing": 16,
     "missed_by_revision_type": {
-     "rephrasing": 16,
+     "rephrasing": 12,
      "reversal": 10,
-     "strength_change": 10
+     "strength_change": 9
     },
     "closures": 11,
     "false": 8,
@@ -96,11 +100,13 @@
    },
    "merges": {
     "expected": 39,
-    "missed": 16,
-    "missed_rate": 0.41025641025641024,
+    "missed": 13,
+    "missed_rate": 0.3333333333333333,
+    "x_closed_earlier": 3,
+    "missed_y_stored_nothing": 3,
     "missed_by_revision_type": {
-     "rephrasing": 7,
-     "reversal": 5,
+     "rephrasing": 5,
+     "reversal": 4,
      "strength_change": 4
     },
     "closures": 77,
@@ -141,10 +147,12 @@
    },
    "merges": {
     "expected": 39,
-    "missed": 34,
-    "missed_rate": 0.8717948717948718,
+    "missed": 32,
+    "missed_rate": 0.8205128205128205,
+    "x_closed_earlier": 2,
+    "missed_y_stored_nothing": 18,
     "missed_by_revision_type": {
-     "rephrasing": 15,
+     "rephrasing": 13,
      "reversal": 10,
      "strength_change": 9
     },

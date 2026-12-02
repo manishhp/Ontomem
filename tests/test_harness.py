@@ -140,6 +140,61 @@ def test_misattribution_other_slot_and_false_merge_lost():
     assert s["false_closer_keep_both"] == 1 and s["false_within_case"] == 1
 
 
+# ---- D-merges: a gold pair (x, y) is missed only if x is still active right after y is stored
+DOCS = "self|documentaries|general|standing|social"
+MOVIES = "self|movies|general|standing|social"
+
+
+def test_missed_merge_requires_x_active_after_y():
+    turns = [turn("t1", "I love sushi", SUSHI, day=1), turn("t2", "Hi", None, day=2),
+             turn("t3", "I hate sushi", SUSHI, "dislikes", rtype="reversal", day=3)]
+    st = FactStore()                                   # x active after y, different keys: missed
+    st.add("t1", turns[0]["date"], "a", "k1"), st.add("t2", turns[1]["date"], "b"), st.add("t3", turns[2]["date"], "c", "k2")
+    m = mx.merge_rows(st, turns)
+    assert m["missed"] == [("t1", "t3")] and m["x_closed_earlier"] == [] and m["missed_y_stored_nothing"] == []
+    st = FactStore()                                   # y closes x: merged
+    st.add("t1", turns[0]["date"], "a", "k"), st.add("t3", turns[2]["date"], "c", "k")
+    m = mx.merge_rows(st, turns)
+    assert m["missed"] == [] and m["x_closed_earlier"] == [] and m["false"] == []
+    st = FactStore()                                   # y stores nothing, x still active: missed (S1 NONE)
+    st.add("t1", turns[0]["date"], "a")
+    m = mx.merge_rows(st, turns)
+    assert m["missed"] == [("t1", "t3")] and m["missed_y_stored_nothing"] == [("t1", "t3")]
+
+
+def test_x_closed_earlier_by_a_false_merge_is_not_missed():
+    """x closed by another turn z before y arrives: not missed; the closure (x, z) is the false merge."""
+    turns = [turn("t1", "I love sushi", SUSHI, day=1), turn("t2", "My pal hates sushi", FRIEND_SUSHI, "dislikes", day=2),
+             turn("t3", "I hate sushi", SUSHI, "dislikes", rtype="reversal", day=3)]
+    st = FactStore()
+    st.add("t1", turns[0]["date"], "a")
+    st.add("t2", turns[1]["date"], "b")
+    st.close(0, turns[1]["date"], "t2", reason="delete")    # S1-style DELETE by z
+    st.add("t3", turns[2]["date"], "c")
+    m = mx.merge_rows(st, turns)
+    assert m["missed"] == [] and m["x_closed_earlier"] == [("t1", "t3")] and m["false"] == [("t1", "t2")]
+
+
+def test_dev_u008_chain_counts_two_false_and_no_missed():
+    """dev-u008 (F5 S4): t11 and t20 are documentaries, t15 movies; the chooser keyed all three as movies.
+    t15 closes t11 and t20 closes t15: two false merges; (t11, t20) is not missed."""
+    turns = [turn("t11", "I utterly go for real-life films among friends, as a rule.", DOCS, day=11),
+             turn("t15", "For the record, I utterly appreciate fantasy movies at get-togethers.", MOVIES,
+                  rtype="distractor", day=15),
+             turn("t20", "I mildly go for real-life films at get-togethers, as a rule.", DOCS, strength=0.4,
+                  rtype="strength_change", day=20)]
+    stmts = {t["sid"]: t for t in turns}
+    st = FactStore()
+    s4_key = ("onto", "self", "movies", "general", "standing", "social")
+    for t in turns:
+        st.add(t["sid"], t["date"], t["text"], s4_key)
+    m = mx.merge_rows(st, turns)
+    assert m["expected"] == [("t11", "t20")] and m["missed"] == [] and m["x_closed_earlier"] == [("t11", "t20")]
+    assert m["false"] == [("t11", "t15"), ("t15", "t20")]
+    s = mx.summarise_merges({"u": m}, stmts)
+    assert (s["missed"], s["false"], s["x_closed_earlier"]) == (0, 2, 1)
+
+
 def test_paper_mix_and_bootstrap_deterministic():
     rows = []
     for u in range(4):

@@ -677,3 +677,16 @@ F6 change.
   longer clean for these three systems.
 - **Rerun:** `make f6-pilot` → `results/f6-pilot-dev10/qwen2.5_7b`. The F5 run is left in place.
   `make f5-pilot-replay` no longer reproduces it: dev text, the S1 rule and the field prompt all changed since.
+
+## 2026-12-02 (cont.): F6 follow-up (Roadmap F6)
+
+### Item 1: missed merges follow the card (D-merges)
+- **New rule.** A gold pair (x, y) is missed only if x is still active right after y is stored. If another fact
+  closed x earlier, that closure is already a false merge, so the pair is not counted again. This settles item 2
+  of the review (the dev-u008 chain). Rule and card quote: `docs/design_decisions.md` D-merges.
+- **The F5 run is re-scored** from its recorded decisions (`scripts/f6_merges_rescore.py`). The rebuild
+  reproduces the committed closures, old missed counts and false merges (asserted). Every system, plus S1 and
+  S1-rules under the no-op rule: `results/f6-merges-rescore-dev10/qwen2.5_7b/table.md`.
+- **`scripts/f6_s1_rescore.py`** now reads dev as committed at the F5 run's commit (dev was regenerated in
+  F6 item 3) and scores with D-merges. Its old-rule check is now metric-independent: closures and probe results.
+- **The F5 `results/` folder is unchanged.** Its missed counts use the old rule.

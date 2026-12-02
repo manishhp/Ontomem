@@ -1,0 +1,130 @@
+{
+ "S0": {
+  "missed_before": 39,
+  "expected": 39,
+  "missed": 39,
+  "x_closed_earlier": 0,
+  "missed_y_stored_nothing": 0,
+  "false": 0
+ },
+ "S1": {
+  "missed_before": 15,
+  "expected": 39,
+  "missed": 11,
+  "x_closed_earlier": 4,
+  "missed_y_stored_nothing": 2,
+  "false": 39
+ },
+ "S1-rules": {
+  "missed_before": 16,
+  "expected": 39,
+  "missed": 13,
+  "x_closed_earlier": 3,
+  "missed_y_stored_nothing": 3,
+  "false": 54
+ },
+ "S2-strict-stateless": {
+  "missed_before": 39,
+  "expected": 39,
+  "missed": 39,
+  "x_closed_earlier": 0,
+  "missed_y_stored_nothing": 0,
+  "false": 0
+ },
+ "S2-strict-storekeys": {
+  "missed_before": 39,
+  "expected": 39,
+  "missed": 39,
+  "x_closed_earlier": 0,
+  "missed_y_stored_nothing": 0,
+  "false": 0
+ },
+ "S2-eager-stateless": {
+  "missed_before": 36,
+  "expected": 39,
+  "missed": 36,
+  "x_closed_earlier": 0,
+  "missed_y_stored_nothing": 0,
+  "false": 1
+ },
+ "S2-eager-storekeys": {
+  "missed_before": 31,
+  "expected": 39,
+  "missed": 27,
+  "x_closed_earlier": 4,
+  "missed_y_stored_nothing": 0,
+  "false": 27
+ },
+ "S3": {
+  "missed_before": 29,
+  "expected": 39,
+  "missed": 29,
+  "x_closed_earlier": 0,
+  "missed_y_stored_nothing": 0,
+  "false": 0
+ },
+ "S4-lookup": {
+  "missed_before": 29,
+  "expected": 39,
+  "missed": 29,
+  "x_closed_earlier": 0,
+  "missed_y_stored_nothing": 0,
+  "false": 0
+ },
+ "S4": {
+  "missed_before": 20,
+  "expected": 39,
+  "missed": 19,
+  "x_closed_earlier": 1,
+  "missed_y_stored_nothing": 0,
+  "false": 6
+ },
+ "Oracle": {
+  "missed_before": 0,
+  "expected": 39,
+  "missed": 0,
+  "x_closed_earlier": 0,
+  "missed_y_stored_nothing": 0,
+  "false": 0
+ },
+ "Sim(p=0.1,q=0.0)": {
+  "missed_before": 4,
+  "expected": 39,
+  "missed": 4,
+  "x_closed_earlier": 0,
+  "missed_y_stored_nothing": 0,
+  "false": 0
+ },
+ "Sim(p=0.0,q=0.1)": {
+  "missed_before": 6,
+  "expected": 39,
+  "missed": 3,
+  "x_closed_earlier": 3,
+  "missed_y_stored_nothing": 0,
+  "false": 12
+ },
+ "Sim(p=0.05,q=0.05)": {
+  "missed_before": 5,
+  "expected": 39,
+  "missed": 5,
+  "x_closed_earlier": 0,
+  "missed_y_stored_nothing": 0,
+  "false": 2
+ },
+ "S1 + no-op rule": {
+  "missed_before": 36,
+  "expected": 39,
+  "missed": 31,
+  "x_closed_earlier": 5,
+  "missed_y_stored_nothing": 16,
+  "false": 8
+ },
+ "S1-rules + no-op rule": {
+  "missed_before": 34,
+  "expected": 39,
+  "missed": 32,
+  "x_closed_earlier": 2,
+  "missed_y_stored_nothing": 18,
+  "false": 22
+ }
+}
