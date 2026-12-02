@@ -702,3 +702,15 @@ F6 change.
 - **Result.** 11 examples (10 preferences, 1 small talk). Train has no `place` aspect, so no example shows it
   (`fields.missing_values`); place stays defined in the value list only.
 - **Still revision 1.** Nothing has run with the old draw.
+
+### Item 3: S1 checks (report only; nothing in S1 changed)
+`scripts/f6_s1_checks.py` → `results/f6-s1-checks-f5-pilot-dev10/qwen2.5_7b/report.md`; rerun it with
+`--run results/f6-pilot-dev10/qwen2.5_7b` after the F6 pilot.
+- **3a.** Every UPDATE's update request was rebuilt and found in the cassette, and the cassette reply equals the
+  recorded `raw`. The harness reads Mem0's `text`, never `old_memory`. The no-ops are in the raw replies: `text`
+  equals the memory we showed under that id. Mem0's own `old_memory` echo sometimes misquotes the shown memory,
+  so the comparison is against the shown text, which is what Mem0 would update.
+- **3b.** Changed-text UPDATEs are sorted by a fixed content-word rule (replaces / combines / other), plus a gold
+  check of whether the replaced memory was the same slot. Findings:
+  - S1's are all "replaces", mostly of an unrelated memory.
+  - S1-rules' "combines" are nearly all one user (dev-u005), whose memories pile up into one growing blob.
