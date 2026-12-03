@@ -6,7 +6,20 @@ Run complete: True (commit 0ad86df). H3 parts whose runs were not given are mark
 
 ## H1 (primary): S4 vs each comparator; all three tests must hold
 
-**S4 vs S1: H1 DOES NOT HOLD.**
+The rule, quoted from `docs/preregistration.md` at tag `prereg-v1`:
+
+> For each comparator X, H1 holds only if all three of these hold (an intersection-union test, so no multiplicity
+> correction):
+>
+> 1. **Clean:** the CI of clean(S4) − clean(X) lies entirely above 0.
+> 2. **False merges:** the CI of false merges per preference statement, S4 − X, lies entirely below 0.
+> 3. **Missed merges, non-inferior with margin 0.05:** the upper end of the CI of missed-merge rate, S4 − X, is
+>    below +0.05.
+>
+> H1 is reported separately for S1 and for S2-eager-storekeys. Supporting one does not count as supporting the
+> other.
+
+**H1 is not supported against S1 (failed: false-merge test).**
 
 | measure | S4 | X | S4 − X | 95% CI | test | result |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,7 +27,9 @@ Run complete: True (commit 0ad86df). H3 parts whose runs were not given are mark
 | false merges per pref. statement | 0.016 | 0.021 | -0.005 | [-0.019, +0.009] | upper < 0 | False |
 | missed-merge rate | 0.271 | 0.766 | -0.495 | [-0.577, -0.411] | upper < +0.05 | True |
 
-**S4 vs S2-eager-storekeys: H1 HOLDS.**
+Description only, not a test: S1 answered UPDATE 296 times, and 268 of these returned the old memory unchanged (no-op, treated as NONE); its lost-value rate (paper mix) is 0.327.
+
+**H1 holds against S2-eager-storekeys.**
 
 | measure | S4 | X | S4 − X | 95% CI | test | result |
 | --- | --- | --- | --- | --- | --- | --- |

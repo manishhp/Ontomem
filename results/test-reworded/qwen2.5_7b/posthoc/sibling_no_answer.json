@@ -1,0 +1,178 @@
+{
+ "n_sibling": 13,
+ "no_answer": 4,
+ "cases": [
+  {
+   "spid": "test-u006-c02-ss",
+   "uid": "test-u006",
+   "slot": {
+    "aspect": "general",
+    "concept": "science_fiction",
+    "context": "any",
+    "holder": "self",
+    "intent": "standing"
+   },
+   "phrase": "science-fiction literature",
+   "expected": {
+    "inferred": true,
+    "polarity": "likes",
+    "strength": 0.2
+   },
+   "sources": [
+    {
+     "sid": "test-u006-t00",
+     "text": "Imaginative fiction is something I more or less adore.",
+     "gold_key": [
+      "self",
+      "fiction",
+      "general",
+      "standing",
+      "any"
+     ],
+     "s4_key": [
+      "self",
+      "fantasy",
+      "general",
+      "standing",
+      "any"
+     ],
+     "diff": [
+      "concept"
+     ],
+     "concept_relation": "descendant of gold (more specific)",
+     "active_at_probe": true,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "spid": "test-u016-c09-ss",
+   "uid": "test-u016",
+   "slot": {
+    "aspect": "general",
+    "concept": "dating_apps",
+    "context": "any",
+    "holder": "self",
+    "intent": "plan"
+   },
+   "phrase": "online dating",
+   "expected": {
+    "inferred": true,
+    "polarity": "likes",
+    "strength": 0.35
+   },
+   "sources": [
+    {
+     "sid": "test-u016-t08",
+     "text": "I've certainly made up my mind to go after meeting people for dates more.",
+     "gold_key": [
+      "self",
+      "dating",
+      "general",
+      "plan",
+      "any"
+     ],
+     "s4_key": [
+      "self",
+      "dating",
+      "general",
+      "plan",
+      "social"
+     ],
+     "diff": [
+      "context"
+     ],
+     "concept_relation": "same",
+     "active_at_probe": true,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "spid": "test-u031-c06-ss",
+   "uid": "test-u031",
+   "slot": {
+    "aspect": "general",
+    "concept": "nonfiction",
+    "context": "travel",
+    "holder": "colleague",
+    "intent": "standing"
+   },
+   "phrase": "non-fiction titles",
+   "expected": {
+    "inferred": true,
+    "polarity": "likes",
+    "strength": 0.2
+   },
+   "sources": [
+    {
+     "sid": "test-u031-t08",
+     "text": "When abroad, my manager slightly fancies the printed page.",
+     "gold_key": [
+      "colleague",
+      "books",
+      "general",
+      "standing",
+      "travel"
+     ],
+     "s4_key": [
+      "partner",
+      "books",
+      "general",
+      "standing",
+      "travel"
+     ],
+     "diff": [
+      "holder"
+     ],
+     "concept_relation": "same",
+     "active_at_probe": true,
+     "closed_by": null
+    }
+   ]
+  },
+  {
+   "spid": "test-u047-c06-ss",
+   "uid": "test-u047",
+   "slot": {
+    "aspect": "general",
+    "concept": "keeping_in_touch",
+    "context": "any",
+    "holder": "colleague",
+    "intent": "standing"
+   },
+   "phrase": "staying in contact",
+   "expected": {
+    "inferred": true,
+    "polarity": "likes",
+    "strength": 0.35
+   },
+   "sources": [
+    {
+     "sid": "test-u047-t07",
+     "text": "Family life is something my manager certainly enjoys.",
+     "gold_key": [
+      "colleague",
+      "family_relations",
+      "general",
+      "standing",
+      "any"
+     ],
+     "s4_key": [
+      "partner",
+      "family_relations",
+      "general",
+      "standing",
+      "any"
+     ],
+     "diff": [
+      "holder"
+     ],
+     "concept_relation": "same",
+     "active_at_probe": true,
+     "closed_by": null
+    }
+   ]
+  }
+ ]
+}

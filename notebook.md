@@ -900,3 +900,17 @@ F6 change.
 - **Unchanged:** H1/H2/H3 logic, tests, margins, resamples. Rerun on the Gate 2 dev run: `test_report.json`
   byte-identical to `results/test-report-dev-check/`, and the .md differs only in those lines.
 - **New target:** `make test-report-primary` (reworded test, qwen2.5:7b, 10,000 resamples, output in the run folder).
+
+## 2026-12-03 (cont.): primary run done; report wording, LaTeX tables, one post-hoc check
+
+- **Primary run** (`results/test-reworded/qwen2.5_7b/`): complete, 0 failures. `summary.json` says dirty;
+  `NOTE.md` there explains why (no file the run executes was uncommitted). Rule from now on: commit everything
+  before starting a run.
+- **Deviation, test report output only** (`scripts/test_report.py`, frozen at `prereg-v1`):
+  - quotes the H1 decision rule verbatim from `docs/preregistration.md` at the tag;
+  - words each verdict as "H1 holds against X" or "H1 is not supported against X (failed: <test>)";
+  - adds a description of S1 (UPDATE answers, no-op UPDATEs, lost-value rate), marked as not a test;
+  - writes LaTeX tabulars and macros to `<run>/tables/`, which the paper `\input`s.
+  - Unchanged: every pre-existing key in `test_report.json` is identical (checked against the committed file).
+- **Post-hoc, exploratory** (`scripts/posthoc_sibling_noanswer.py`, `<run>/posthoc/`): why S4 gave no answer
+  on 4 of 13 unstated-sibling stance probes. Not pre-registered; descriptive only.

@@ -687,6 +687,18 @@
    "Sim(p=0.05,q=0.05)": 0.023
   }
  },
+ "H1_verdict": {
+  "S1": "H1 is not supported against S1 (failed: false-merge test).",
+  "S2-eager-storekeys": "H1 holds against S2-eager-storekeys."
+ },
+ "mem0_description": {
+  "S1": {
+   "updates": 296,
+   "noop_updates": 268,
+   "combined_memories": 0,
+   "lost": 0.3265903701412517
+  }
+ },
  "H3": {
   "template": null,
   "llama": null,

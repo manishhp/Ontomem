@@ -133,3 +133,23 @@ def test_test_report_h1_matches_gate2_and_applies_the_rules():
         assert r["tests"]["clean_above_0"] == (r["ci"]["clean"][0] > 0)
         assert r["tests"]["missed_noninferior"] == (r["ci"]["missed_rate"][1] < tr.MARGIN)
         assert r["holds"] == all(r["tests"].values())
+
+
+def _load_test_report():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("test_report", ROOT / "scripts" / "test_report.py")
+    tr = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tr)
+    return tr
+
+
+def test_test_report_quotes_prereg_rule_and_words_verdicts():
+    tr = _load_test_report()
+    rule = tr.prereg_h1_rule()
+    assert rule.startswith("For each comparator X, H1 holds only if all three")
+    assert rule.endswith("Supporting one does not count as supporting the\nother.")
+    ok = {"clean_above_0": True, "false_below_0": True, "missed_noninferior": True}
+    assert tr.h1_verdict("S1", {"holds": True, "tests": ok}) == "H1 holds against S1."
+    bad = {**ok, "false_below_0": False}
+    assert tr.h1_verdict("S1", {"holds": False, "tests": bad}) == \
+        "H1 is not supported against S1 (failed: false-merge test)."
