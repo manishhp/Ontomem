@@ -28,8 +28,10 @@ def load_split(split: str, n_users: int | None = None, root: Path = PREFREV_DIR)
     return out
 
 
-def load_split_at(commit: str, split: str, n_users: int | None = None) -> list[User]:
-    """The split as committed at `commit` (e.g. the git commit a results summary.json records), read via git."""
+def load_split_at(commit: str, split: str, n_users: int | None = None, data_root: Path | None = None) -> list[User]:
+    """The split as committed at `commit` (e.g. the git commit a results summary.json records), read via git.
+    data_root: the split root the run read (summary.json `data_root`, e.g. the reworded corpus); default
+    results/prefrev."""
     import subprocess
     import tempfile
     root = Path(PREFREV_DIR).parents[1]
@@ -37,7 +39,9 @@ def load_split_at(commit: str, split: str, n_users: int | None = None) -> list[U
         d = Path(tmp) / split
         d.mkdir()
         for name in ("statements.jsonl", "probes.jsonl"):
-            rel = (Path(PREFREV_DIR) / split / name).relative_to(root)
+            base = Path(PREFREV_DIR) if data_root is None else (root / data_root if not Path(data_root).is_absolute()
+                                                                   else Path(data_root))
+            rel = (base / split / name).relative_to(root)
             (d / name).write_bytes(subprocess.run(["git", "-C", str(root), "show", f"{commit}:{rel}"],
                                                   check=True, capture_output=True).stdout)
         return load_split(split, n_users, root=Path(tmp))

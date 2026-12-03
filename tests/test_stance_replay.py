@@ -117,3 +117,19 @@ def test_paired_bootstrap_matches_the_committed_gate2_report():
     g = json.loads((GATE2 / "gate2.json").read_text())["gate"]
     r = mx.paired_bootstrap(m["S4"], m[g["best_s2"]])
     assert r["ci"] == g["vs_best_s2"]["ci"] and r["point"] == g["vs_best_s2"]["point"]
+
+
+@pytest.mark.skipif(not (GATE2 / "gate2.json").exists(), reason="Gate 2 report not present")
+def test_test_report_h1_matches_gate2_and_applies_the_rules():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("test_report", ROOT / "scripts" / "test_report.py")
+    tr = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tr)
+    R = tr.load_run(GATE2)
+    h = tr.h1(R, 1000)
+    g = json.loads((GATE2 / "gate2.json").read_text())["gate"]
+    assert h["S2-eager-storekeys"]["ci"] == g["vs_best_s2"]["ci"] and h["S1"]["ci"] == g["vs_s1"]["ci"]
+    for r in h.values():
+        assert r["tests"]["clean_above_0"] == (r["ci"]["clean"][0] > 0)
+        assert r["tests"]["missed_noninferior"] == (r["ci"]["missed_rate"][1] < tr.MARGIN)
+        assert r["holds"] == all(r["tests"].values())
