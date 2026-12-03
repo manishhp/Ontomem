@@ -835,3 +835,23 @@ F6 change.
   - the test report script;
   - the H2 keep-both decision;
   - the dev audit and the pilot.
+
+## 2026-12-03 (cont.): pre-tag brief: stance probes, ablations, H2 tests, PersonaMem, test report
+
+- **Stance probes** (ours, descriptive): narrower and sibling probes from each narrower-exception case, checked
+  against gold `Store.stance`. Dev has 41 narrower and 20 sibling probes (21 cases have no unstated sibling).
+  - Gate 2 dev accuracy, narrower / sibling: S4 0.90 / 0.90, Oracle 1.0 / 1.0, S3 0.83 / 0 (exact match
+    only).
+- **Key-part ablations by replay**, with no model calls. The identity replay reproduces Gate 2.
+  - On dev, removing intent or context adds the most false merges.
+- **PersonaMem harness** (exploratory): S0, S2-eager-storekeys, S3, S4; S1 is left out for cost.
+  - The fake smoke passes. The real smoke is persona 4: 12 control questions, 56 user turns.
+  - `make personamem-smoke` needs the GPU and is for Harsh to run.
+- **Test report:** `scripts/test_report.py`, checked on Gate 2 dev at 10,000 resamples
+  (`results/test-report-dev-check/`).
+  - H1 holds for both comparators.
+  - Secondary on dev:
+    - narrower-exception NI vs S3 does **not** hold (lower −0.100);
+    - rephrasing missed merges are below S3 and S4-lookup.
+  - The failure-mode counting is now shared (`prefrev.harness.failure_modes`). Its output is unchanged.
+- **Pre-registration updated.** Still open: the reworded-dev pilot and the PersonaMem smoke. Not tagged.

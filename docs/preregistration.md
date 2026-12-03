@@ -39,10 +39,29 @@ other.
 - **Missed merges by revision type.** For rephrasing, reversal and strength change, compare S4 with S3 and with
   S4-lookup: paired differences in missed-merge rate, with CIs. Prediction: S4 misses fewer, most clearly on
   rephrasing, where a new phrase gives S3 and S4-lookup a new key.
-- **Keep-both probes.** Clean on narrower-exception and intent-shift probes, S4 vs S3 and vs S4-lookup, paired
-  CIs. Prediction: S4 is non-inferior with margin 0.05; the concept layer should not merge preferences that
-  must stay apart. **OPEN:** whether these are hypothesis tests with a margin, or reported descriptively only.
-  On dev, S4's narrower-exception clean was below S3's (`results/prereg-failure-modes/table.md` §5).
+- **Keep-both probes.** Clean on each keep-both probe type (narrower exception, intent shift, context
+  dependent, distractor), S4 vs S3 and vs S4-lookup, paired CIs, reported descriptively.
+
+**Secondary tests** (each reported on its own; they do not change the H1 verdict):
+
+1. **Narrower exceptions:** clean on narrower-exception probes, S4 non-inferior to S3 with margin 0.05. Holds if
+   the lower end of the CI of clean(S4) − clean(S3) is above −0.05. On dev this did not hold (lower end −0.100,
+   `results/test-report-dev-check/test_report.md`); we report it whatever test shows.
+2. **Rephrasings:** missed-merge rate on rephrasings, S4 below S3 and below S4-lookup. Holds against each X if
+   the upper end of the CI of S4 − X is below 0.
+
+**Key-part ablations by replay** (descriptive). S4's recorded keys are passed through the store again with one
+key part (holder, aspect, intent or context) replaced by a wildcard, one at a time; no model calls
+(`prefrev.harness.replay`). Reported: missed and false merges, and paired differences against S4 (clean,
+missed-merge rate, false merges per preference statement).
+
+**Stance probes** (ours; secondary, descriptive). From each narrower-exception case: (a) a probe on the narrower
+concept, where the specific preference must win; (b) a probe on a sibling concept the user never stated, which
+must inherit the parent's preference at strength × 0.5. Generated with the split (`stance_probes.jsonl`,
+`prefrev.bench.stance_probes`); each expected answer is checked against `Store.stance` on gold facts and
+dropped if they disagree. Scored from stored facts with `Store.stance` for S4 and Oracle; S3 has no hierarchy
+and answers exact key matches only. Reported: accuracy per probe kind with user-level CIs, plus agreement on
+the inherited flag and the strength.
 
 **Ablations the harness supports** (only these are reported):
 
@@ -54,10 +73,11 @@ other.
 | Oracle | all key errors: gold keys (ceiling) | reference |
 | Sim(p, q) | injected missed (p) and false (q) merges on gold keys | reference |
 
+| S4 minus holder / aspect / intent / context | one key part, by replay | yes (descriptive) |
+
 **Not supported, so not claimed:**
-- **Read-time rules.** The read-time most-specific-wins rule and inheritance decay exist in `prefrev.store`,
-  but no harness system calls `Store.stance`. Retrieval reads facts directly, so no result speaks to them.
-- **Dropping single key parts** (holder, aspect, intent or context).
+- **Read-time rules in the answers.** Retrieval reads facts directly; the read-time rules are measured only by
+  the stance probes above, not in probe or PersonaMem answers.
 - **A hierarchy-free chooser.**
 
 ### H3: robustness (secondary)
@@ -65,11 +85,19 @@ other.
 - **Template wording:** H1's clean comparison repeated on the template test split, qwen2.5:7b.
 - **Other model:** H1's clean comparison repeated on the reworded test split with llama3.2:3b. S1-rules and the
   S2-strict variants are left out of that run (`--skip`). S2-eager-storekeys stays the comparator.
-- **PersonaMem**, qwen2.5:7b:
-  - accuracy on the two update-related question types fixed on 2026-12-01 (`track_full_preference_evolution`,
-    `recalling_the_reasons_behind_previous_updates`), S4 vs S1 and vs S2-eager-storekeys, with paired CIs over
-    personas;
-  - the other types reported as in the 2026-12-01 plan.
+- **PersonaMem (exploratory)**, qwen2.5:7b, systems S0, S2-eager-storekeys, S3 and S4. S1 is left out for
+  cost: it was the costliest pass at Gate 2, and PersonaMem is about 3.4× dev in user turns.
+  - Ingestion: user turns only ("User: " prefix stripped; persona and assistant messages skipped). A question
+    sees the facts active before its position in the conversation (`prefrev.harness.personamem`).
+  - Answering: the fixed prompt `docs/prompts/personamem_answer.md`, from the shared memory block (k = 6,
+    B = 800); a JSON reply checked against the option letters. Failed or invalid answers are counted as wrong
+    and reported, never replaced.
+  - Reported: accuracy by question type with persona-level CIs; S4 − X on the two update-related types
+    (`track_full_preference_evolution`, `recalling_the_reasons_behind_previous_updates`), paired over personas.
+    Exploratory: no verdict.
+  - The smoke test before the tag (`make personamem-smoke`, one persona) answers only the control types we do not
+    score as update-related (`suggest_new_ideas`, `generalizing_to_new_scenarios`,
+    `provide_preference_aligned_recommendations`, `recalling_facts_mentioned_by_the_user`).
 
 H3 results are reported whatever they show. They do not change the H1 verdict.
 
@@ -80,7 +108,7 @@ H3 results are reported whatever they show. They do not change the H1 verdict.
 | **primary** | reworded test | qwen2.5:7b | 50 new users | all |
 | secondary | template test | qwen2.5:7b | the same 50 users | all |
 | secondary | reworded test | llama3.2:3b | the same 50 users | all except S1-rules, S2-strict-stateless, S2-strict-storekeys |
-| secondary | PersonaMem 32k | qwen2.5:7b | 20 personas | S0, S1, S2-eager-storekeys, S4 (**OPEN**: final list) |
+| exploratory | PersonaMem 32k | qwen2.5:7b | 20 personas | S0, S2-eager-storekeys, S3, S4 (S1 left out for cost) |
 
 - **Test split.** Generated after the tag by `scripts/gen_prefrev.py`, with the generator's test seed
   (`SEEDS["test"]`, never used so far) and test-only phrase pools. It is generated once and never regenerated.
@@ -107,7 +135,8 @@ Basis: Gate 2 took 6.0 h for 50 dev users, with users 0–9 served from the cach
 | reworded test, qwen2.5:7b | about 8 h | S1 and S1-rules take about 60% of it |
 | template test, qwen2.5:7b | about 8 h | |
 | reworded test, llama3.2:3b, reduced | 3–5 h | unmeasured; a 2-user timing run first |
-| PersonaMem, qwen2.5:7b | 1–1.5 days | 3,363 user turns, about 3.4× dev, plus answering 589 questions per system |
+| PersonaMem, qwen2.5:7b | about 1 day | 3,363 user turns, about 3.4× dev, without S1; plus 589 answers per system |
+| test report | about 1 min | offline (`scripts/test_report.py`, 10,000 resamples) |
 | rewording the test split | under 1 h | agent rewriter, no GPU |
 
 ## 5. Frozen at the tag
@@ -117,7 +146,8 @@ Basis: Gate 2 took 6.0 h for 50 dev users, with users 0–9 served from the cach
   - the S4 chooser prompt;
   - Mem0 v1.0.11 prompts and the S1-rules addendum;
   - S2 prompts;
-  - the agent rewriter's instructions.
+  - the agent rewriter's instructions;
+  - the PersonaMem answer prompt.
 
   The tag's commit hash identifies their content.
 - **Metrics:** card §2 definitions, the paper mix, and the probe design (one slot per probe, 80% on revised
@@ -133,6 +163,9 @@ Basis: Gate 2 took 6.0 h for 50 dev users, with users 0–9 served from the cach
   - per-system CIs in `table.md` stay descriptive (1,000 resamples).
 - **Systems:** Oracle and Sim settings (Sim at (0.1, 0), (0, 0.1), (0.05, 0.05), seed 7, common random numbers);
   S1 no-op UPDATE treated as NONE.
+- **Analysis code:** `scripts/test_report.py` at the tag (H1 rule, margins, by-type CIs, failure modes); the
+  stance-probe rule (`prefrev.bench.stance_probes`: narrower and sibling probes, × 0.5 per level); the ablation
+  list (holder, aspect, intent, context). Checked on dev: `results/test-report-dev-check/`.
 - **Models:** qwen2.5:7b and llama3.2:3b by Ollama digest (recorded in every `summary.json`), and
   nomic-embed-text for the S4 shortlist.
 
@@ -164,16 +197,9 @@ deviation. Analyses not listed here are labelled exploratory.
 
 ## 8. OPEN before the tag
 
-1. **PersonaMem.**
-   - The ingestion and answering harness for PersonaMem does not exist yet; neither do its answer prompt nor its
-     fake-model tests. They must be built and committed before the tag, or the PersonaMem part of H3 becomes
-     exploratory.
-   - The system list for the PersonaMem run is still to be fixed.
-2. **The test report script.** H1–H3 on test, including:
-   - paired CIs by revision type for H2;
-   - the non-inferiority test;
-   - `--n-boot 10000`.
+1. **Reworded-dev pilot:** should come back before the tag. The dev rewording audit is done (§3).
+2. **PersonaMem smoke** (`make personamem-smoke`, GPU, one persona, control types only): to run before the tag,
+   to check that ingestion and answering work on real model output.
 
-   It must be built and fake-tested before the tag. `gate2_report.py` covers part of H1 today.
-3. **H2 keep-both probes:** a hypothesis with a 0.05 margin, or descriptive only (see H2).
-4. **Reworded-dev pilot:** should come back before the tag. The dev rewording audit is done (§3).
+Closed on 2026-12-03: the PersonaMem harness and system list (H3), the test report script (checked on dev), and
+the H2 keep-both decision (descriptive by type, plus the two secondary tests).
