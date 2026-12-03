@@ -1,0 +1,107 @@
+{
+ "run": "results/gate2-dev50/qwen2.5_7b",
+ "chooser_wrong_concept": {
+  "ancestor of gold (more general)": 70,
+  "descendant of gold (more specific)": 25,
+  "other top-level domain": 15,
+  "same top-level domain, other branch": 8
+ },
+ "field_error_rate": {
+  "holder": 0.001,
+  "aspect": 0.066,
+  "intent": 0.0,
+  "context": 0.054,
+  "polarity": 0.009,
+  "strength": 0.303,
+  "all_key_parts": 0.118
+ },
+ "s4_shortlist": {
+  "shortlist_recall": 0.9882075471698113,
+  "chooser_accuracy": 0.8584905660377359,
+  "none_rate": 0.0023584905660377358
+ },
+ "s4_error_causes": {
+  "missed": {
+   "field": 24,
+   "concept_shortlist": 4,
+   "concept_chooser": 22,
+   "other": 0
+  },
+  "false": {
+   "field": 4,
+   "concept_shortlist": 3,
+   "concept_chooser": 8,
+   "other": 0
+  }
+ },
+ "mem0": {
+  "S1": {
+   "updates": 319,
+   "noop_updates": 274,
+   "combined_memories": 1
+  },
+  "S1-rules": {
+   "updates": 335,
+   "noop_updates": 262,
+   "combined_memories": 15
+  }
+ },
+ "clean_by_probe_type": {
+  "S0": {
+   "context_dependent": 0.8289473684210527,
+   "distractor": 0.6081081081081081,
+   "intent_shift": 0.8780487804878049,
+   "narrower_exception": 0.7560975609756098,
+   "rephrasing": 0.8301886792452831,
+   "reversal": 0.1111111111111111,
+   "single": 0.8074866310160428,
+   "strength_change": 0.058823529411764705
+  },
+  "S3": {
+   "context_dependent": 0.868421052631579,
+   "distractor": 0.6081081081081081,
+   "intent_shift": 0.9024390243902439,
+   "narrower_exception": 0.7682926829268293,
+   "rephrasing": 0.8490566037735849,
+   "reversal": 0.4074074074074074,
+   "single": 0.8128342245989305,
+   "strength_change": 0.43137254901960786
+  },
+  "S4": {
+   "context_dependent": 0.8552631578947368,
+   "distractor": 0.5,
+   "intent_shift": 0.926829268292683,
+   "narrower_exception": 0.7195121951219512,
+   "rephrasing": 0.7735849056603774,
+   "reversal": 0.6296296296296297,
+   "single": 0.8342245989304813,
+   "strength_change": 0.6274509803921569
+  },
+  "Oracle": {
+   "context_dependent": 0.868421052631579,
+   "distractor": 0.5945945945945946,
+   "intent_shift": 0.926829268292683,
+   "narrower_exception": 0.7560975609756098,
+   "rephrasing": 0.8113207547169812,
+   "reversal": 0.8148148148148148,
+   "single": 0.8342245989304813,
+   "strength_change": 0.803921568627451
+  }
+ },
+ "misattribution": {
+  "S0": 0.035,
+  "S1": 0.034,
+  "S1-rules": 0.029,
+  "S2-strict-stateless": 0.035,
+  "S2-strict-storekeys": 0.035,
+  "S2-eager-stateless": 0.035,
+  "S2-eager-storekeys": 0.027,
+  "S3": 0.04,
+  "S4-lookup": 0.04,
+  "S4": 0.039,
+  "Oracle": 0.035,
+  "Sim(p=0.1,q=0.0)": 0.035,
+  "Sim(p=0.0,q=0.1)": 0.035,
+  "Sim(p=0.05,q=0.05)": 0.034
+ }
+}

@@ -816,3 +816,22 @@ F6 change.
   - **Dropped:** the cue-word checks.
   - **Audit:** 50 accepted dev rewrites drawn with Random(7), for Harsh to check by hand.
   - **Rewritten now:** dev only. Test is rewritten after the pre-registration tag.
+
+## 2026-12-03 (cont.): agent rewrites of dev, pilot command, pre-registration draft
+
+- **Agent rewrites.** The frozen instructions were committed first (e5ed6b4); the 849 dev rewrites by
+  claude-opus-5-5 came after (2f69048). The code checks accepted 848.
+  - **The one rejection:** dev-u024-t09 split the timing aspect "on weekends" off "live performances", so its
+    template stays.
+  - **For Harsh:** the hand audit, `results/prefrev-reworded-agent/dev/audit.md` (50 rows, Random(7)).
+- **Pilot.** `make reworded-pilot` runs the 10-user reworded-dev pilot (qwen2.5:7b). It needs the GPU.
+  - New harness options: `--data-root`, and `--skip` for the planned llama run without S1-rules and S2-strict.
+  - **Change:** the calls table now omits a pass with no calls. Full runs are unchanged.
+- **Pre-registration draft:** `docs/preregistration.md`, for Harsh's review; not tagged.
+  - Failure modes counted by `scripts/prereg_failure_modes.py` (`results/prereg-failure-modes/table.md`).
+  - `gate2_report.py --n-boot` added, for the 10,000-resample paired bootstrap.
+- **OPEN before the tag:**
+  - the PersonaMem harness and its answer prompt;
+  - the test report script;
+  - the H2 keep-both decision;
+  - the dev audit and the pilot.

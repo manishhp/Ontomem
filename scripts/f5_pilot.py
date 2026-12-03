@@ -18,7 +18,7 @@ from pathlib import Path
 from prefrev.harness import fake
 from prefrev.harness import run as hr
 from prefrev.harness.context import CAPS, Ctx
-from prefrev.harness.data import load_split
+from prefrev.harness.data import PREFREV_DIR, load_split
 from prefrev.llm import DEFAULT_NUM_CTX, SEED, TEMPERATURE, FakeModel, OllamaClient
 from prefrev.recorder import DEFAULT_CASSETTE_DIR, Recorder
 from prefrev.runinfo import write_summary
@@ -68,6 +68,9 @@ def main() -> int:
     ap.add_argument("--embed-model", default="nomic-embed-text:latest")
     ap.add_argument("--num-ctx", type=int, default=DEFAULT_NUM_CTX)
     ap.add_argument("--sim", type=parse_sim, nargs="*", default=list(hr.DEFAULT_SIMS), help="p,q pairs")
+    ap.add_argument("--data-root", type=Path, default=PREFREV_DIR,
+                    help="split root (default results/prefrev; reworded: results/prefrev-reworded-agent)")
+    ap.add_argument("--skip", nargs="*", default=[], choices=list(hr.OPTIONAL), help="systems to leave out")
     ap.add_argument("--gold-fields", action="store_true", help="diagnostic only: gold fields for S3/S4/S4-lookup")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--replay", action="store_true")
@@ -89,12 +92,12 @@ def main() -> int:
     started = datetime.now(timezone.utc)
     print(f"out={out}  cassettes={cassette_dir}  mode={'fake' if args.fake else 'replay' if args.replay else 'record'}")
 
-    users = load_split(args.split, args.users)
+    users = load_split(args.split, args.users, root=args.data_root)
     print(f"{args.split}: {len(users)} users, {sum(len(u.turns) for u in users)} turns, "
           f"{sum(len(u.probes) for u in users)} probes")
     chat, emb = make_recorders(args, cassette_dir)
     ctx = Ctx(split=args.split, chat=chat, embed=emb, gold_fields=args.gold_fields)
-    res = hr.run(users, ctx, sims=[tuple(s) for s in args.sim])
+    res = hr.run(users, ctx, sims=[tuple(s) for s in args.sim], skip=tuple(args.skip))
 
     header = (f"# F5 pilot: {args.split}, first {len(users)} users, {chat['fields'].description['tag']}"
               f"{' (GOLD FIELDS: diagnostic, not a headline)' if args.gold_fields else ''}\n\n"
@@ -105,7 +108,8 @@ def main() -> int:
     write_summary(out, model=[{"role": k, **v} for k, v in descs.items()] + [{"role": "embed", **emb.description}],
                   seed=SEED, stats=stats, started_at=started,
                   extra={"split": args.split, "users": [u.uid for u in users], "gold_fields": args.gold_fields,
-                         "sims": [list(s) for s in args.sim], "calls_by_pass": res["calls"]})
+                         "sims": [list(s) for s in args.sim], "calls_by_pass": res["calls"],
+                         "data_root": str(Path(args.data_root).resolve().relative_to(ROOT)), "skipped": args.skip})
     print((out / "table.md").read_text())
     print(f"complete={stats.complete}  failures={stats.failed}  invalid={stats.invalid_replies}  -> {out}")
     return 0 if stats.complete else 1

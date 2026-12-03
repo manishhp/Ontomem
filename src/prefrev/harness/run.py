@@ -26,6 +26,9 @@ PASSES = {
     **{f"S2-{w}-{v}": [f"S2-{w}-{v}"] for w in ("strict", "eager") for v in ("stateless", "storekeys")},
     "S4 embed (nomic)": ["s4_embed"], "S4 choose": ["s4_choose"],
 }
+# systems a run may leave out (prereg: the llama3.2:3b run drops S1-rules and the S2-strict variants); S0, S3,
+# S4, S4-lookup, Oracle and the Sims always run
+OPTIONAL = ("S1", "S1-rules", "S2-strict-stateless", "S2-strict-storekeys", "S2-eager-stateless", "S2-eager-storekeys")
 MODEL_BASED = ("S1", "S1-rules", "S2-strict-stateless", "S2-strict-storekeys", "S2-eager-stateless",
                "S2-eager-storekeys", "S3", "S4", "S4-lookup")
 
@@ -52,12 +55,18 @@ class PassTimer:
         return False
 
 
-def run(users, ctx: Ctx, sims=DEFAULT_SIMS, log=print) -> dict:
+def run(users, ctx: Ctx, sims=DEFAULT_SIMS, log=print, skip=()) -> dict:
+    bad = set(skip) - set(OPTIONAL)
+    if bad:
+        raise ValueError(f"cannot skip {sorted(bad)}; optional systems: {OPTIONAL}")
     stores: dict[str, dict] = {}
     decisions: dict[str, dict] = {}
     timing: dict[str, dict] = {}
 
     def system(name, fn, timer_name=None):
+        if name in skip:
+            log(f"{name}: skipped")
+            return
         stores[name], decisions[name] = {}, {}
         with PassTimer(ctx) as t:
             for u in users:
@@ -98,12 +107,15 @@ def run(users, ctx: Ctx, sims=DEFAULT_SIMS, log=print) -> dict:
             "shacl": {n: shacl_check(decisions[n], users) for n in ONTOLOGY_SYSTEMS}}
     calls = calls_table_rows(ctx, timing)
     return {"stores": stores, "decisions": decisions, "evals": evals, "diagnostics": diag, "calls": calls,
-            "errors": {n: sample_errors(n, evals[n], decisions[n], stores[n], users) for n in MODEL_BASED}}
+            "errors": {n: sample_errors(n, evals[n], decisions[n], stores[n], users) for n in MODEL_BASED
+                       if n in evals}}
 
 
 def calls_table_rows(ctx: Ctx, timing: dict) -> list[dict]:
     rows = []
     for name, buckets in PASSES.items():
+        if not any(b in ctx.stats for b in buckets) and name not in timing:
+            continue                                     # a skipped system: no row
         st = [ctx.stats[b] for b in buckets if b in ctx.stats]
         rows.append({"pass": name, "asked": sum(s.asked for s in st), "retried": sum(s.retried for s in st),
                      "failures": sum(s.failed for s in st),

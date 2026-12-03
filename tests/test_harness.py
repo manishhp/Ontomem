@@ -552,6 +552,26 @@ def test_fake_pilot_end_to_end(tmp_path):
     assert {n: (out / n).read_bytes() for n in before} == before
 
 
+def test_fake_pilot_reworded_root_and_skip(tmp_path):
+    """--data-root reads the reworded corpus; --skip leaves systems out of every table (prereg llama run)."""
+    out = tmp_path / "run"
+    skip = ["S1-rules", "S2-strict-stateless", "S2-strict-storekeys"]
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "f5_pilot.py"), "--fake", "--users", "2", "--out", str(out),
+                        "--data-root", str(ROOT / "results" / "prefrev-reworded-agent"), "--skip", *skip],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stderr[-2000:]
+    summary = json.loads((out / "summary.json").read_text())
+    assert summary["data_root"] == "results/prefrev-reworded-agent" and summary["skipped"] == skip
+    table = (out / "table.md").read_text()
+    assert all(f"| {n} |" not in table for n in skip)
+    assert all(f"| {n} |" in table for n in ("S0", "S1", "S2-eager-storekeys", "S3", "S4", "Oracle"))
+    metrics = json.loads((out / "metrics.json").read_text())
+    assert not set(skip) & set(metrics["systems"])
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "f5_pilot.py"), "--fake", "--users", "1",
+                        "--out", str(tmp_path / "x"), "--skip", "S4"], capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode != 0
+
+
 def test_fake_refuses_results_dir():
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "f5_pilot.py"), "--fake", "--out", str(ROOT / "results" / "x")],
                        capture_output=True, text=True, cwd=ROOT)

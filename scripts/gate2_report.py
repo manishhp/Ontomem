@@ -33,15 +33,15 @@ def diff_rows(label: str, d: dict) -> list[str]:
             f"[{d['ci'][k][0]:+.3f}, {d['ci'][k][1]:+.3f}] |" for k in mx.PAIRED]
 
 
-def gate(systems: dict, uids: list[str] | None) -> dict:
+def gate(systems: dict, uids: list[str] | None, n_boot: int = mx.N_BOOT) -> dict:
     s2 = sorted(n for n in systems if n.startswith("S2-"))
     if uids is None:
         clean = {n: systems[n]["families"]["paper_mix"]["clean"] for n in s2}
     else:
         clean = {n: mx.family_means([r for r in systems[n]["rows"] if r["uid"] in uids])["paper_mix"]["clean"] for n in s2}
     best = max(s2, key=lambda n: (clean[n], n))
-    vs_s2 = mx.paired_bootstrap(systems["S4"], systems[best], uids)
-    vs_s1 = mx.paired_bootstrap(systems["S4"], systems["S1"], uids)
+    vs_s2 = mx.paired_bootstrap(systems["S4"], systems[best], uids, n=n_boot)
+    vs_s1 = mx.paired_bootstrap(systems["S4"], systems["S1"], uids, n=n_boot)
     us = uids if uids is not None else list(systems["S4"]["merge_detail"])
     false = {n: sum(len(systems[n]["merge_detail"][u]["false"]) for u in us) for n in ("S4", best)}
     ok_clean = vs_s2["ci"]["clean"][0] > 0
@@ -53,7 +53,9 @@ def gate(systems: dict, uids: list[str] | None) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", type=Path, default=ROOT / "results" / "gate2-dev50" / "qwen2.5_7b")
-    run = ap.parse_args().run.resolve()
+    ap.add_argument("--n-boot", type=int, default=mx.N_BOOT, help="paired bootstrap resamples (dev: 1000)")
+    args = ap.parse_args()
+    run = args.run.resolve()
     summary = json.loads((run / "summary.json").read_text())
     metrics = json.loads((run / "metrics.json").read_text())
     systems, diag = metrics["systems"], metrics["diagnostics"]
@@ -62,9 +64,9 @@ def main() -> int:
     with (run / "decisions" / "S4.jsonl").open() as fh:
         s4_dec = {d["sid"]: d for d in map(json.loads, fh)}
 
-    g = gate(systems, None)
+    g = gate(systems, None, args.n_boot)
     later = [u.uid for u in users][REVISION_USERS:]
-    g_later = gate(systems, later) if later else None
+    g_later = gate(systems, later, args.n_boot) if later else None
     causes = mx.s4_error_causes(s4_dec, systems["S4"]["merge_detail"], stmts)
     rev = {n: mx.by_revision_type(systems[n], stmts) for n in systems}
     t0, t1 = (datetime.fromisoformat(summary[k]) for k in ("started_at", "finished_at"))

@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report reword reword-fake reword-rescore reword-agent-input reword-apply reworded-pilot reworded-pilot-replay
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report reword reword-fake reword-rescore reword-agent-input reword-apply reworded-pilot reworded-pilot-replay prereg-failure-modes
 
 test:
 	.venv/bin/pytest -q
@@ -91,3 +91,13 @@ reword-agent-input:
 
 reword-apply:
 	$(PY) scripts/reword_apply.py --split dev
+
+# Reworded-dev 10-user pilot (agent rewrites, results/prefrev-reworded-agent). Needs the GPU.
+reworded-pilot:
+	$(PY) scripts/f5_pilot.py --split dev --users 10 --model qwen2.5:7b --data-root results/prefrev-reworded-agent --out results/f7-pilot-reworded-dev10/qwen2.5_7b
+
+reworded-pilot-replay:
+	$(PY) scripts/f5_pilot.py --split dev --users 10 --model qwen2.5:7b --data-root results/prefrev-reworded-agent --out results/f7-pilot-reworded-dev10/qwen2.5_7b --replay
+
+prereg-failure-modes:
+	$(PY) scripts/prereg_failure_modes.py
