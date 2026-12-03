@@ -1,0 +1,286 @@
+{
+  "model": [
+    {
+      "role": "fields",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 96,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s2",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 48,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s4_choose",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 16,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "pm_answer",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 16,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "embed",
+      "backend": "ollama",
+      "tag": "nomic-embed-text:latest",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "quantisation": "F16",
+      "parameter_size": "137M",
+      "family": "nomic-bert",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 2048
+      }
+    }
+  ],
+  "git": {
+    "commit": "562141f746c58ee132dd5db1d88da29078edbc43",
+    "dirty": true
+  },
+  "seed": 7,
+  "started_at": "2026-12-03T03:29:21+00:00",
+  "finished_at": "2026-12-03T03:30:20+00:00",
+  "complete": true,
+  "calls": {
+    "asked": 485,
+    "answered": 478,
+    "failed": 0,
+    "retried": 0,
+    "transport_errors": 0,
+    "invalid_replies": 7,
+    "complete": true,
+    "failures": []
+  },
+  "dataset": "PersonaMem 32k",
+  "personas": [
+    "4"
+  ],
+  "types": [
+    "generalizing_to_new_scenarios",
+    "provide_preference_aligned_recommendations",
+    "recalling_facts_mentioned_by_the_user",
+    "suggest_new_ideas"
+  ],
+  "systems": [
+    "S0",
+    "S2-eager-storekeys",
+    "S3",
+    "S4"
+  ],
+  "questions": 12,
+  "k": 6,
+  "budget": 6000,
+  "smoke": true,
+  "accuracy": {
+    "S0": {
+      "generalizing_to_new_scenarios": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "provide_preference_aligned_recommendations": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "recalling_facts_mentioned_by_the_user": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "suggest_new_ideas": {
+        "n": 6,
+        "answered": 6,
+        "personas": 1,
+        "accuracy": 0.5,
+        "ci": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "S2-eager-storekeys": {
+      "generalizing_to_new_scenarios": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "provide_preference_aligned_recommendations": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 0.5,
+        "ci": [
+          0.5,
+          0.5
+        ]
+      },
+      "recalling_facts_mentioned_by_the_user": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "suggest_new_ideas": {
+        "n": 6,
+        "answered": 6,
+        "personas": 1,
+        "accuracy": 0.3333333333333333,
+        "ci": [
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      }
+    },
+    "S3": {
+      "generalizing_to_new_scenarios": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "provide_preference_aligned_recommendations": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "recalling_facts_mentioned_by_the_user": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "suggest_new_ideas": {
+        "n": 6,
+        "answered": 6,
+        "personas": 1,
+        "accuracy": 0.5,
+        "ci": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "S4": {
+      "generalizing_to_new_scenarios": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "provide_preference_aligned_recommendations": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "recalling_facts_mentioned_by_the_user": {
+        "n": 2,
+        "answered": 2,
+        "personas": 1,
+        "accuracy": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "suggest_new_ideas": {
+        "n": 6,
+        "answered": 6,
+        "personas": 1,
+        "accuracy": 0.6666666666666666,
+        "ci": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      }
+    }
+  }
+}
