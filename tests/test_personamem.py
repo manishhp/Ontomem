@@ -75,3 +75,22 @@ def test_fake_smoke_answers_control_types_only_and_replays(tmp_path):
     assert r.returncode != 0
     r = run("--smoke", "--fake", "--out", ROOT / "results" / "x-fake")
     assert r.returncode != 0 and not (ROOT / "results" / "x-fake").exists()
+
+
+def test_budget_default_and_block_size():
+    from prefrev.harness.retrieve import BUDGET as PREFREV_BUDGET, Retriever
+    assert (pm.K, pm.BUDGET, PREFREV_BUDGET) == (6, 6000, 800)
+    s = FactStore()
+    for i in range(8):
+        s.add(f"t{i}", pm.date_of(i), "I like jazz records " + "x" * 600, (str(i),))
+    facts = pm.active_at(s, 100)
+    assert len(Retriever(facts).block("jazz")[1]) == 1                      # PrefRev's B = 800: one fact
+    assert len(Retriever(facts).block("jazz", k=pm.K, budget=pm.BUDGET)[1]) == 6
+
+
+@pytest.mark.skipif(not HAVE_DATA, reason="PersonaMem data not downloaded")
+def test_budget_is_recorded(tmp_path):
+    out = tmp_path / "pm"
+    assert run("--smoke", "--fake", "--budget", "1234", "--out", out).returncode == 0
+    s = json.loads((out / "summary.json").read_text())
+    assert (s["k"], s["budget"]) == (6, 1234) and "B = 1234" in (out / "report.md").read_text()

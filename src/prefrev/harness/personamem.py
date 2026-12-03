@@ -6,6 +6,7 @@ from that system's memory block. Data: data/personamem/ (questions_32k.csv, shar
   synthetic (one minute per message index), so the block's dates carry no information.
 - A question at end_index_in_shared_context sees the facts active just before that index.
 - Systems: S0, S2-eager-storekeys, S3, S4 (S1 is left out for cost: it was the costliest pass at Gate 2).
+- Memory block: k = 6 facts, B = 6,000 characters (PersonaMem only; see BUDGET).
 - Answer: prompt docs/prompts/personamem_answer.md; reply {"answer": letter}, schema-checked. A failed or
   invalid answer is counted, never replaced by a default.
 """
@@ -34,6 +35,12 @@ SEPARATE_TYPES = ("recall_user_shared_facts",)
 CONTROL_TYPES = ("suggest_new_ideas", "generalizing_to_new_scenarios", "provide_preference_aligned_recommendations",
                  "recalling_facts_mentioned_by_the_user")
 ANSWER_CAP = 16
+# Memory block for PersonaMem only (Harsh, 2026-12-03): k = 6 facts, B = 6,000 characters. PersonaMem user turns
+# have a median of 680 characters against 55 in PrefRev, so B = 800 held at most one fact (smoke,
+# results/personamem-smoke/); the base paper also used a larger budget on public corpora (1,200). PrefRev keeps
+# k = 6, B = 800 (retrieve.K, retrieve.BUDGET).
+K = 6
+BUDGET = 6000
 T0 = datetime(2000, 1, 1)
 
 
@@ -157,13 +164,13 @@ def ingest(users: list[User], ctx, systems=SYSTEMS, log=print) -> dict:
     return {"stores": stores, "decisions": decisions}
 
 
-def answer_all(questions: list[dict], stores: dict, ctx) -> dict[str, list[dict]]:
+def answer_all(questions: list[dict], stores: dict, ctx, k: int = K, budget: int = BUDGET) -> dict[str, list[dict]]:
     out = {}
     for name, by_uid in stores.items():
         rows = []
         for q in questions:
             facts = active_at(by_uid[q["shared_context_id"]], q["end_index"])
-            block, shown = Retriever(facts).block(q["user_question_or_message"])
+            block, shown = Retriever(facts).block(q["user_question_or_message"], k=k, budget=budget)
             msgs, schema = answer_messages(block, q)
             r = ask(ctx.chat["pm_answer"], msgs, stats=ctx.stat("pm_answer"), schema=schema,
                     validate=parse_answer(letters(q["options"])), retry_invalid=False,

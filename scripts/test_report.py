@@ -120,7 +120,7 @@ def h3_run(R: dict, n: int) -> dict:
 def personamem(pm_dir: Path, n: int) -> dict:
     s = json.loads((pm_dir / "summary.json").read_text())
     ans = {name: [json.loads(l) for l in (pm_dir / "answers" / f"{name}.jsonl").open()] for name in s["systems"]}
-    out = {"accuracy": s["accuracy"], "paired": {}}
+    out = {"accuracy": s["accuracy"], "paired": {}, "k": s.get("k", 6), "budget": s.get("budget", 800)}
     for other in (x for x in s["systems"] if x != "S4"):
         out["paired"][other] = {}
         for t in PM_TYPES:
@@ -228,7 +228,7 @@ def main() -> int:
     if pmr is None:
         md += ["**PersonaMem (exploratory): not run.**", ""]
     else:
-        md += ["**PersonaMem (exploratory).** Accuracy by question type:", "",
+        md += [f"**PersonaMem (exploratory), memory block k = {pmr['k']}, B = {pmr['budget']}.** Accuracy by question type:", "",
                "| system | type | n | accuracy | 95% CI (personas) |", "| --- | --- | --- | --- | --- |"]
         for name, by in pmr["accuracy"].items():
             md += [f"| {name} | {t} | {a['n']} | {a['accuracy']:.3f} | [{a['ci'][0]:.3f}, {a['ci'][1]:.3f}] |" for t, a in by.items()]
