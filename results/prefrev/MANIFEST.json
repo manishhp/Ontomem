@@ -1,6 +1,6 @@
 {
   "inputs": {
-    "generate.py": "d8c36d26a09c9166ee75a7636b7c46e979a902a0bedcc2c444978822f647c1e6",
+    "generate.py": "1fa359c96a7223de6767e0a521cd7dbc6d4a129f121fbd08165bffcea4ec3036",
     "io.py": "fbcc649929a6b27a4ed97d23ad67b7378d8767548ad5b420b6be0b025eab36d1",
     "lexicon.py": "01d4cec575934ad9e2fa8d97e81615a3cf75b004ce40829abf47ce3c8b7482ea",
     "lexicon.toml": "d4e74117f306a1e5edb37002615f4efdaa51f4a5c15063f3776c623fc4912f4a",
@@ -28,6 +28,28 @@
       },
       "n_users": 50,
       "seed": 202
+    },
+    "test": {
+      "files": {
+        "probes.jsonl": {
+          "bytes": 542241,
+          "rows": 630,
+          "sha256": "f128f572eaeb0ffd2aeef2e5a8cda893c4a169ea4230f0ef5b874feaddb3e4ab"
+        },
+        "stance_probes.jsonl": {
+          "bytes": 17439,
+          "rows": 46,
+          "sha256": "145eeef240efe520b649056623fe629bac70c1a94b08fbfe7f49e630766e88d0"
+        },
+        "statements.jsonl": {
+          "bytes": 583584,
+          "rows": 968,
+          "sha256": "62596eabd01ded0fe30712d491443b9891d9871214be32aacee869060bad9f24"
+        }
+      },
+      "n_users": 50,
+      "prereg_tag": "prereg-v1",
+      "seed": 303
     },
     "train": {
       "files": {
