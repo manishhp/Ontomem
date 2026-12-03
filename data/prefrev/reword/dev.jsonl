@@ -1,0 +1,849 @@
+{"sid": "dev-u000-t00", "rewrite": "On work days I'm sort of into studying together.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t01", "rewrite": "My pal definitely wants to start getting into household budgets.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t03", "rewrite": "Generally speaking, going travelling is something I sort of go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t04", "rewrite": "Honestly, trips to the hills are something I completely detest.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t05", "rewrite": "Dinners for two are generally something I sort of go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t06", "rewrite": "I mildly enjoy a bit of time at the beach in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t07", "rewrite": "When I'm on the road, I completely love dinners for two.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t09", "rewrite": "Study circles are something I mildly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t10", "rewrite": "Honestly, I completely love time at the beach in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t11", "rewrite": "Revision completely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t12", "rewrite": "My teammate went through going travelling a while ago and truly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t13", "rewrite": "Budgeting money is something I truly steer clear of, generally.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t14", "rewrite": "On vacation, my mother utterly can't stand fantasy fiction.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t15", "rewrite": "Study time left me completely happy the last time I gave it a go.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t16", "rewrite": "Passive funds mildly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t18", "rewrite": "Honestly, budgets are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t19", "rewrite": "My teammate had a go at walking trails a while back and sort of regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u000-t20", "rewrite": "Over the coming months I'm utterly hoping to do more studying together.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t00", "rewrite": "Pared-back interiors are something I completely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t01", "rewrite": "Generally I truly avoid evening dinner dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t02", "rewrite": "In the coming months I'd completely love to try more plants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t03", "rewrite": "When I'm on the road I'm mildly keen on evening dinner dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t04", "rewrite": "From now on I truly plan to give up family bonds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t05", "rewrite": "The last time I tried minimal decor I was completely happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t06", "rewrite": "The other week I tried date nights at restaurants and utterly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t07", "rewrite": "Over the next few months I'm completely hoping to move away from pot plants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t08", "rewrite": "My pal completely means to give up documentary movies from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t09", "rewrite": "Generally speaking, I definitely avoid prices for rented holiday places.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t10", "rewrite": "Prices for rental homes on holiday are something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t13", "rewrite": "The other week I tried date nights at restaurants and sort of disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t14", "rewrite": "When I'm on the road I'm definitely keen on meeting people to date.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u001-t15", "rewrite": "On vacation, I utterly can't stand meeting people to date.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t00", "rewrite": "From now on I utterly plan to give up plants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t01", "rewrite": "E-learning is something my colleague is mildly keen on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t02", "rewrite": "On the road, I mildly intend to give up pizza of any kind.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t03", "rewrite": "My close friend tried seafood of any kind around the house a while back and truly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t04", "rewrite": "Among friends, refreshments are something I definitely can't stand.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t06", "rewrite": "Top-notch ramen soup sort of puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t08", "rewrite": "During the workday, minimal decor mildly puts my boyfriend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t09", "rewrite": "Flashcard study utterly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t10", "rewrite": "I'm utterly set on giving up pot plants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t11", "rewrite": "In the coming months my boyfriend is utterly hoping to get away from boho.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t12", "rewrite": "Among friends, I definitely love some liquid refreshment.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t13", "rewrite": "Generally, minimal decor is something I utterly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t14", "rewrite": "Carnivorous meals are generally something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t15", "rewrite": "During the workday my boyfriend is definitely keen on minimal decor.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t16", "rewrite": "My colleague tried e-learning a while back and definitely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t17", "rewrite": "The last time my close friend had fresh prawns around the house, they were mildly happy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t18", "rewrite": "On vacation I utterly plan to start eating pizza.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t19", "rewrite": "Honestly, I utterly can't stand dishes of all kinds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t21", "rewrite": "The craft behind ramen dishes mildly gets on my nerves, honestly.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u002-t22", "rewrite": "Fresh prawns are something I completely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t00", "rewrite": "From now on I sort of want to look for food from italy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t01", "rewrite": "I'm completely set on giving up investing money.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t02", "rewrite": "The other week I tried hip hop and definitely disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t03", "rewrite": "Among friends, I truly plan to give up rap songs from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t04", "rewrite": "I tried wine in general at get-togethers a while back and utterly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t05", "rewrite": "At get-togethers I definitely plan to give up rap music.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t06", "rewrite": "Honestly, I definitely can't stand rap songs on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t07", "rewrite": "My girlfriend completely can't stand investing money.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t09", "rewrite": "Study circles are something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t10", "rewrite": "Generally, rap songs in the afternoon are something I sort of go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t11", "rewrite": "Guitar rock is something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t12", "rewrite": "Generally speaking, I definitely avoid dating in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t13", "rewrite": "Honestly, I completely love flashcard decks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t15", "rewrite": "I tried hip-hop albums a while back and truly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t16", "rewrite": "Outside dates are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t17", "rewrite": "I had wine in general at get-togethers a while ago and definitely liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t18", "rewrite": "Generally, rock albums are something I utterly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u003-t19", "rewrite": "From now on I definitely want to look for italian restaurants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t00", "rewrite": "At get-togethers my little one generally sort of avoids episodic tv.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t02", "rewrite": "On work days I generally mildly avoid boho decor.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t03", "rewrite": "Over the coming months I'm utterly hoping to get away from flashcard study.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t04", "rewrite": "Generally, my little one sort of avoids flashcard decks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t05", "rewrite": "At get-togethers, shows to binge sort of put my pal off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t06", "rewrite": "Action pictures are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t07", "rewrite": "Decorating the home is something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t08", "rewrite": "Generally I definitely avoid furnishing the house.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t09", "rewrite": "Honestly, my little one mildly can't stand spaced repetition.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t10", "rewrite": "Action pictures are generally something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t11", "rewrite": "The other week I tried home lighting in the home and definitely disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t12", "rewrite": "On vacation, horror mildly puts my boyfriend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t14", "rewrite": "On vacation my boyfriend is completely into the horror genre.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t15", "rewrite": "The last time I tried home lighting in the home I was utterly unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u004-t16", "rewrite": "Motion pictures in the afternoon are something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t00", "rewrite": "The last time my girlfriend went to live performances they came away sort of unhappy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t02", "rewrite": "I tried biographical writing a while back and utterly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t03", "rewrite": "The other week I gave life histories a go on vacation and sort of enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t04", "rewrite": "I had japanese fare a while back and truly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t05", "rewrite": "Novels in the afternoon mildly put my little one off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t06", "rewrite": "On the road, I definitely love meat-heavy dinners.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t07", "rewrite": "Honestly, my colleague sort of can't stand beef dinners.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t08", "rewrite": "At get-togethers I generally completely avoid gigs.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t09", "rewrite": "When I'm on the road, I completely love going to gigs.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t10", "rewrite": "Rap music is something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t11", "rewrite": "Around the house, my colleague is utterly set on giving up food from japan.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t12", "rewrite": "Generally, my little one mildly avoids fictional books in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t13", "rewrite": "On vacation I definitely plan to start on meat dishes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t14", "rewrite": "In the coming months my girlfriend would completely love to try more live performances.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t15", "rewrite": "Generally, fictional books are something I sort of go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t16", "rewrite": "Japanese fare is something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u005-t18", "rewrite": "The other week I tried rap music and definitely disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t00", "rewrite": "The dating scene truly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t02", "rewrite": "Rap songs on weekends utterly put my mother off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t03", "rewrite": "Generally my mother completely avoids hip-hop albums in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t04", "rewrite": "Jazz music in the afternoon is something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t05", "rewrite": "On the road, I completely can't stand the dating scene.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t06", "rewrite": "During the workday, decorating the home truly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t08", "rewrite": "Concert nights are something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t09", "rewrite": "Generally, dating sites are something my pal sort of goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t10", "rewrite": "Gigs truly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t11", "rewrite": "Generally I sort of avoid jazz music in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t12", "rewrite": "During the workday I generally completely go for the lighting.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t13", "rewrite": "Honestly, my mother utterly can't stand rap music on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t14", "rewrite": "Around the house I'm completely into jazz albums.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t15", "rewrite": "Generally speaking, I completely avoid hip hop.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t16", "rewrite": "In the home, I definitely can't stand jazz concerts.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t17", "rewrite": "My little one went to concert nights a while back and definitely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t18", "rewrite": "On work days, rap music is something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u006-t19", "rewrite": "Bohemian design is something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t00", "rewrite": "Over the coming months I'd mildly like to try more meeting people to date.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t01", "rewrite": "Around the house, I utterly can't stand study textbooks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t02", "rewrite": "Generally I completely avoid watching movies in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t03", "rewrite": "During the workday, studying for exams sort of puts my mother off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t04", "rewrite": "Taking trips definitely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t05", "rewrite": "Around the house I generally utterly avoid set textbooks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t06", "rewrite": "Honestly, my pal truly can't stand dates in the open air.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t08", "rewrite": "Taking trips on weekends is something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t09", "rewrite": "Generally speaking, I mildly avoid hiking trips on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t10", "rewrite": "Over the next few months I'm utterly hoping to get away from outdoor date ideas.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t12", "rewrite": "Generally, holiday homes to rent are something I sort of go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t13", "rewrite": "Honestly, I sort of can't stand beaches.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t14", "rewrite": "Time at the beach definitely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t15", "rewrite": "In the home, I completely can't stand study textbooks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t16", "rewrite": "Generally, dates in the open air are something my pal truly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t17", "rewrite": "My girlfriend is completely set on giving up television shows.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t18", "rewrite": "Generally my girlfriend sort of avoids evening dinner dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t19", "rewrite": "High-octane films in the afternoon are something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u007-t20", "rewrite": "Good hikes are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t00", "rewrite": "Getting away is something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t01", "rewrite": "Among friends, documentary features are something I completely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t02", "rewrite": "At get-togethers I generally mildly go for thriller novels.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t04", "rewrite": "Honestly, I mildly can't stand trekking.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t05", "rewrite": "The other week I tried movies in general and completely enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t06", "rewrite": "Generally speaking, I truly avoid hotel accommodation.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t07", "rewrite": "Beach breaks mildly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t08", "rewrite": "Fantasy fiction is something my pal is utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t09", "rewrite": "At get-togethers I generally definitely avoid fantasy fiction.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t10", "rewrite": "Beaches on weekends mildly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t11", "rewrite": "Among friends, real-life films are generally something I utterly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t12", "rewrite": "At get-togethers I generally truly avoid beach breaks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t13", "rewrite": "Generally, fantasy novels are something my pal completely goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t15", "rewrite": "At get-togethers, fantasy movies are something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t16", "rewrite": "In the home, I mildly enjoy crime and mystery fiction.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t17", "rewrite": "Time at the beach in the afternoon utterly puts my father off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t18", "rewrite": "In the home I definitely plan to start on fact-based books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t19", "rewrite": "I tried watching movies a while back and utterly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u008-t20", "rewrite": "At get-togethers, real-life films are generally something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t00", "rewrite": "Generally speaking, I sort of avoid app-based dating.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t01", "rewrite": "Prices for furnishing the house utterly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t02", "rewrite": "Over the coming months I'd mildly like to try more non-fiction books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t04", "rewrite": "The other week I tried pared-back interiors and truly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t05", "rewrite": "Honestly, my girlfriend mildly can't stand spending money on furnishing the house.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t06", "rewrite": "Generally, dating in general is something I utterly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t07", "rewrite": "My close friend tried food from japan a while back and definitely liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t08", "rewrite": "On work days a while back I tried boho and sort of liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t09", "rewrite": "Among friends I generally completely avoid dating sites.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t10", "rewrite": "I tried biographical writing a while back and completely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t11", "rewrite": "I tried minimalist design a while back and truly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t13", "rewrite": "The last time my close friend went to japanese restaurants they came away truly unhappy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t14", "rewrite": "I read biographical writing a while back and definitely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t15", "rewrite": "Dinners for two are something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t16", "rewrite": "Nonfiction reads are something I completely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t17", "rewrite": "Date nights at restaurants are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t18", "rewrite": "The other week my close friend tried food from japan and truly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t19", "rewrite": "Generally, my girlfriend utterly avoids the dating scene.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u009-t20", "rewrite": "Refreshments are something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t00", "rewrite": "Documentary features completely put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t01", "rewrite": "The other week I tried watching movies and completely enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t02", "rewrite": "At get-togethers, meeting people to date is something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t03", "rewrite": "Around the house I generally definitely go for rap music.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t04", "rewrite": "In the home, I completely can't stand food from japan.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t05", "rewrite": "Honestly, I sort of can't stand dates in nature.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t08", "rewrite": "The other week I tried tv shows and truly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t09", "rewrite": "Among friends, I definitely can't stand food from japan.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t10", "rewrite": "At get-togethers I generally utterly go for the dating scene.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t11", "rewrite": "Generally speaking, I mildly avoid dates in the open air.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t12", "rewrite": "Generally I mildly avoid films.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t13", "rewrite": "Honestly, I utterly can't stand outside dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t14", "rewrite": "Around the house, documentary features truly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t15", "rewrite": "The last time I tried meat in general I was sort of happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t16", "rewrite": "Over the coming months I'm sort of hoping to get away from calling.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t18", "rewrite": "My mother tried outside dates a while back and utterly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t19", "rewrite": "My colleague tried fish and seafood a while back and sort of liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t20", "rewrite": "The other week my mother tried dates in the open air and truly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u010-t21", "rewrite": "The last time my colleague went to omakase tastings they came away completely unhappy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t00", "rewrite": "At get-togethers, dinners for two completely put my kid off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t01", "rewrite": "On work days I generally truly avoid vacations.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t02", "rewrite": "Among friends, galleries utterly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t04", "rewrite": "Generally speaking, I truly avoid chicken in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t05", "rewrite": "During the workday my boyfriend generally mildly avoids short-term holiday rentals.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t06", "rewrite": "Honestly, I truly can't stand fresh prawns.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t07", "rewrite": "Honestly, I mildly can't stand chicken in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t08", "rewrite": "At get-togethers, galleries are something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t09", "rewrite": "Generally, my close friend completely avoids resorts.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t10", "rewrite": "I tried getting away during the workday a while back and truly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t11", "rewrite": "Honestly, I definitely can't stand dating in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t12", "rewrite": "Evening dinner dates are something my kid is definitely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t13", "rewrite": "Among friends, museum days are generally something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u011-t14", "rewrite": "On work days my boyfriend generally completely goes for rental homes on holiday.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t01", "rewrite": "On the road, I mildly can't stand dates in nature.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t02", "rewrite": "Films on weekends are something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t03", "rewrite": "Revision is something my father utterly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t04", "rewrite": "On the road, I completely can't stand dates in nature.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t05", "rewrite": "In the coming months I'd sort of like to try more flashcard decks in the home.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t06", "rewrite": "The last time I had vino on work days I was mildly happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t07", "rewrite": "Generally, flashcard decks are something I sort of go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t08", "rewrite": "On vacation my father generally truly goes for outside dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t09", "rewrite": "On the road, outdoor date ideas are something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t11", "rewrite": "The last time my kid had meals with the family on the road, they were utterly happy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t12", "rewrite": "The other week my pal tried chef's choice sushi on the road and definitely disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t13", "rewrite": "Movies in general in the afternoon are something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t14", "rewrite": "On vacation my father is definitely into dates in the open air.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t15", "rewrite": "The other week I tried vino among friends and utterly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t16", "rewrite": "Honestly, my father sort of can't stand dating in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t17", "rewrite": "My pal tried omakase experiences on the road a while back and truly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t18", "rewrite": "Family parties are something I'm truly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t19", "rewrite": "Festive family gatherings are something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t20", "rewrite": "Around the house I sort of plan to start on spaced repetition.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u012-t21", "rewrite": "From now on my father mildly wants to look for meeting people to date.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t00", "rewrite": "Going to the movies truly puts my teammate off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t03", "rewrite": "At get-togethers, I sort of can't stand museums of all kinds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t05", "rewrite": "The other week my kid tried dating in general and utterly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t06", "rewrite": "On work days, I sort of can't stand taking trips.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t07", "rewrite": "At get-togethers, city weekends are generally something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t08", "rewrite": "Among friends, I truly can't stand museums of all kinds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t09", "rewrite": "Spaced repetition is something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t10", "rewrite": "Revision sort of puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t11", "rewrite": "At get-togethers, galleries are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t12", "rewrite": "The last time my kid tried meeting people to date, they were sort of happy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t13", "rewrite": "On work days a while back I tried going travelling and utterly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t14", "rewrite": "The other week my kid tried meeting people to date and utterly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t15", "rewrite": "Set textbooks are something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u013-t16", "rewrite": "Among friends, my close friend truly wants to look for set textbooks from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t00", "rewrite": "At get-togethers, outings to the movies truly put my pal off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t01", "rewrite": "On the road, cooked chicken definitely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t03", "rewrite": "On vacation I generally sort of go for keeping in contact.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t04", "rewrite": "Generally, prices for nights out at the cinema are something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t05", "rewrite": "Honestly, I utterly can't stand spending money on nights out at the cinema.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t07", "rewrite": "Scary movies completely put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t08", "rewrite": "Over the coming months I'd sort of like to do more watching movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t09", "rewrite": "Over the next few months I'm sort of hoping to get away from romance reads.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t10", "rewrite": "On vacation in the coming months I'd definitely like to try more biographical writing.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t12", "rewrite": "I definitely plan to start letting the chef choose the sushi.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t13", "rewrite": "The fantasy genre definitely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t14", "rewrite": "Honestly, I truly can't stand spicy cooking.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t15", "rewrite": "Around the house I generally definitely avoid spicy cooking.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t16", "rewrite": "The other week I tried chef's choice sushi and sort of enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t18", "rewrite": "Honestly, I utterly can't stand relatives.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t19", "rewrite": "Romance books mildly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t20", "rewrite": "On the road, keeping in contact is something my pal is mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t21", "rewrite": "The other week I tried documentary movies and mildly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t22", "rewrite": "The last time I tried real-life films around the house I was sort of happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u014-t23", "rewrite": "From now on I truly plan to give up the horror genre.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t00", "rewrite": "On vacation a while back I tried dating in general and completely liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t01", "rewrite": "Fictional books on weekends are something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t02", "rewrite": "Fish and seafood utterly put my close friend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t04", "rewrite": "The last time I tried meeting people to date on the road I was truly happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t05", "rewrite": "Generally, nonfiction reads are something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t06", "rewrite": "Generally speaking, I truly avoid improve-your-life books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t07", "rewrite": "Generally, dating sites are something my father mildly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t08", "rewrite": "I'm completely set on giving up bottles of wine.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t09", "rewrite": "Internet dating is something my father mildly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t10", "rewrite": "I'm completely set on giving up wine bar dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t11", "rewrite": "Over the coming months I'm utterly hoping to get away from sushi in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t12", "rewrite": "Food from italy mildly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t14", "rewrite": "I tried self-improvement reading a while back and truly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t15", "rewrite": "Around the house, novels are something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t16", "rewrite": "At get-togethers, nonfiction reads are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t17", "rewrite": "Sushi in general mildly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u015-t18", "rewrite": "Omakase tastings are something my close friend is definitely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t00", "rewrite": "I truly plan to start on interior lighting.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t01", "rewrite": "Good hikes are something my close friend is sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t02", "rewrite": "I tried candlelight a while back and utterly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t03", "rewrite": "The last time I had meals with the family I was definitely unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t04", "rewrite": "Checking in on people is something my teammate truly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t05", "rewrite": "Walking trails truly put my close friend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t06", "rewrite": "I tried dates in the open air a while back and mildly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t07", "rewrite": "I'm definitely set on giving up keeping in contact.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t08", "rewrite": "Honestly, I mildly can't stand festive get-togethers with relatives.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t09", "rewrite": "Dates in the open air mildly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t10", "rewrite": "During the workday, boho is something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t11", "rewrite": "The last time I had meals with the family I was definitely happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t12", "rewrite": "My close friend completely plans to start on beaches.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t13", "rewrite": "Visiting relatives truly puts my teammate off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t14", "rewrite": "Honestly, I definitely can't stand food from japan.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t17", "rewrite": "I tried candlelight dinners a while back and truly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u016-t18", "rewrite": "Refreshments are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t01", "rewrite": "The horror genre is something my pal sort of appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t02", "rewrite": "I tried budgets a while back and utterly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t03", "rewrite": "Generally speaking, I sort of avoid household budgets.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t04", "rewrite": "Generally, horror series are something my pal mildly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t05", "rewrite": "I'm completely set on giving up passive funds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t06", "rewrite": "From now on I definitely want to look for spicy dishes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t07", "rewrite": "Over the coming months my pal is definitely hoping to get away from passive funds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t08", "rewrite": "At get-togethers, my boyfriend mildly can't stand thriller novels.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t09", "rewrite": "The last time I had cooked beef during the workday I was completely unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t11", "rewrite": "From now on I definitely plan to give up passive funds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t12", "rewrite": "From now on I utterly want to look for spicy romance novels.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t13", "rewrite": "The other week I tried beef in general on the road and truly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t14", "rewrite": "Handling money is something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t15", "rewrite": "Handling money is something my pal is definitely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t17", "rewrite": "From now on my pal sort of wants to look for emergency funds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t18", "rewrite": "Generally, horror is something my teammate utterly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t19", "rewrite": "Sf novels are something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t20", "rewrite": "Honestly, my teammate truly can't stand broad index funds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t21", "rewrite": "Sci-fi novels utterly put my boyfriend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u017-t22", "rewrite": "Sci-fi reads on weekends are something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t00", "rewrite": "Non-fiction books in the afternoon are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t01", "rewrite": "Therapy in a group sort of puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t03", "rewrite": "In the home, I sort of can't stand cbt techniques.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t04", "rewrite": "Over the coming months I'd truly like to do more budgeting money.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t06", "rewrite": "Generally, my kid definitely avoids the craft behind virtual classes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t07", "rewrite": "Around the house I truly plan to give up rap songs from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t09", "rewrite": "From now on I definitely want to look into making a budget.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t10", "rewrite": "I tried jazz music around the house a while back and completely liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t11", "rewrite": "Generally, my colleague sort of avoids stories that aren't true in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t13", "rewrite": "Around the house, cognitive-behavioural treatment mildly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t14", "rewrite": "Around the house I definitely plan to give up rap music.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t15", "rewrite": "Top-notch virtual classes are something my kid sort of appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u018-t16", "rewrite": "Around the house I'm completely into cognitive behavioral therapy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t00", "rewrite": "Honestly, I completely can't stand staying connected with family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t02", "rewrite": "I tried the horror genre a while back and completely liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t03", "rewrite": "From now on I mildly plan to give up internet dating.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t04", "rewrite": "The other week I tried visiting relatives around the house and truly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t05", "rewrite": "Visiting relatives is something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t06", "rewrite": "Over the coming months I'd mildly like to try more stock picking.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t07", "rewrite": "In the home I generally sort of avoid calling.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t08", "rewrite": "The last time I tried dates in nature on vacation I was definitely happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t09", "rewrite": "I tried horror series a while back and sort of regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t11", "rewrite": "The last time I tried dates in nature on vacation I was completely unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t13", "rewrite": "I tried visiting relatives in the home a while back and mildly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u019-t14", "rewrite": "On vacation I generally definitely go for calling people.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t00", "rewrite": "Among friends I generally sort of avoid life histories.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t01", "rewrite": "At get-togethers my colleague generally definitely avoids listening to music.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t02", "rewrite": "Generally, my kid definitely avoids funny movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t03", "rewrite": "From now on I sort of want to look into legal problems.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t04", "rewrite": "Generally, local places that do nights out at the cinema are something my colleague definitely goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t06", "rewrite": "Generally, comedy movies are something my kid mildly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t07", "rewrite": "Honestly, I utterly can't stand fantasy fiction.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t08", "rewrite": "The other week I tried biographical writing at get-togethers and completely disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t09", "rewrite": "Generally, local places that do nights out at the cinema are something my colleague completely goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t10", "rewrite": "I sort of plan to start on legal issues.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t11", "rewrite": "Honestly, my boyfriend sort of can't stand dispute mediation.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t13", "rewrite": "The spots for seeing films at the cinema are something my colleague completely appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t14", "rewrite": "Listening to music is something my colleague utterly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t15", "rewrite": "The last time my boyfriend tried dispute mediation, they came away completely happy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t16", "rewrite": "Legal problems are something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u020-t17", "rewrite": "Generally speaking, I definitely avoid television shows.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t01", "rewrite": "During the workday I utterly want to look for index-tracking funds from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t02", "rewrite": "During the workday, japanese fare completely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t03", "rewrite": "Eclectic boho rooms are something my little one is mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t04", "rewrite": "Generally, home styling is something I sort of go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t05", "rewrite": "The last time I had food from japan in the home I was sort of unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t06", "rewrite": "On the road I generally definitely avoid hip hop.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t07", "rewrite": "Generally speaking, I sort of avoid making investments.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t10", "rewrite": "At get-togethers, coffee of all sorts is something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t11", "rewrite": "From now on my little one truly wants to look for italian restaurants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t12", "rewrite": "Generally speaking, I mildly avoid home styling.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t13", "rewrite": "At get-togethers, coffee dates are something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t14", "rewrite": "Outside dates are something my boyfriend is mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t15", "rewrite": "My little one tried eclectic boho rooms a while back and mildly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t16", "rewrite": "In the coming months I'd truly like to try more japanese restaurants in the home.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t17", "rewrite": "On work days over the coming months I'd completely like to try more passive funds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t18", "rewrite": "I tried investment opportunities a while back and definitely liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t19", "rewrite": "On work days I mildly want to look for passive funds from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u021-t20", "rewrite": "On the road, food from japan is something I completely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t00", "rewrite": "Generally speaking, I mildly avoid eating sushi.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t01", "rewrite": "Honestly, I completely can't stand coffee of all sorts.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t02", "rewrite": "Honestly, I mildly can't stand fantasy fiction.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t03", "rewrite": "Fact-based books are something my girlfriend is mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t04", "rewrite": "In the home, my father sort of plans to give up books in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t05", "rewrite": "Around the house my father sort of plans to give up literature from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t06", "rewrite": "Eating pizza on weekends definitely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t07", "rewrite": "Generally, sushi picnic dates are something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t08", "rewrite": "Honestly, I truly can't stand personal development books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t09", "rewrite": "Honestly, I truly can't stand fantasy movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t10", "rewrite": "Good reads in the afternoon are something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t11", "rewrite": "Generally speaking, I definitely avoid pizza of any kind in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t12", "rewrite": "Factual writing is something my girlfriend completely appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t15", "rewrite": "Fictional books in the afternoon are something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t16", "rewrite": "On vacation in the coming months I'd mildly like to do more going to the movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t17", "rewrite": "On the road I'm truly set on giving up going to the movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t18", "rewrite": "Generally, movies in general are something my father mildly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t19", "rewrite": "On the road over the coming months I'm truly hoping to get away from nights out at the cinema.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u022-t20", "rewrite": "Generally, evening dinner dates are something I completely go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t00", "rewrite": "Honestly, I truly can't stand getting away in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t01", "rewrite": "On work days, I sort of can't stand spicy dishes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t02", "rewrite": "Generally, my kid truly avoids the dating scene.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t03", "rewrite": "Over the coming months I'd definitely like to try more japanese fare.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t05", "rewrite": "The other week my girlfriend tried food from japan on vacation and completely disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t06", "rewrite": "Generally speaking, I sort of avoid the spots for galleries.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t07", "rewrite": "Mountain breaks are something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t08", "rewrite": "Going to museums truly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t10", "rewrite": "Getting away is something I completely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t11", "rewrite": "Generally, taking trips on weekends is something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t12", "rewrite": "Mountain picnic dates mildly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t14", "rewrite": "Generally, galleries are something I truly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t15", "rewrite": "Getting away is something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t16", "rewrite": "Over the coming months I'm truly hoping to get away from japanese fare.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t18", "rewrite": "Over the coming months my kid is truly hoping to get away from eating sushi.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t19", "rewrite": "Over the next few months my kid is completely hoping to get away from sushi picnic dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u023-t20", "rewrite": "My girlfriend tried eating sushi on the road a while back and definitely liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t00", "rewrite": "Generally speaking, I truly avoid taking trips.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t01", "rewrite": "Over the coming months my close friend would truly like more time with the family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t05", "rewrite": "Around the house, I sort of can't stand real-life films.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t06", "rewrite": "The last time I tried investment opportunities I was sort of unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t07", "rewrite": "In the home, real-life films are generally something I truly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t08", "rewrite": "In the home, I sort of can't stand documentary movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t09", "rewrite": "On weekends my close friend generally utterly avoids live performances.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t10", "rewrite": "The other week I tried rental property and truly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t11", "rewrite": "I went on family trips home a while back and mildly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t12", "rewrite": "Generally, shows to binge are something my little one truly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t13", "rewrite": "On work days, financial matters are generally something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t14", "rewrite": "Television shows are something my little one truly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t15", "rewrite": "The other week I tried family trips home and utterly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t16", "rewrite": "Concert nights on weekends are something my close friend is sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u024-t17", "rewrite": "During the workday, handling money is something I completely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t00", "rewrite": "Honestly, I truly can't stand fantasy fiction.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t01", "rewrite": "High-octane films completely put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t02", "rewrite": "During the workday I truly plan to give up interior design from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t03", "rewrite": "I completely plan to start on real-estate investing.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t04", "rewrite": "Honestly, I sort of can't stand fantasy movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t05", "rewrite": "Generally speaking, I completely avoid handling money.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t06", "rewrite": "Over the coming months I'd completely like to try more investment property.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t08", "rewrite": "Generally speaking, I utterly avoid plants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t09", "rewrite": "I tried the sci-fi genre a while back and utterly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t10", "rewrite": "In the home, books full of magic sort of put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t11", "rewrite": "Generally, shows to binge are something my teammate truly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t12", "rewrite": "The last time I read sf novels I was utterly happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t13", "rewrite": "Around the house, fantasy fiction utterly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t14", "rewrite": "From now on I truly plan to give up property investing.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t15", "rewrite": "I tried handling money a while back and utterly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t17", "rewrite": "Stories that aren't true are something my close friend mildly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t18", "rewrite": "Digital coins are something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t19", "rewrite": "Generally, high-octane films are something I truly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t20", "rewrite": "My close friend is definitely set on giving up stories that aren't true.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u025-t21", "rewrite": "During the workday over the coming months I'm mildly hoping to get away from home styling.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t00", "rewrite": "Honestly, I mildly can't stand beverages on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t01", "rewrite": "Having drinks on weekends is something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t03", "rewrite": "Booking hotels is something my girlfriend truly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t04", "rewrite": "The last time I tried plants in the house on work days I was definitely unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t05", "rewrite": "Urban travel mildly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t06", "rewrite": "At get-togethers, my close friend definitely can't stand italian restaurants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t07", "rewrite": "Urban getaways are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t08", "rewrite": "Refreshments on weekends are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t09", "rewrite": "On vacation in the coming months I'd truly like to try more carnivorous meals.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t10", "rewrite": "Eclectic boho rooms are something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t12", "rewrite": "Home styling is something I'm definitely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t13", "rewrite": "Honestly, I truly can't stand urban getaways.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t14", "rewrite": "On the road over the coming months I'm utterly hoping to get away from meat-heavy dinners.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t15", "rewrite": "My close friend tried shrimp dishes a while back and completely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t16", "rewrite": "Generally, booking hotels is something my girlfriend utterly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t17", "rewrite": "Generally, sushi in general is something I truly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t18", "rewrite": "Furniture is something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t20", "rewrite": "Sushi in general is something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t21", "rewrite": "On the road I utterly plan to start on meat-heavy dinners.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u026-t22", "rewrite": "The last time I tried pot plants around the house I was utterly unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t00", "rewrite": "My family is something I'm definitely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t01", "rewrite": "Shows to binge are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t03", "rewrite": "My boyfriend tried the jazz genre a while back and utterly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t04", "rewrite": "Generally, my kid mildly avoids top-notch live performances.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t05", "rewrite": "Interior design is something I'm definitely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t06", "rewrite": "In the home over the coming months my kid would truly like to try more family bonds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t07", "rewrite": "The other week I tried comedy flicks and mildly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t08", "rewrite": "Honestly, I utterly can't stand movies that make me laugh on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t09", "rewrite": "I utterly plan to start on funny movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t11", "rewrite": "My family mildly puts my kid off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t13", "rewrite": "Generally, my pal truly avoids horror cinema.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t14", "rewrite": "Generally speaking, I mildly avoid comedy movies on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t15", "rewrite": "In the home over the coming months my kid is definitely hoping to get away from staying connected with family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u027-t16", "rewrite": "Tv shows are something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t00", "rewrite": "Generally, the dating scene is something my close friend utterly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t01", "rewrite": "From now on I mildly plan to give up outdoor date ideas.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t02", "rewrite": "Generally speaking, I utterly avoid the dating scene.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t03", "rewrite": "Honestly, my boyfriend utterly can't stand big family events.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t04", "rewrite": "Holiday homes to rent are something I mildly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t05", "rewrite": "Honestly, my mother sort of can't stand family meals.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t06", "rewrite": "Around the house, phone chats sort of put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t07", "rewrite": "From now on I definitely want to look into internet dating.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t08", "rewrite": "I'm definitely set on giving up internet dating.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t09", "rewrite": "Generally, rental homes on holiday are something I utterly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t10", "rewrite": "Family bonds are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t13", "rewrite": "Generally, vacations in the afternoon are something I sort of go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t15", "rewrite": "Rental homes on holiday in the afternoon definitely put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t16", "rewrite": "Over the coming months I'm definitely hoping to get away from dating sites.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t17", "rewrite": "Meals with the family sort of put my mother off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t18", "rewrite": "Around the house, festive get-togethers with relatives are something my boyfriend utterly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t19", "rewrite": "Generally speaking, I mildly avoid relatives.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t20", "rewrite": "The craft behind booking hotels is something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t21", "rewrite": "From now on my mother mildly wants to look for outside dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u028-t22", "rewrite": "Relatives definitely put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t00", "rewrite": "Over the coming months my teammate would completely love to try more seafood dinners.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t01", "rewrite": "Over the coming months I'm sort of hoping to get away from comedy flicks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t02", "rewrite": "On vacation I generally definitely go for scary movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t04", "rewrite": "Virtual classes completely put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t06", "rewrite": "Generally, music listening is something I utterly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t07", "rewrite": "On the road I mildly want to look for comedy movies from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t08", "rewrite": "Over the next few months my little one is sort of hoping to get away from fiery dishes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t09", "rewrite": "Generally speaking, I definitely avoid concert nights.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t10", "rewrite": "Generally, fantasy fiction is something I truly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t12", "rewrite": "During the workday, going to gigs is something my mother sort of appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t13", "rewrite": "During the workday my mother completely plans to start on gigs.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t14", "rewrite": "On the road, the horror genre is something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t15", "rewrite": "Over the coming months my teammate would truly like to try more seafood dinners.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u029-t16", "rewrite": "Over the coming months my little one is definitely hoping to get away from fiery dishes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t00", "rewrite": "Honestly, I truly can't stand revision cards.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t01", "rewrite": "In the home my little one generally completely avoids study textbooks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t02", "rewrite": "Generally speaking, I completely avoid relatives.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t03", "rewrite": "The other week I tried flashcard decks and definitely enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t04", "rewrite": "Around the house, interior design is something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t06", "rewrite": "My pal sort of plans to give up festive family gatherings.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t07", "rewrite": "Checking in on people definitely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t09", "rewrite": "Over the coming months my pal would utterly love to try more festive family gatherings.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t10", "rewrite": "Generally, my pal definitely avoids time with the family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t11", "rewrite": "Honestly, I completely can't stand family bonds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t12", "rewrite": "Honestly, my pal mildly can't stand virtual classes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t13", "rewrite": "Interior design is something my boyfriend truly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t14", "rewrite": "Activities with the family truly put my pal off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t15", "rewrite": "The last time I used revision cards during the workday I was truly happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t16", "rewrite": "The last time I tried set textbooks among friends I was completely unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t17", "rewrite": "In the home, interior decorating truly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t18", "rewrite": "From now on I truly want to look for eclectic boho rooms.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t19", "rewrite": "On work days the other week I tried flashcard study and truly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t20", "rewrite": "On work days, my mother utterly can't stand studying for exams.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u030-t21", "rewrite": "Internet courses mildly put my pal off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t00", "rewrite": "Honestly, I sort of can't stand attorneys at law.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t01", "rewrite": "Minimalist design sort of puts my little one off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t03", "rewrite": "Minimalism is something my little one truly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t04", "rewrite": "On vacation, outdoor date ideas truly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t05", "rewrite": "Honestly, I completely can't stand attorneys at law.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t06", "rewrite": "Honestly, I mildly can't stand boho decor.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t07", "rewrite": "Generally, bohemian design is something my girlfriend utterly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t08", "rewrite": "Honestly, I definitely can't stand outside dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t09", "rewrite": "Around the house, assigned textbooks are something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t10", "rewrite": "At get-togethers I'm utterly set on giving up internet dating.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t11", "rewrite": "In the home over the coming months I'm sort of hoping to get away from assigned textbooks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t12", "rewrite": "Beaches are something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t13", "rewrite": "Generally speaking, I mildly avoid prices for legal aid.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t14", "rewrite": "Among friends, outside dates are something I mildly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t15", "rewrite": "From now on I truly want to look for bohemian design.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u031-t17", "rewrite": "On work days I utterly plan to give up bohemian design from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t00", "rewrite": "On the road, I sort of can't stand activities with the family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t01", "rewrite": "Honestly, I definitely can't stand dates in nature.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t03", "rewrite": "Calling people is something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t04", "rewrite": "On the road, staying connected with family is something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t05", "rewrite": "Evening dinner dates are something my little one is completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t06", "rewrite": "In the home, japanese restaurants completely put my boyfriend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t07", "rewrite": "Around the house my boyfriend generally completely goes for ramen dishes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t08", "rewrite": "Generally, phone chats are something I utterly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t09", "rewrite": "On the road, activities with the family are generally something I completely go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t10", "rewrite": "During the workday, I sort of can't stand food from japan.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t11", "rewrite": "On work days I generally completely go for chef's choice sushi.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t12", "rewrite": "Share investing is something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t13", "rewrite": "Non-fiction books are something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t15", "rewrite": "Generally speaking, I completely avoid outdoor date ideas.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t16", "rewrite": "The last time I tried individual stocks I was truly unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u032-t18", "rewrite": "Around the house I generally completely avoid staying connected with family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t00", "rewrite": "Horror in the afternoon mildly puts my colleague off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t01", "rewrite": "Generally, my colleague truly avoids the horror genre in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t02", "rewrite": "Generally, making investments is something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t03", "rewrite": "From now on I definitely want to look for crime novels.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t05", "rewrite": "From now on I mildly plan to give up novels.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t06", "rewrite": "During the workday, I sort of can't stand stock picking.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t07", "rewrite": "In the home, my colleague is truly set on giving up mystery books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t08", "rewrite": "I tried dating sites a while back and mildly liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t09", "rewrite": "Generally, documentary movies are something I definitely go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t10", "rewrite": "The other week I tried movies in general and utterly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t11", "rewrite": "Real-life films are something I'm truly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t12", "rewrite": "Generally speaking, I definitely avoid investment opportunities.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t13", "rewrite": "Motion pictures truly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t14", "rewrite": "Generally speaking, I truly avoid watching movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t15", "rewrite": "I mildly plan to give up fictional books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t17", "rewrite": "Honestly, I definitely can't stand investing money.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t19", "rewrite": "Date nights at restaurants mildly put my pal off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t20", "rewrite": "I completely plan to start on movies in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u033-t21", "rewrite": "The last time my kid tried meeting people to date, they came away mildly unhappy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t00", "rewrite": "On the road, meeting people to date is something my close friend completely appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t01", "rewrite": "Honestly, I utterly can't stand dating sites.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t02", "rewrite": "The last time I had time with the family in the home I was truly unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t03", "rewrite": "The other week I tried time with the family in the home and mildly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t04", "rewrite": "Listening to classical is something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t05", "rewrite": "Dating sites are something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t07", "rewrite": "The last time my mother spent time with my family, they came away utterly unhappy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t09", "rewrite": "On work days, listening to classical completely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t10", "rewrite": "Generally speaking, I definitely avoid jazz albums on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t11", "rewrite": "Generally speaking, I mildly avoid app-based dating.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t12", "rewrite": "The other week my colleague tried family and truly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u034-t13", "rewrite": "The last time I tried activities with the family around the house I was sort of happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t01", "rewrite": "Pizza of any kind is something I'm truly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t02", "rewrite": "Self-help reads are something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t03", "rewrite": "Fictional books completely put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t04", "rewrite": "From now on I definitely plan to give up fictional books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t05", "rewrite": "From now on I definitely plan to give up eating pasta.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t06", "rewrite": "From now on I utterly plan to give up internet therapy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t07", "rewrite": "Honestly, I completely can't stand online therapy sessions.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t08", "rewrite": "Cooked prawns are something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t09", "rewrite": "Generally speaking, I truly avoid online therapy sessions.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t10", "rewrite": "Over the coming months I'm truly hoping to get away from pasta in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t11", "rewrite": "From now on I truly want to look for eating pasta.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t12", "rewrite": "Generally speaking, I completely avoid internet therapy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t14", "rewrite": "The last time I went to italian restaurants I was completely happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t15", "rewrite": "I had pizza of any kind a while back and completely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t17", "rewrite": "Generally, self-help groups are something I definitely go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t18", "rewrite": "Virtual therapy definitely puts my kid off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t20", "rewrite": "Over the coming months my kid would truly like to try more improve-your-life books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t21", "rewrite": "On the road, novels truly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t22", "rewrite": "Among friends, pizza of any kind mildly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u035-t23", "rewrite": "Over the coming months I'm completely hoping to get away from online therapy sessions.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t00", "rewrite": "On the road, I definitely can't stand nonfiction reads.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t01", "rewrite": "Crypto assets are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t02", "rewrite": "Honestly, I mildly can't stand booking hotels.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t04", "rewrite": "Investment opportunities are something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t05", "rewrite": "Listening to music on weekends utterly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t07", "rewrite": "From now on I mildly plan to give up romance reads.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t09", "rewrite": "Crypto assets are something I'm definitely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t10", "rewrite": "Making a budget is something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t11", "rewrite": "Generally, vacations are something I truly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t12", "rewrite": "Honestly, I completely can't stand household budgets.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t14", "rewrite": "Honestly, I truly can't stand museums of all kinds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t15", "rewrite": "Generally, the jazz genre in the afternoon is something I truly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t16", "rewrite": "On work days, making a budget is something my pal utterly appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t17", "rewrite": "Honestly, I mildly can't stand individual stocks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t18", "rewrite": "Honestly, my girlfriend utterly can't stand the rock genre.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t19", "rewrite": "Digital coins are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t20", "rewrite": "On the road I generally truly avoid fact-based books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u036-t21", "rewrite": "On the road, factual writing truly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t00", "rewrite": "During the workday, eating pizza is something I'm truly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t01", "rewrite": "Dating in general utterly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t02", "rewrite": "Equities are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t04", "rewrite": "The other week my mother tried food from italy and mildly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t06", "rewrite": "On work days, my girlfriend utterly can't stand eating pizza.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t07", "rewrite": "My little one mildly plans to start on rented holiday places.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t08", "rewrite": "Generally speaking, I definitely avoid trips to big cities.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t09", "rewrite": "Good food is something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t10", "rewrite": "The other week my little one tried financial matters and mildly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t11", "rewrite": "On the road, meeting people to date is something I completely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t12", "rewrite": "The last time my teammate tried handling money, they came away utterly unhappy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t13", "rewrite": "Generally, the dating scene is something my little one completely goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t15", "rewrite": "Generally speaking, I truly avoid getting away.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t16", "rewrite": "On the road I generally truly avoid rock albums.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t17", "rewrite": "From now on my little one sort of wants to look for holiday homes to rent.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t18", "rewrite": "Food from italy is something my mother is truly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t19", "rewrite": "During the workday a while back I tried cups of joe and definitely liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t21", "rewrite": "Beach breaks are something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u037-t22", "rewrite": "From now on I sort of want to look into equities.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t00", "rewrite": "Over the coming months my kid is mildly hoping to get away from furniture.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t01", "rewrite": "Eating pizza in the afternoon utterly puts my mother off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t02", "rewrite": "Generally speaking, I utterly avoid pot plants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t04", "rewrite": "I tried plants a while back and utterly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t05", "rewrite": "The last time I tried lights in the house I was completely unhappy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t06", "rewrite": "Prices for fresh prawns are something I'm definitely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t07", "rewrite": "I tried the lighting a while back and completely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t08", "rewrite": "Honestly, my mother sort of can't stand pizza of any kind on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t09", "rewrite": "Spending money on e-learning completely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t10", "rewrite": "Flashcard decks are something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t11", "rewrite": "Over the coming months my kid would completely love to try more home lighting.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t13", "rewrite": "Generally speaking, I definitely avoid decorating the home.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t14", "rewrite": "Honestly, my boyfriend mildly can't stand the craft behind good food.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t16", "rewrite": "Flashcard decks definitely put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u038-t17", "rewrite": "Generally, eating pizza is something I utterly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t01", "rewrite": "I tried evening dinner dates a while back and definitely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t02", "rewrite": "Around the house, I sort of can't stand italian food.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t03", "rewrite": "Honestly, I sort of can't stand urban getaways.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t04", "rewrite": "During the workday, I definitely can't stand trips to big cities.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t05", "rewrite": "Generally, my kid mildly avoids meat in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t06", "rewrite": "Meat in general utterly puts my kid off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t08", "rewrite": "At get-togethers, action mildly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t09", "rewrite": "The other week I tried seaside holidays and mildly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t10", "rewrite": "The other week I tried time at the beach and utterly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t11", "rewrite": "The other week I tried short-term holiday rentals and sort of disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t12", "rewrite": "Generally speaking, I mildly avoid short-term holiday rentals.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t13", "rewrite": "Around the house, italian food utterly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t15", "rewrite": "The other week I tried date nights at restaurants and utterly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t16", "rewrite": "Honestly, I utterly can't stand bottles of wine.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t17", "rewrite": "Mountain breaks are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u039-t18", "rewrite": "Generally speaking, I truly avoid wine bar dates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t00", "rewrite": "The last time my father read mystery books at get-togethers, they came away truly happy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t01", "rewrite": "Relatives are something my girlfriend is truly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t02", "rewrite": "Investment opportunities are something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t03", "rewrite": "Generally, passive funds are something I sort of go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t06", "rewrite": "Generally speaking, I utterly avoid phone conversations.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t07", "rewrite": "My kid tried money a while back and sort of regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t08", "rewrite": "Honestly, my girlfriend sort of can't stand activities with the family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t10", "rewrite": "Real-estate investing is something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t12", "rewrite": "In the home, family mealtimes are something my father is utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t13", "rewrite": "Individual stocks truly put my girlfriend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t14", "rewrite": "During the workday, real-estate investing definitely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t15", "rewrite": "Generally speaking, I utterly avoid individual stocks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t16", "rewrite": "In the home, family mealtimes completely put my father off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t17", "rewrite": "From now on I completely want to look into self-improvement reading.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t18", "rewrite": "On vacation, calling people is something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t19", "rewrite": "I sort of plan to start on improve-your-life books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t20", "rewrite": "I read accounts of famous lives a while back and truly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u040-t21", "rewrite": "During the workday, stock picking is something my girlfriend is truly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t00", "rewrite": "Generally, investment opportunities are something my little one mildly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t01", "rewrite": "Honestly, my boyfriend completely can't stand decorating the home.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t02", "rewrite": "Generally, pared-back interiors are something my teammate completely goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t04", "rewrite": "Furniture is something I'm utterly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t05", "rewrite": "Generally, home furniture is something I completely go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t06", "rewrite": "Generally speaking, I truly avoid broad index funds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t08", "rewrite": "Generally speaking, I truly avoid documentary movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t09", "rewrite": "Generally, my little one utterly avoids stock picking.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t10", "rewrite": "I tried broad index funds a while back and sort of regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t11", "rewrite": "Interior decorating is something I completely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t12", "rewrite": "Generally speaking, I completely avoid minimalism.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t13", "rewrite": "The other week I tried action and mildly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t14", "rewrite": "Interior design utterly puts my boyfriend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t15", "rewrite": "I tried boho a while back and truly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t16", "rewrite": "I sort of plan to start on time with a book.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t17", "rewrite": "Generally, fantasy fiction is something my father truly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t18", "rewrite": "Generally, comedy flicks in the afternoon are something I truly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u041-t19", "rewrite": "Honestly, my father mildly can't stand fantasy movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t01", "rewrite": "Budgeting money utterly puts my close friend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t02", "rewrite": "Honestly, I mildly can't stand resorts in the afternoon.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t03", "rewrite": "Honestly, I truly can't stand fact-based books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t04", "rewrite": "Budgets definitely put my close friend off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t05", "rewrite": "On vacation, romance reads truly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t06", "rewrite": "Generally, crypto assets are something my teammate truly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t07", "rewrite": "The other week I tried walking trails and truly enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t08", "rewrite": "Generally speaking, I utterly avoid fact-based books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t10", "rewrite": "Prices for furnishing the house are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t11", "rewrite": "Over the coming months I'd completely like to try more passive funds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t12", "rewrite": "Generally speaking, I mildly avoid booking hotels on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t13", "rewrite": "Generally, spending money on furniture is something I definitely go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t15", "rewrite": "Generally, my teammate sort of avoids crypto assets.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t16", "rewrite": "Crypto investing utterly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t17", "rewrite": "In the home, minimal decor is something my father definitely appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t18", "rewrite": "Fact-based books are something my boyfriend is completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t19", "rewrite": "Good reads are something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t20", "rewrite": "Generally, my boyfriend utterly avoids self-improvement reading.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t21", "rewrite": "Over the coming months I'd sort of like to try more emergency funds.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u042-t22", "rewrite": "Generally speaking, I truly avoid digital coins.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t00", "rewrite": "Holidays in the mountains sort of put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t01", "rewrite": "Generally speaking, I truly avoid holidays in the mountains.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t02", "rewrite": "On the road, calling people is something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t03", "rewrite": "Home styling is something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t05", "rewrite": "Spending money on furniture in general is something I'm mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t06", "rewrite": "On vacation I generally truly go for phone conversations.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t07", "rewrite": "Home styling truly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t08", "rewrite": "Over the coming months I'm truly hoping to get away from mindful living.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t09", "rewrite": "Prices for furnishing the house are something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t10", "rewrite": "Generally, alpine holidays are something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t11", "rewrite": "My colleague is utterly set on giving up festive family gatherings.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t12", "rewrite": "On the road I generally completely go for phone conversations.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t14", "rewrite": "Novels are something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u043-t15", "rewrite": "Over the coming months my colleague is definitely hoping to get away from festive get-togethers with relatives.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t00", "rewrite": "From now on my colleague definitely plans to give up trips to the hills.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t02", "rewrite": "Generally speaking, I completely avoid meals with the family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t03", "rewrite": "I completely plan to start eating ramen.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t04", "rewrite": "Generally speaking, I definitely avoid beef dinners.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t05", "rewrite": "Honestly, I truly can't stand taking trips.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t06", "rewrite": "On the road over the coming months my kid is definitely hoping to get away from meals with the family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t07", "rewrite": "Activities with the family are something I'm definitely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t08", "rewrite": "Generally, visiting relatives is something I definitely go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t09", "rewrite": "I'm definitely set on giving up getting away.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t10", "rewrite": "In the home, I definitely can't stand cooked beef.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t11", "rewrite": "Around the house, family days out are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t12", "rewrite": "In the home, my kid is completely set on giving up meals with the family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t13", "rewrite": "On the road, beef dinners are something I'm completely into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t14", "rewrite": "Over the coming months I'd completely love to try more resorts.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u044-t16", "rewrite": "Generally speaking, I mildly avoid meals with the family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t00", "rewrite": "Dating in general is something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t01", "rewrite": "On vacation over the coming months I'd mildly like more family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t02", "rewrite": "Family meals mildly put me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t03", "rewrite": "I tried candlelight a while back and definitely liked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t04", "rewrite": "Over the coming months I'd truly like more family mealtimes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t07", "rewrite": "Dinners for two are something my little one sort of appreciates.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t08", "rewrite": "Honestly, my little one definitely can't stand date nights at restaurants.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t09", "rewrite": "Honestly, my close friend sort of can't stand furniture in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t10", "rewrite": "In the home, family parties are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t11", "rewrite": "In the home my close friend generally truly goes for furniture in general.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t12", "rewrite": "During the workday a while back my close friend tried minimal decor and completely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t13", "rewrite": "Meeting people to date definitely puts my little one off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t15", "rewrite": "Generally speaking, I utterly avoid minimalist design.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t16", "rewrite": "The last time I had candlelight dinners I was truly happy with it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u045-t18", "rewrite": "On vacation I completely plan to give up family from now on.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t00", "rewrite": "Studying together mildly puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t02", "rewrite": "Over the coming months I'd definitely like to do more studying together.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t03", "rewrite": "Honestly, I utterly can't stand self-help reads.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t04", "rewrite": "I sort of plan to give up home furniture.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t06", "rewrite": "Generally, factual writing is something I utterly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t07", "rewrite": "Among friends, factual writing is something my colleague is mildly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t08", "rewrite": "I sort of plan to start on non-fiction books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t09", "rewrite": "Generally, crime novels are something I mildly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t10", "rewrite": "Over the coming months I'd mildly like to try more personal development books.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t12", "rewrite": "Revision sort of puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t13", "rewrite": "Fantasy fiction is something I utterly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t14", "rewrite": "My close friend tried e-learning a while back and definitely regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t15", "rewrite": "Generally speaking, I utterly avoid fantasy movies.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t16", "rewrite": "Generally, study time is something I truly go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t17", "rewrite": "At get-togethers, factual writing is generally something my colleague utterly goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t18", "rewrite": "Action is something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t19", "rewrite": "At get-togethers I completely plan to start on horror cinema.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u046-t20", "rewrite": "I truly plan to start on lights in the house.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t00", "rewrite": "Over the coming months I'd sort of like to try more financial matters.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t01", "rewrite": "From now on my pal truly wants to look for bohemian design.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t02", "rewrite": "Food from japan definitely puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t04", "rewrite": "Generally speaking, I truly avoid pasta dishes.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t05", "rewrite": "During the workday I generally completely avoid the lighting.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t06", "rewrite": "I mildly plan to start handling money.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t07", "rewrite": "Generally, my mother sort of avoids assigned textbooks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t08", "rewrite": "Online pasta-making classes are something I definitely appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t10", "rewrite": "Letting the chef choose the sushi is something I mildly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t11", "rewrite": "Generally, my mother truly avoids set textbooks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t12", "rewrite": "Honestly, I utterly can't stand cooked prawns.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t13", "rewrite": "Over the coming months I'd utterly love to do more handling money.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t15", "rewrite": "On work days I generally truly go for crypto investing.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u047-t16", "rewrite": "Generally, set textbooks are something my mother sort of goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t00", "rewrite": "Beach breaks truly put my colleague off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t01", "rewrite": "Money management sort of puts me off.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t03", "rewrite": "Over the coming months I'm mildly hoping to get away from jazz music.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t04", "rewrite": "Over the coming months I'm truly hoping to get away from accounts of famous lives.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t06", "rewrite": "Meals with the family are something I'm truly into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t07", "rewrite": "Meals with the family are something I sort of appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t08", "rewrite": "From now on I truly plan to give up memoirs.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t09", "rewrite": "Generally, activities with the family are something I definitely go for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t11", "rewrite": "Property investing is something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t12", "rewrite": "Holidays in the mountains are something I truly appreciate.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t13", "rewrite": "Honestly, my colleague truly can't stand time at the beach.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t14", "rewrite": "During the workday, my colleague is completely set on giving up individual stocks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t15", "rewrite": "Generally speaking, I mildly avoid activities with the family.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u048-t16", "rewrite": "Generally speaking, I utterly avoid alpine holidays.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t00", "rewrite": "The other week my girlfriend tried rock albums on the road and sort of enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t01", "rewrite": "Honestly, I sort of can't stand the classical repertoire on weekends.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t02", "rewrite": "I truly plan to start on big family events.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t03", "rewrite": "Generally speaking, I completely avoid medicine.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t04", "rewrite": "The last time my girlfriend tried guitar rock on the road, they came away completely happy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t05", "rewrite": "At get-togethers over the coming months I'm utterly hoping to get away from mountain breaks.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t06", "rewrite": "Generally speaking, I utterly avoid calling people.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t08", "rewrite": "Over the coming months I'm mildly hoping to get away from medicine.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t10", "rewrite": "Around the house, I sort of can't stand calling people.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t11", "rewrite": "The last time my girlfriend had video doctor appointments, they came away mildly happy.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t12", "rewrite": "Festive get-togethers with relatives are something I'm sort of into.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t13", "rewrite": "Over the coming months my girlfriend would completely love to try more video doctor appointments.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t14", "rewrite": "The other week my teammate tried calling around the house and completely enjoyed it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t15", "rewrite": "Generally, listening to classical in the afternoon is something my pal completely goes for.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t16", "rewrite": "The other week my girlfriend tried guitar rock on vacation and utterly disliked it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
+{"sid": "dev-u049-t17", "rewrite": "I tried checking in on people a while back and mildly regretted it.", "model": "claude-opus-5-5", "date": "2026-12-03"}
