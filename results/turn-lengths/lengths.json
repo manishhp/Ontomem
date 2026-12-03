@@ -1,0 +1,22 @@
+{
+ "PersonaMem 32k user turns": {
+  "n": 3363,
+  "median": 680,
+  "p90": 824,
+  "max": 1161,
+  "share_too_long_B800": 0.222,
+  "share_too_long_B6000": 0.0
+ },
+ "PrefRev dev statements": {
+  "n": 992,
+  "median": 55.0,
+  "p90": 76,
+  "max": 110
+ },
+ "PrefRev train statements": {
+  "n": 1864,
+  "median": 51.0,
+  "p90": 70,
+  "max": 92
+ }
+}
