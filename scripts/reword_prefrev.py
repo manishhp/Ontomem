@@ -5,6 +5,8 @@
   python scripts/reword_prefrev.py --fake                     # scripted fake rewriter, temporary folder
   python scripts/reword_prefrev.py --checks phrase holder label   # only the named checks (default: all)
 
+First rewriter, superseded by the agent rewriter (notebook D-reword); kept so its cassette re-scores.
+
 Reads results/prefrev/<split>/, writes results/prefrev-reworded/<split>/: statements.jsonl (accepted rewrites in
 `text`, the template sentence in `template_text`, a `rewrite` record per row), probes.jsonl (copied unchanged),
 report.md and summary.json. The test split is refused unless HEAD carries a prereg-* tag.
@@ -48,8 +50,8 @@ def report(rows: list[dict], split: str) -> str:
     for r in pref:
         by_type.setdefault(r["revision_type"], Counter())[r["rewrite"]["status"]] += 1
     out = [f"## {split}", "", f"Preference statements: {len(pref)}; " + ", ".join(f"{k} {v}" for k, v in sorted(status.items())), "",
-           "Failed checks (a rejected rewrite can fail several):", "", "| check | kind | rewrites failing |", "| --- | --- | --- |",
-           *[f"| {c} | {'hard' if c in rw.HARD else 'proposed'} | {failed.get(c, 0)} |" for c in rw.CHECKS], "",
+           "Failed checks (a rejected rewrite can fail several):", "", "| check | rewrites failing |", "| --- | --- |",
+           *[f"| {c} | {failed.get(c, 0)} |" for c in rw.CHECKS], "",
            "| revision type | accepted | rejected | invalid | failure |", "| --- | --- | --- | --- | --- |",
            *[f"| {t} | {c['accepted']} | {c['rejected']} | {c['invalid']} | {c['failure']} |" for t, c in sorted(by_type.items())], ""]
     return "\n".join(out)

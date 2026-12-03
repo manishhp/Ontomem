@@ -1,0 +1,58 @@
+{
+  "model": {
+    "backend": "ollama",
+    "tag": "qwen2:7b",
+    "digest": "dd314f039b9d54d5553002c906ce50c9fe7242f73f0680abd04f01c8ecbd2755",
+    "quantisation": "Q4_0",
+    "parameter_size": "7.6B",
+    "family": "qwen2",
+    "options": {
+      "num_predict": 80,
+      "temperature": 0,
+      "seed": 7,
+      "num_ctx": 4096
+    }
+  },
+  "git": {
+    "commit": "21e42ae4e13c53bee605d24a66075985c96d6f74",
+    "dirty": true
+  },
+  "seed": 7,
+  "started_at": "2026-12-03T00:50:48+00:00",
+  "finished_at": "2026-12-03T00:50:55+00:00",
+  "complete": true,
+  "calls": {
+    "asked": 2416,
+    "answered": 2416,
+    "failed": 0,
+    "retried": 0,
+    "transport_errors": 0,
+    "invalid_replies": 0,
+    "complete": true,
+    "failures": []
+  },
+  "splits": [
+    "train",
+    "dev"
+  ],
+  "checks": [
+    "phrase",
+    "holder",
+    "strength",
+    "aspect",
+    "label",
+    "one_sentence"
+  ],
+  "status_counts": {
+    "train": {
+      "rejected": 1429,
+      "not_rewritten": 297,
+      "accepted": 138
+    },
+    "dev": {
+      "rejected": 843,
+      "not_rewritten": 143,
+      "accepted": 6
+    }
+  }
+}

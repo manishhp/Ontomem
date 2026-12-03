@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report reword reword-fake
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report reword reword-fake reword-rescore reword-agent-input reword-apply reworded-pilot reworded-pilot-replay
 
 test:
 	.venv/bin/pytest -q
@@ -80,3 +80,14 @@ reword:
 
 reword-fake:
 	$(PY) scripts/reword_prefrev.py --fake --split dev
+
+# D-reword: the qwen2:7b replies re-scored under the current checks (cassette replay, no GPU).
+reword-rescore:
+	$(PY) scripts/reword_prefrev.py --replay --split train dev --out results/prefrev-reworded-rescored
+
+# Agent rewriter (docs/prompts/reword_agent.md): input file, then apply the rewrites with the code checks.
+reword-agent-input:
+	$(PY) scripts/reword_agent_input.py --split dev
+
+reword-apply:
+	$(PY) scripts/reword_apply.py --split dev

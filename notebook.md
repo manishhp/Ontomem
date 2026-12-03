@@ -788,3 +788,31 @@ F6 change.
 - **Checks too strict.** The rule-based polarity check also rejects correct paraphrases ("prefer not to",
   "not my cup of tea").
 - **Not used anywhere yet.** The check set and prompt are pending Harsh's decision; nothing runs on this corpus.
+
+## 2026-12-03: D-reword, switching the rewriter (Harsh)
+
+- **qwen2:7b run kept as is.** Cassette, `results/prefrev-reworded/` (21e42ae). Acceptance as run, all eight
+  checks: train 154 of 1,567, dev 12 of 849.
+
+  Failing rewrites per check (train / dev):
+
+  | check | train | dev |
+  | --- | --- | --- |
+  | strength | 1,069 | 786 |
+  | phrase | 580 | 343 |
+  | polarity (cue words) | 553 | 353 |
+  | context (cue words) | 337 | 208 |
+  | holder | 275 | 170 |
+  | label | 258 | 158 |
+  | intent (cue words) | 132 | 64 |
+  | aspect | 102 | 66 |
+
+- **Same replies under the new checks** (cassette replay, no GPU; `results/prefrev-reworded-rescored/report.md`):
+  train 138, dev 6 accepted. The new one-sentence check fails 857 and 545, mostly the "Hey there!" openers.
+- **Why we switch:** see `docs/design_decisions.md` D-reword.
+- **New rewriter:** Claude as a coding agent, from the frozen `docs/prompts/reword_agent.md`.
+  - **Checks in code:** must-keep spans verbatim (phrase, holder, strength; aspect wording when aspect ≠
+    general, added at Harsh's choice), no added ontology label, one sentence.
+  - **Dropped:** the cue-word checks.
+  - **Audit:** 50 accepted dev rewrites drawn with Random(7), for Harsh to check by hand.
+  - **Rewritten now:** dev only. Test is rewritten after the pre-registration tag.

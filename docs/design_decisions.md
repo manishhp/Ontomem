@@ -101,3 +101,38 @@ That gives its R (right slot), I (right holder) and V (value still current), as 
   pile up into one growing list (`results/f6-s1-checks-f6-pilot-dev10/qwen2.5_7b/report.md`).
 
 **Sources.** Harsh, Roadmap F6 → Gate 2 (2026-12-02); `docs/PAPER-CARD-PFM.md` §2.
+
+## D-reword: the agent rewriter replaces qwen2:7b; the code checks only spans, labels and sentence form
+
+**Decision.**
+- **Rewriter.** The rewording pass (card §4) is done by a Claude model working as a coding agent, from the frozen
+  instructions `docs/prompts/reword_agent.md`. That file is committed before any rewrite and reused unchanged for
+  the test split, which is rewritten only after the pre-registration tag. Dev is reworded now; train and all
+  probes stay templated.
+- **What the rewriter sees.** Only `data/prefrev/reword/<split>.input.jsonl`: sid, the template sentence, and the
+  must-keep spans (holder words, strength adverb, concept phrase or its aspect wording). No gold labels.
+- **Checks in code** (`prefrev.bench.reword.CHECKS`):
+  - every must-keep span survives verbatim;
+  - no ontology label is added;
+  - the rewrite is one sentence.
+
+  A failure keeps the template sentence.
+- **Dropped:** the cue-word polarity, intent and context checks.
+- **Instead,** Harsh hand-checks 50 accepted dev rewrites drawn with `random.Random(7)` (`audit.md`).
+
+**Why.**
+- **qwen2:7b's rewrites failed the checks.** Its first run (21e42ae) kept 154 of 1,567 train and 12 of 849 dev
+  rewrites.
+  - It rarely kept the strength adverb, which is part of the gold value.
+  - It dropped or reworded the concept phrase in about a third of replies.
+  - It added ontology labels in about 17%, and opened almost every reply with a greeting.
+- **The cue-word checks** rejected correct paraphrases ("prefer not to", "not my cup of tea").
+
+**Caveat (stated in the paper).** The rewriter is the same model family that built the harness. The guards:
+- the instructions are frozen before any rewrite;
+- the rewriter sees no gold;
+- acceptance is decided in code;
+- a human audits a fixed random sample.
+
+**Sources.** Harsh, rewording brief (2026-12-03). qwen numbers: `results/prefrev-reworded/report.md` (as run)
+and `results/prefrev-reworded-rescored/report.md` (the same replies under the new checks).
