@@ -1,0 +1,818 @@
+{"sid": "test-u000-t00", "sentence": "Just so you know, I slightly adore telephone calls.", "keep": ["slightly", "telephone calls"]}
+{"sid": "test-u000-t01", "sentence": "Just so you know, I deeply adore family excursions when abroad.", "keep": ["deeply", "family excursions"]}
+{"sid": "test-u000-t02", "sentence": "Turns out I certainly enjoy flashcard drills.", "keep": ["certainly", "flashcard drills"]}
+{"sid": "test-u000-t03", "sentence": "I'd say I deeply fancy chatting on the phone.", "keep": ["deeply", "chatting on the phone"]}
+{"sid": "test-u000-t05", "sentence": "Turns out I certainly loathe family excursions.", "keep": ["certainly", "family excursions"]}
+{"sid": "test-u000-t06", "sentence": "Just so you know, I deeply dislike family excursions in the house.", "keep": ["deeply", "family excursions"]}
+{"sid": "test-u000-t07", "sentence": "Turns out I more or less enjoy family festivities.", "keep": ["more or less", "family festivities"]}
+{"sid": "test-u000-t08", "sentence": "Turns out I thoroughly enjoy free-spirited bohemian decor.", "keep": ["thoroughly", "free-spirited bohemian decor"]}
+{"sid": "test-u000-t09", "sentence": "Just so you know, I slightly dislike property investment.", "keep": ["slightly", "property investment"]}
+{"sid": "test-u000-t10", "sentence": "I'd say I more or less fancy virtual currency.", "keep": ["more or less", "virtual currency"]}
+{"sid": "test-u000-t11", "sentence": "I honestly plan to make free-spirited bohemian decor a bigger part of my life.", "keep": ["honestly", "free-spirited bohemian decor"]}
+{"sid": "test-u000-t12", "sentence": "My fiancee has honestly decided to cut down on studies.", "keep": ["my fiancee", "honestly", "studies"]}
+{"sid": "test-u000-t13", "sentence": "I've honestly decided to pursue property investment more.", "keep": ["honestly", "property investment"]}
+{"sid": "test-u000-t15", "sentence": "I'd say I honestly fancy cue cards.", "keep": ["honestly", "cue cards"]}
+{"sid": "test-u000-t16", "sentence": "I've certainly decided to pursue boho-style rooms more.", "keep": ["certainly", "boho-style rooms"]}
+{"sid": "test-u000-t17", "sentence": "Not long ago I checked out real estate investments and slightly disliked it.", "keep": ["slightly", "real estate investments"]}
+{"sid": "test-u000-t18", "sentence": "I'd say I slightly skip household plants when given the choice.", "keep": ["slightly", "household plants"]}
+{"sid": "test-u000-t19", "sentence": "I thoroughly plan to make the bohemian look a bigger part of my life.", "keep": ["thoroughly", "the bohemian look"]}
+{"sid": "test-u000-t20", "sentence": "Just so you know, I honestly dislike household budget planning.", "keep": ["honestly", "household budget planning"]}
+{"sid": "test-u000-t21", "sentence": "Just so you know, I honestly adore property investment.", "keep": ["honestly", "property investment"]}
+{"sid": "test-u001-t00", "sentence": "Turns out I thoroughly loathe listening to jazz.", "keep": ["thoroughly", "listening to jazz"]}
+{"sid": "test-u001-t01", "sentence": "Just so you know, I more or less adore working with lawyers.", "keep": ["more or less", "working with lawyers"]}
+{"sid": "test-u001-t02", "sentence": "Turns out I more or less enjoy legal battles.", "keep": ["more or less", "legal battles"]}
+{"sid": "test-u001-t04", "sentence": "I deeply plan to make lawyers' services a bigger part of my life.", "keep": ["deeply", "lawyers' services"]}
+{"sid": "test-u001-t05", "sentence": "Turns out my old man certainly enjoys legal concerns.", "keep": ["my old man", "certainly", "legal concerns"]}
+{"sid": "test-u001-t06", "sentence": "I honestly plan to make working with lawyers a bigger part of my life.", "keep": ["honestly", "working with lawyers"]}
+{"sid": "test-u001-t08", "sentence": "I'd say my old man more or less fancies legal business.", "keep": ["my old man", "more or less", "legal business"]}
+{"sid": "test-u001-t09", "sentence": "Just so you know, my manager more or less dislikes cinema while at home.", "keep": ["my manager", "more or less", "cinema"]}
+{"sid": "test-u001-t10", "sentence": "I'd say my manager thoroughly fancies non-fiction movies in the house.", "keep": ["my manager", "thoroughly", "non-fiction movies"]}
+{"sid": "test-u001-t11", "sentence": "Not long ago my spouse checked out time spent studying in the house and slightly disliked it.", "keep": ["my spouse", "slightly", "time spent studying"]}
+{"sid": "test-u001-t13", "sentence": "Just so you know, I thoroughly dislike legal dramas.", "keep": ["thoroughly", "legal dramas"]}
+{"sid": "test-u001-t14", "sentence": "When my spouse last did time spent studying in the house, they honestly had a rotten time.", "keep": ["my spouse", "honestly", "time spent studying"]}
+{"sid": "test-u001-t15", "sentence": "Just so you know, I certainly adore time spent studying.", "keep": ["certainly", "time spent studying"]}
+{"sid": "test-u001-t17", "sentence": "Just so you know, I more or less dislike course books.", "keep": ["more or less", "course books"]}
+{"sid": "test-u002-t00", "sentence": "Turns out I thoroughly loathe songs and albums while at home.", "keep": ["thoroughly", "songs and albums"]}
+{"sid": "test-u002-t01", "sentence": "I thoroughly plan to make films full of action on nights out a bigger part of my life.", "keep": ["thoroughly", "films full of action"]}
+{"sid": "test-u002-t02", "sentence": "Turns out I deeply enjoy rock music on the job.", "keep": ["deeply", "rock music"]}
+{"sid": "test-u002-t04", "sentence": "Just so you know, I thoroughly adore stock holdings at the workplace.", "keep": ["thoroughly", "stock holdings"]}
+{"sid": "test-u002-t05", "sentence": "Soon I thoroughly want to stay away from budget keeping for good.", "keep": ["thoroughly", "budget keeping"]}
+{"sid": "test-u002-t06", "sentence": "I've slightly decided to pursue market index funds on the job more.", "keep": ["slightly", "market index funds"]}
+{"sid": "test-u002-t08", "sentence": "Just so you know, I slightly adore action movies when abroad.", "keep": ["slightly", "action movies"]}
+{"sid": "test-u002-t09", "sentence": "Turns out I certainly loathe the japanese kitchen.", "keep": ["certainly", "the japanese kitchen"]}
+{"sid": "test-u002-t10", "sentence": "When I last did rock music on the job, I thoroughly had a rotten time.", "keep": ["thoroughly", "rock music"]}
+{"sid": "test-u002-t11", "sentence": "Soon I honestly want to stay away from planning a budget for good.", "keep": ["honestly", "planning a budget"]}
+{"sid": "test-u002-t12", "sentence": "Turns out my fiancee deeply enjoys songs in the house.", "keep": ["my fiancee", "deeply", "songs"]}
+{"sid": "test-u002-t13", "sentence": "Soon I deeply want to explore passive index investing at the workplace properly.", "keep": ["deeply", "passive index investing"]}
+{"sid": "test-u002-t14", "sentence": "Turns out I thoroughly loathe the japanese kitchen.", "keep": ["thoroughly", "the japanese kitchen"]}
+{"sid": "test-u002-t15", "sentence": "Soon I thoroughly want to explore action features in a group properly.", "keep": ["thoroughly", "action features"]}
+{"sid": "test-u003-t00", "sentence": "When my mate last did dinner-and-a-date nights on nights out, they deeply had a rotten time.", "keep": ["my mate", "deeply", "dinner-and-a-date nights"]}
+{"sid": "test-u003-t01", "sentence": "I'd say I more or less fancy dates at restaurants.", "keep": ["more or less", "dates at restaurants"]}
+{"sid": "test-u003-t02", "sentence": "Turns out my youngest more or less loathes city holidays.", "keep": ["my youngest", "more or less", "city holidays"]}
+{"sid": "test-u003-t03", "sentence": "I'd say my youngest honestly fancies city holidays.", "keep": ["my youngest", "honestly", "city holidays"]}
+{"sid": "test-u003-t04", "sentence": "Turns out I slightly enjoy romantic dating.", "keep": ["slightly", "romantic dating"]}
+{"sid": "test-u003-t05", "sentence": "I slightly plan to make keeping touch with relatives a bigger part of my life.", "keep": ["slightly", "keeping touch with relatives"]}
+{"sid": "test-u003-t07", "sentence": "I'd say my old man slightly skips eating japanese in a group when given the choice.", "keep": ["my old man", "slightly", "eating japanese"]}
+{"sid": "test-u003-t08", "sentence": "I've certainly decided to pursue staying in contact more.", "keep": ["certainly", "staying in contact"]}
+{"sid": "test-u003-t09", "sentence": "I'd say I deeply fancy full-length films first thing in the day.", "keep": ["deeply", "full-length films first thing in the day"]}
+{"sid": "test-u003-t10", "sentence": "Turns out I slightly loathe romantic dating.", "keep": ["slightly", "romantic dating"]}
+{"sid": "test-u003-t11", "sentence": "When my mate last did omakase dinner, they slightly had a rotten time.", "keep": ["my mate", "slightly", "omakase dinner"]}
+{"sid": "test-u003-t13", "sentence": "Just so you know, I thoroughly dislike comedies first thing in the day.", "keep": ["thoroughly", "comedies first thing in the day"]}
+{"sid": "test-u003-t14", "sentence": "Turns out my spouse certainly loathes family ties.", "keep": ["my spouse", "certainly", "family ties"]}
+{"sid": "test-u003-t15", "sentence": "Turns out my old man certainly loathes japanese art museums in a group.", "keep": ["my old man", "certainly", "japanese art museums"]}
+{"sid": "test-u003-t16", "sentence": "Turns out I slightly enjoy dinner-and-a-date nights.", "keep": ["slightly", "dinner-and-a-date nights"]}
+{"sid": "test-u004-t00", "sentence": "Just so you know, my manager more or less dislikes academic work.", "keep": ["my manager", "more or less", "academic work"]}
+{"sid": "test-u004-t01", "sentence": "Turns out I honestly enjoy romantic dinners.", "keep": ["honestly", "romantic dinners"]}
+{"sid": "test-u004-t03", "sentence": "My old man more or less plans to make dates under the sky a bigger part of their life.", "keep": ["my old man", "more or less", "dates under the sky"]}
+{"sid": "test-u004-t04", "sentence": "Turns out my mate deeply loathes japanese food.", "keep": ["my mate", "deeply", "japanese food"]}
+{"sid": "test-u004-t05", "sentence": "Turns out I thoroughly enjoy matchmaking apps.", "keep": ["thoroughly", "matchmaking apps"]}
+{"sid": "test-u004-t06", "sentence": "Just so you know, I more or less dislike study while at home.", "keep": ["more or less", "study"]}
+{"sid": "test-u004-t07", "sentence": "Turns out I deeply enjoy al fresco dates.", "keep": ["deeply", "al fresco dates"]}
+{"sid": "test-u004-t08", "sentence": "Turns out I certainly enjoy dating applications in a group.", "keep": ["certainly", "dating applications"]}
+{"sid": "test-u004-t10", "sentence": "Just so you know, I slightly adore memory flashcards.", "keep": ["slightly", "memory flashcards"]}
+{"sid": "test-u004-t11", "sentence": "Turns out I more or less enjoy group learning.", "keep": ["more or less", "group learning"]}
+{"sid": "test-u004-t12", "sentence": "I'd say my mate honestly fancies japanese food in a group.", "keep": ["my mate", "honestly", "japanese food"]}
+{"sid": "test-u004-t13", "sentence": "Turns out I more or less loathe time spent studying in the house.", "keep": ["more or less", "time spent studying"]}
+{"sid": "test-u004-t14", "sentence": "I'd say I certainly fancy online dating in a group.", "keep": ["certainly", "online dating"]}
+{"sid": "test-u004-t17", "sentence": "I'd say I slightly fancy language apps.", "keep": ["slightly", "language apps"]}
+{"sid": "test-u004-t18", "sentence": "I'd say my manager more or less skips time spent studying when given the choice.", "keep": ["my manager", "more or less", "time spent studying"]}
+{"sid": "test-u004-t19", "sentence": "Just so you know, I deeply adore dating applications in a group.", "keep": ["deeply", "dating applications"]}
+{"sid": "test-u004-t20", "sentence": "Soon I honestly want to stay away from dates at restaurants for good.", "keep": ["honestly", "dates at restaurants"]}
+{"sid": "test-u005-t00", "sentence": "Just so you know, I more or less dislike indoor gardens in the house.", "keep": ["more or less", "indoor gardens"]}
+{"sid": "test-u005-t01", "sentence": "Turns out I deeply enjoy listening to jazz while at home.", "keep": ["deeply", "listening to jazz"]}
+{"sid": "test-u005-t02", "sentence": "Not long ago my mum checked out shrimp meals when abroad and more or less enjoyed it.", "keep": ["my mum", "more or less", "shrimp meals"]}
+{"sid": "test-u005-t03", "sentence": "I'd say I more or less skip shrimp in the house when given the choice.", "keep": ["more or less", "shrimp"]}
+{"sid": "test-u005-t04", "sentence": "I'd say I certainly fancy keeping touch with relatives.", "keep": ["certainly", "keeping touch with relatives"]}
+{"sid": "test-u005-t05", "sentence": "I'd say my manager honestly fancies japanese ramen in the house.", "keep": ["my manager", "honestly", "japanese ramen"]}
+{"sid": "test-u005-t06", "sentence": "Just so you know, I deeply adore listening to jazz away from home.", "keep": ["deeply", "listening to jazz"]}
+{"sid": "test-u005-t08", "sentence": "I'd say I thoroughly fancy decor for the house in the house.", "keep": ["thoroughly", "decor for the house"]}
+{"sid": "test-u005-t09", "sentence": "Just so you know, I slightly adore jazz playlists.", "keep": ["slightly", "jazz playlists"]}
+{"sid": "test-u005-t10", "sentence": "Turns out my manager certainly enjoys ramen noodle soup while at home.", "keep": ["my manager", "certainly", "ramen noodle soup"]}
+{"sid": "test-u005-t12", "sentence": "Just so you know, I more or less adore listening to jazz while at home.", "keep": ["more or less", "listening to jazz"]}
+{"sid": "test-u005-t13", "sentence": "Just so you know, I slightly dislike city holidays in the evenings.", "keep": ["slightly", "city holidays in the evenings"]}
+{"sid": "test-u005-t14", "sentence": "Turns out I thoroughly enjoy shrimp on nights out.", "keep": ["thoroughly", "shrimp"]}
+{"sid": "test-u005-t16", "sentence": "My mum tried their hand at plates of prawns the other day and was more or less pleased.", "keep": ["my mum", "more or less", "plates of prawns"]}
+{"sid": "test-u005-t17", "sentence": "I'd say my manager certainly skips city holidays in the evenings when given the choice.", "keep": ["my manager", "certainly", "city holidays in the evenings"]}
+{"sid": "test-u005-t19", "sentence": "Turns out I slightly enjoy making the home look nice in the house.", "keep": ["slightly", "making the home look nice"]}
+{"sid": "test-u005-t20", "sentence": "Turns out I certainly enjoy household plants.", "keep": ["certainly", "household plants"]}
+{"sid": "test-u005-t21", "sentence": "I'd say I deeply skip exhibitions when given the choice.", "keep": ["deeply", "exhibitions"]}
+{"sid": "test-u005-t22", "sentence": "When I last did staying connected, I more or less had a great time.", "keep": ["more or less", "staying connected"]}
+{"sid": "test-u006-t00", "sentence": "Just so you know, I more or less adore imaginative fiction.", "keep": ["more or less", "imaginative fiction"]}
+{"sid": "test-u006-t01", "sentence": "Turns out my old man thoroughly enjoys course textbooks at the workplace.", "keep": ["my old man", "thoroughly", "course textbooks"]}
+{"sid": "test-u006-t02", "sentence": "My manager tried their hand at love stories in a group the other day and was thoroughly pleased.", "keep": ["my manager", "thoroughly", "love stories"]}
+{"sid": "test-u006-t03", "sentence": "Just so you know, I thoroughly dislike romantic books.", "keep": ["thoroughly", "romantic books"]}
+{"sid": "test-u006-t04", "sentence": "Turns out my old man slightly loathes memory flashcards at the workplace.", "keep": ["my old man", "slightly", "memory flashcards"]}
+{"sid": "test-u006-t05", "sentence": "Just so you know, my old man honestly adores flashcard drills.", "keep": ["my old man", "honestly", "flashcard drills"]}
+{"sid": "test-u006-t06", "sentence": "Just so you know, my old man thoroughly adores learning from textbooks on the job.", "keep": ["my old man", "thoroughly", "learning from textbooks"]}
+{"sid": "test-u006-t07", "sentence": "Not long ago I checked out group-based therapy and more or less disliked it.", "keep": ["more or less", "group-based therapy"]}
+{"sid": "test-u006-t08", "sentence": "Not long ago my manager checked out love stories on nights out and thoroughly disliked it.", "keep": ["my manager", "thoroughly", "love stories"]}
+{"sid": "test-u006-t09", "sentence": "Not long ago my youngest checked out gallery visits and honestly disliked it.", "keep": ["my youngest", "honestly", "gallery visits"]}
+{"sid": "test-u006-t10", "sentence": "Turns out my old man honestly enjoys course textbooks on the job.", "keep": ["my old man", "honestly", "course textbooks"]}
+{"sid": "test-u006-t11", "sentence": "Turns out my old man certainly loathes flashcard drills at the workplace.", "keep": ["my old man", "certainly", "flashcard drills"]}
+{"sid": "test-u006-t12", "sentence": "I'd say I honestly fancy hiking trails in the evenings.", "keep": ["honestly", "hiking trails in the evenings"]}
+{"sid": "test-u006-t14", "sentence": "Turns out I more or less enjoy visits to cities.", "keep": ["more or less", "visits to cities"]}
+{"sid": "test-u006-t15", "sentence": "Just so you know, my oldest friend slightly adores fantasy reads.", "keep": ["my oldest friend", "slightly", "fantasy reads"]}
+{"sid": "test-u006-t16", "sentence": "Just so you know, I certainly adore visits to cities.", "keep": ["certainly", "visits to cities"]}
+{"sid": "test-u006-t18", "sentence": "I'd say my oldest friend slightly fancies fantasy literature.", "keep": ["my oldest friend", "slightly", "fantasy literature"]}
+{"sid": "test-u006-t19", "sentence": "When my youngest last did gallery visits on the job, they honestly had a great time.", "keep": ["my youngest", "honestly", "gallery visits"]}
+{"sid": "test-u006-t20", "sentence": "My manager tried their hand at romantic books in a group the other day and was certainly disappointed.", "keep": ["my manager", "certainly", "romantic books"]}
+{"sid": "test-u007-t00", "sentence": "I'd say my mum thoroughly skips gatherings of the whole family when given the choice.", "keep": ["my mum", "thoroughly", "gatherings of the whole family"]}
+{"sid": "test-u007-t01", "sentence": "Just so you know, I slightly adore dating applications on nights out.", "keep": ["slightly", "dating applications"]}
+{"sid": "test-u007-t02", "sentence": "I'd say I deeply fancy online dating apps.", "keep": ["deeply", "online dating apps"]}
+{"sid": "test-u007-t03", "sentence": "Soon I thoroughly want to explore gatherings of the whole family properly.", "keep": ["thoroughly", "gatherings of the whole family"]}
+{"sid": "test-u007-t04", "sentence": "My teenager slightly plans to phase out beach getaways.", "keep": ["my teenager", "slightly", "beach getaways"]}
+{"sid": "test-u007-t05", "sentence": "Just so you know, I thoroughly dislike online dating apps.", "keep": ["thoroughly", "online dating apps"]}
+{"sid": "test-u007-t06", "sentence": "Just so you know, I certainly dislike seaside in a group.", "keep": ["certainly", "seaside"]}
+{"sid": "test-u007-t07", "sentence": "I'd say I thoroughly skip neighbourhood spots for staying at a hotel when given the choice.", "keep": ["thoroughly", "neighbourhood spots for staying at a hotel"]}
+{"sid": "test-u007-t09", "sentence": "Just so you know, I deeply adore hiking trails.", "keep": ["deeply", "hiking trails"]}
+{"sid": "test-u007-t10", "sentence": "I'd say I certainly fancy hiking dates.", "keep": ["certainly", "hiking dates"]}
+{"sid": "test-u007-t11", "sentence": "My teenager has slightly decided to cut down on sun-and-sand holidays.", "keep": ["my teenager", "slightly", "sun-and-sand holidays"]}
+{"sid": "test-u007-t12", "sentence": "Just so you know, my oldest friend thoroughly dislikes sun-and-sand holidays.", "keep": ["my oldest friend", "thoroughly", "sun-and-sand holidays"]}
+{"sid": "test-u007-t14", "sentence": "Just so you know, my oldest friend certainly adores sun-and-sand holidays on the job.", "keep": ["my oldest friend", "certainly", "sun-and-sand holidays"]}
+{"sid": "test-u007-t17", "sentence": "I tried my hand at family festivities the other day and was thoroughly disappointed.", "keep": ["thoroughly", "family festivities"]}
+{"sid": "test-u007-t18", "sentence": "Just so you know, I slightly dislike online dating in a group.", "keep": ["slightly", "online dating"]}
+{"sid": "test-u008-t00", "sentence": "Just so you know, my fiancee honestly dislikes chatting on the phone.", "keep": ["my fiancee", "honestly", "chatting on the phone"]}
+{"sid": "test-u008-t01", "sentence": "I tried my hand at romantic dinners on nights out the other day and was thoroughly disappointed.", "keep": ["thoroughly", "romantic dinners"]}
+{"sid": "test-u008-t02", "sentence": "I'd say I slightly fancy romantic dinners.", "keep": ["slightly", "romantic dinners"]}
+{"sid": "test-u008-t03", "sentence": "I'd say I more or less fancy dates under the sky.", "keep": ["more or less", "dates under the sky"]}
+{"sid": "test-u008-t04", "sentence": "Turns out my youngest thoroughly enjoys sit-down family dinners.", "keep": ["my youngest", "thoroughly", "sit-down family dinners"]}
+{"sid": "test-u008-t05", "sentence": "Just so you know, I thoroughly adore meeting people for dates away from home.", "keep": ["thoroughly", "meeting people for dates"]}
+{"sid": "test-u008-t06", "sentence": "I'd say I certainly fancy online dating apps.", "keep": ["certainly", "online dating apps"]}
+{"sid": "test-u008-t07", "sentence": "I'd say I thoroughly skip romantic dinners out when given the choice.", "keep": ["thoroughly", "romantic dinners out"]}
+{"sid": "test-u008-t10", "sentence": "Turns out I more or less enjoy online dating apps.", "keep": ["more or less", "online dating apps"]}
+{"sid": "test-u008-t12", "sentence": "Just so you know, I more or less dislike telemedicine.", "keep": ["more or less", "telemedicine"]}
+{"sid": "test-u008-t13", "sentence": "I'd say I honestly skip romantic dinners out away from home when given the choice.", "keep": ["honestly", "romantic dinners out"]}
+{"sid": "test-u008-t14", "sentence": "My mum deeply plans to phase out seeing a doctor online.", "keep": ["my mum", "deeply", "seeing a doctor online"]}
+{"sid": "test-u008-t15", "sentence": "Just so you know, I deeply dislike complementary therapies.", "keep": ["deeply", "complementary therapies"]}
+{"sid": "test-u008-t16", "sentence": "Turns out my mate more or less loathes visiting my folks.", "keep": ["my mate", "more or less", "visiting my folks"]}
+{"sid": "test-u008-t17", "sentence": "Turns out I more or less enjoy non-conventional medicine at the workplace.", "keep": ["more or less", "non-conventional medicine"]}
+{"sid": "test-u008-t18", "sentence": "Turns out I thoroughly enjoy dates under the sky away from home.", "keep": ["thoroughly", "dates under the sky"]}
+{"sid": "test-u008-t19", "sentence": "Turns out my fiancee deeply enjoys phone appointments with a doctor.", "keep": ["my fiancee", "deeply", "phone appointments with a doctor"]}
+{"sid": "test-u008-t20", "sentence": "Not long ago I checked out romantic dinners on nights out and deeply enjoyed it.", "keep": ["deeply", "romantic dinners"]}
+{"sid": "test-u008-t21", "sentence": "My manager certainly plans to phase out e-health appointments.", "keep": ["my manager", "certainly", "e-health appointments"]}
+{"sid": "test-u009-t00", "sentence": "Turns out I slightly enjoy dates under the sky when abroad.", "keep": ["slightly", "dates under the sky"]}
+{"sid": "test-u009-t01", "sentence": "Not long ago my mate checked out comic films on nights out and deeply disliked it.", "keep": ["my mate", "deeply", "comic films"]}
+{"sid": "test-u009-t03", "sentence": "I'd say I certainly fancy classical tracks on the job.", "keep": ["certainly", "classical tracks"]}
+{"sid": "test-u009-t04", "sentence": "My mate has more or less decided to cut down on comedies on nights out.", "keep": ["my mate", "more or less", "comedies"]}
+{"sid": "test-u009-t05", "sentence": "Just so you know, I honestly adore rock records.", "keep": ["honestly", "rock records"]}
+{"sid": "test-u009-t06", "sentence": "Just so you know, I honestly adore learning from textbooks.", "keep": ["honestly", "learning from textbooks"]}
+{"sid": "test-u009-t07", "sentence": "I'd say I honestly fancy rock music.", "keep": ["honestly", "rock music"]}
+{"sid": "test-u009-t08", "sentence": "Turns out I slightly loathe comedy pictures in the evenings.", "keep": ["slightly", "comedy pictures in the evenings"]}
+{"sid": "test-u009-t09", "sentence": "Just so you know, I honestly dislike cue cards.", "keep": ["honestly", "cue cards"]}
+{"sid": "test-u009-t10", "sentence": "When I last did comedy pictures, I thoroughly had a rotten time.", "keep": ["thoroughly", "comedy pictures"]}
+{"sid": "test-u009-t11", "sentence": "I'd say I thoroughly skip dates under the sky when abroad when given the choice.", "keep": ["thoroughly", "dates under the sky"]}
+{"sid": "test-u009-t14", "sentence": "Turns out I more or less enjoy songs in the house.", "keep": ["more or less", "songs"]}
+{"sid": "test-u010-t00", "sentence": "Soon I certainly want to explore rap tracks on the job properly.", "keep": ["certainly", "rap tracks"]}
+{"sid": "test-u010-t02", "sentence": "Turns out my oldest friend deeply enjoys shrimp meals.", "keep": ["my oldest friend", "deeply", "shrimp meals"]}
+{"sid": "test-u010-t03", "sentence": "Soon I slightly want to stay away from chicken-based meals in a group for good.", "keep": ["slightly", "chicken-based meals"]}
+{"sid": "test-u010-t05", "sentence": "Just so you know, my oldest friend deeply adores prawns in general.", "keep": ["my oldest friend", "deeply", "prawns in general"]}
+{"sid": "test-u010-t07", "sentence": "Not long ago I checked out self-help titles on nights out and thoroughly enjoyed it.", "keep": ["thoroughly", "self-help titles"]}
+{"sid": "test-u010-t08", "sentence": "Turns out I slightly loathe premium hot food.", "keep": ["slightly", "premium hot food"]}
+{"sid": "test-u010-t09", "sentence": "Turns out I slightly enjoy music by the great composers in the evenings.", "keep": ["slightly", "music by the great composers in the evenings"]}
+{"sid": "test-u010-t11", "sentence": "I'd say I honestly fancy premium hot food.", "keep": ["honestly", "premium hot food"]}
+{"sid": "test-u010-t12", "sentence": "Soon I slightly want to stay away from short breaks in cities for good.", "keep": ["slightly", "short breaks in cities"]}
+{"sid": "test-u010-t13", "sentence": "I've honestly decided to pursue rap on the job more.", "keep": ["honestly", "rap"]}
+{"sid": "test-u010-t14", "sentence": "When I last did self-development books on nights out, I thoroughly had a great time.", "keep": ["thoroughly", "self-development books"]}
+{"sid": "test-u010-t15", "sentence": "I've certainly decided to cut down on chicken-based meals on nights out.", "keep": ["certainly", "chicken-based meals"]}
+{"sid": "test-u010-t16", "sentence": "I tried my hand at books for personal growth in a group the other day and was certainly pleased.", "keep": ["certainly", "books for personal growth"]}
+{"sid": "test-u011-t00", "sentence": "Just so you know, I deeply dislike owning property to invest at the workplace.", "keep": ["deeply", "owning property to invest"]}
+{"sid": "test-u011-t01", "sentence": "I've thoroughly decided to cut down on furnishing rooms.", "keep": ["thoroughly", "furnishing rooms"]}
+{"sid": "test-u011-t02", "sentence": "I'd say I thoroughly fancy horror movies.", "keep": ["thoroughly", "horror movies"]}
+{"sid": "test-u011-t04", "sentence": "My oldest friend has slightly decided to cut down on home furnishings.", "keep": ["my oldest friend", "slightly", "home furnishings"]}
+{"sid": "test-u011-t05", "sentence": "Not long ago my spouse checked out making the home look nice at the workplace and certainly enjoyed it.", "keep": ["my spouse", "certainly", "making the home look nice"]}
+{"sid": "test-u011-t06", "sentence": "I'd say I honestly skip spooky movies in the evenings when given the choice.", "keep": ["honestly", "spooky movies in the evenings"]}
+{"sid": "test-u011-t08", "sentence": "Turns out I slightly loathe something to sip.", "keep": ["slightly", "something to sip"]}
+{"sid": "test-u011-t09", "sentence": "Not long ago my spouse checked out decor for the house on the job and slightly enjoyed it.", "keep": ["my spouse", "slightly", "decor for the house"]}
+{"sid": "test-u011-t10", "sentence": "Turns out I thoroughly loathe spooky movies first thing in the day.", "keep": ["thoroughly", "spooky movies first thing in the day"]}
+{"sid": "test-u011-t11", "sentence": "I'd say I more or less fancy investment portfolios at the workplace.", "keep": ["more or less", "investment portfolios"]}
+{"sid": "test-u011-t12", "sentence": "Turns out I deeply enjoy rock tunes first thing in the day.", "keep": ["deeply", "rock tunes first thing in the day"]}
+{"sid": "test-u011-t13", "sentence": "Just so you know, I slightly adore rock tunes in the evenings.", "keep": ["slightly", "rock tunes in the evenings"]}
+{"sid": "test-u011-t14", "sentence": "When my spouse last did decor for the house at the workplace, they certainly had a great time.", "keep": ["my spouse", "certainly", "decor for the house"]}
+{"sid": "test-u011-t15", "sentence": "My workmate slightly plans to phase out live gigs.", "keep": ["my workmate", "slightly", "live gigs"]}
+{"sid": "test-u011-t16", "sentence": "When my workmate last did music shows, they thoroughly had a great time.", "keep": ["my workmate", "thoroughly", "music shows"]}
+{"sid": "test-u011-t17", "sentence": "Turns out I more or less enjoy places to invest at the workplace.", "keep": ["more or less", "places to invest"]}
+{"sid": "test-u011-t18", "sentence": "I'd say I slightly fancy investment homes on the job.", "keep": ["slightly", "investment homes"]}
+{"sid": "test-u011-t20", "sentence": "Just so you know, I slightly adore crypto tokens.", "keep": ["slightly", "crypto tokens"]}
+{"sid": "test-u012-t00", "sentence": "Just so you know, I thoroughly adore online lessons in the house.", "keep": ["thoroughly", "online lessons"]}
+{"sid": "test-u012-t01", "sentence": "Just so you know, I slightly dislike items of furniture.", "keep": ["slightly", "items of furniture"]}
+{"sid": "test-u012-t02", "sentence": "Just so you know, my old man honestly adores household plants.", "keep": ["my old man", "honestly", "household plants"]}
+{"sid": "test-u012-t03", "sentence": "Just so you know, I honestly adore investing in general.", "keep": ["honestly", "investing in general"]}
+{"sid": "test-u012-t04", "sentence": "Turns out I more or less loathe any pasta.", "keep": ["more or less", "any pasta"]}
+{"sid": "test-u012-t05", "sentence": "Turns out I thoroughly loathe documentary cinema first thing in the day.", "keep": ["thoroughly", "documentary cinema first thing in the day"]}
+{"sid": "test-u012-t06", "sentence": "Turns out my old man honestly enjoys indoor plants.", "keep": ["my old man", "honestly", "indoor plants"]}
+{"sid": "test-u012-t09", "sentence": "I'd say I slightly skip distance-learning courses on nights out when given the choice.", "keep": ["slightly", "distance-learning courses"]}
+{"sid": "test-u012-t11", "sentence": "I'd say I slightly skip academic work when given the choice.", "keep": ["slightly", "academic work"]}
+{"sid": "test-u012-t12", "sentence": "Just so you know, my old man more or less dislikes household plants.", "keep": ["my old man", "more or less", "household plants"]}
+{"sid": "test-u012-t13", "sentence": "I'd say I certainly skip academic work when given the choice.", "keep": ["certainly", "academic work"]}
+{"sid": "test-u012-t14", "sentence": "Turns out I more or less loathe cue cards in a group.", "keep": ["more or less", "cue cards"]}
+{"sid": "test-u012-t15", "sentence": "I'd say I honestly fancy items of furniture.", "keep": ["honestly", "items of furniture"]}
+{"sid": "test-u012-t16", "sentence": "I've deeply decided to pursue making the home look nice more.", "keep": ["deeply", "making the home look nice"]}
+{"sid": "test-u012-t17", "sentence": "I thoroughly plan to make home decor a bigger part of my life.", "keep": ["thoroughly", "home decor"]}
+{"sid": "test-u012-t18", "sentence": "Turns out I deeply enjoy investing in general.", "keep": ["deeply", "investing in general"]}
+{"sid": "test-u013-t00", "sentence": "I tried my hand at non-fiction movies the other day and was thoroughly disappointed.", "keep": ["thoroughly", "non-fiction movies"]}
+{"sid": "test-u013-t02", "sentence": "Just so you know, my oldest friend certainly adores neighbourhood spots for museum outings.", "keep": ["my oldest friend", "certainly", "neighbourhood spots for museum outings"]}
+{"sid": "test-u013-t03", "sentence": "Turns out I thoroughly loathe living on a budget.", "keep": ["thoroughly", "living on a budget"]}
+{"sid": "test-u013-t04", "sentence": "Turns out I more or less enjoy budget trips.", "keep": ["more or less", "budget trips"]}
+{"sid": "test-u013-t05", "sentence": "I'd say I thoroughly skip crypto tokens when given the choice.", "keep": ["thoroughly", "crypto tokens"]}
+{"sid": "test-u013-t06", "sentence": "Soon I thoroughly want to explore market index funds properly.", "keep": ["thoroughly", "market index funds"]}
+{"sid": "test-u013-t07", "sentence": "Just so you know, I thoroughly adore the expense of coffee of any kind.", "keep": ["thoroughly", "the expense of coffee of any kind"]}
+{"sid": "test-u013-t08", "sentence": "Not long ago my mum checked out pizzas and honestly disliked it.", "keep": ["my mum", "honestly", "pizzas"]}
+{"sid": "test-u013-t09", "sentence": "Turns out I slightly loathe crypto tokens.", "keep": ["slightly", "crypto tokens"]}
+{"sid": "test-u013-t10", "sentence": "I'd say I thoroughly skip the japanese kitchen when given the choice.", "keep": ["thoroughly", "the japanese kitchen"]}
+{"sid": "test-u013-t11", "sentence": "Just so you know, I certainly adore japanese-style food.", "keep": ["certainly", "japanese-style food"]}
+{"sid": "test-u013-t13", "sentence": "I'd say I more or less fancy documentary.", "keep": ["more or less", "documentary"]}
+{"sid": "test-u013-t14", "sentence": "Turns out I certainly enjoy eating japanese.", "keep": ["certainly", "eating japanese"]}
+{"sid": "test-u013-t15", "sentence": "When my mum last did pizzas, they thoroughly had a rotten time.", "keep": ["my mum", "thoroughly", "pizzas"]}
+{"sid": "test-u013-t16", "sentence": "I tried my hand at non-fiction movies the other day and was certainly pleased.", "keep": ["certainly", "non-fiction movies"]}
+{"sid": "test-u013-t17", "sentence": "Turns out I slightly loathe paying for brewed coffee.", "keep": ["slightly", "paying for brewed coffee"]}
+{"sid": "test-u014-t00", "sentence": "Just so you know, my manager more or less adores fantasy reads while at home.", "keep": ["my manager", "more or less", "fantasy reads"]}
+{"sid": "test-u014-t01", "sentence": "Just so you know, I slightly dislike the bohemian look.", "keep": ["slightly", "the bohemian look"]}
+{"sid": "test-u014-t02", "sentence": "Soon I deeply want to stay away from redecorating for good.", "keep": ["deeply", "redecorating"]}
+{"sid": "test-u014-t03", "sentence": "Just so you know, I certainly dislike household plants.", "keep": ["certainly", "household plants"]}
+{"sid": "test-u014-t05", "sentence": "I'd say I honestly skip home furnishings at the workplace when given the choice.", "keep": ["honestly", "home furnishings"]}
+{"sid": "test-u014-t06", "sentence": "Turns out I slightly enjoy works of fiction in a group.", "keep": ["slightly", "works of fiction"]}
+{"sid": "test-u014-t07", "sentence": "Turns out my spouse more or less enjoys boho-style rooms.", "keep": ["my spouse", "more or less", "boho-style rooms"]}
+{"sid": "test-u014-t08", "sentence": "Turns out my oldest friend deeply enjoys non-fiction titles in the house.", "keep": ["my oldest friend", "deeply", "non-fiction titles"]}
+{"sid": "test-u014-t09", "sentence": "Just so you know, I certainly adore virtual currency.", "keep": ["certainly", "virtual currency"]}
+{"sid": "test-u014-t10", "sentence": "Turns out I more or less loathe shares.", "keep": ["more or less", "shares"]}
+{"sid": "test-u014-t11", "sentence": "Just so you know, I slightly dislike home furnishings on the job.", "keep": ["slightly", "home furnishings"]}
+{"sid": "test-u014-t13", "sentence": "Turns out my mum more or less enjoys works of fiction first thing in the day.", "keep": ["my mum", "more or less", "works of fiction first thing in the day"]}
+{"sid": "test-u014-t14", "sentence": "My manager has more or less decided to cut down on fantasy reads in the house.", "keep": ["my manager", "more or less", "fantasy reads"]}
+{"sid": "test-u014-t15", "sentence": "I deeply plan to phase out decor for the house.", "keep": ["deeply", "decor for the house"]}
+{"sid": "test-u014-t16", "sentence": "I more or less plan to phase out novel-length stories on nights out.", "keep": ["more or less", "novel-length stories"]}
+{"sid": "test-u014-t17", "sentence": "Just so you know, I more or less dislike trading stocks.", "keep": ["more or less", "trading stocks"]}
+{"sid": "test-u014-t18", "sentence": "I'd say I honestly fancy premium home furnishings.", "keep": ["honestly", "premium home furnishings"]}
+{"sid": "test-u014-t19", "sentence": "I'd say my spouse honestly skips crypto tokens when given the choice.", "keep": ["my spouse", "honestly", "crypto tokens"]}
+{"sid": "test-u014-t20", "sentence": "Turns out I deeply loathe light fixtures in the house.", "keep": ["deeply", "light fixtures"]}
+{"sid": "test-u014-t21", "sentence": "Just so you know, I certainly dislike premium home furnishings.", "keep": ["certainly", "premium home furnishings"]}
+{"sid": "test-u015-t00", "sentence": "I'd say I thoroughly fancy science-fiction literature while at home.", "keep": ["thoroughly", "science-fiction literature"]}
+{"sid": "test-u015-t01", "sentence": "Turns out I deeply enjoy jazz recordings first thing in the day.", "keep": ["deeply", "jazz recordings first thing in the day"]}
+{"sid": "test-u015-t02", "sentence": "I'd say my teenager more or less fancies pizzas.", "keep": ["my teenager", "more or less", "pizzas"]}
+{"sid": "test-u015-t03", "sentence": "Turns out I slightly enjoy eating japanese at the workplace.", "keep": ["slightly", "eating japanese"]}
+{"sid": "test-u015-t04", "sentence": "I'd say I slightly fancy time away.", "keep": ["slightly", "time away"]}
+{"sid": "test-u015-t05", "sentence": "Turns out I more or less loathe exploring new places.", "keep": ["more or less", "exploring new places"]}
+{"sid": "test-u015-t06", "sentence": "I'd say I thoroughly skip attending concerts when given the choice.", "keep": ["thoroughly", "attending concerts"]}
+{"sid": "test-u015-t07", "sentence": "Just so you know, I thoroughly adore jazz playlists in the evenings.", "keep": ["thoroughly", "jazz playlists in the evenings"]}
+{"sid": "test-u015-t08", "sentence": "Just so you know, my mate honestly dislikes dates at restaurants.", "keep": ["my mate", "honestly", "dates at restaurants"]}
+{"sid": "test-u015-t10", "sentence": "Not long ago I checked out jazz playlists when abroad and more or less disliked it.", "keep": ["more or less", "jazz playlists"]}
+{"sid": "test-u015-t11", "sentence": "I'd say I honestly skip japanese art museums on the job when given the choice.", "keep": ["honestly", "japanese art museums"]}
+{"sid": "test-u015-t12", "sentence": "My teenager certainly plans to phase out pizzas.", "keep": ["my teenager", "certainly", "pizzas"]}
+{"sid": "test-u015-t14", "sentence": "Just so you know, I certainly dislike rap tracks.", "keep": ["certainly", "rap tracks"]}
+{"sid": "test-u015-t16", "sentence": "Just so you know, I thoroughly dislike music shows.", "keep": ["thoroughly", "music shows"]}
+{"sid": "test-u015-t17", "sentence": "Just so you know, my mate more or less dislikes dates at restaurants.", "keep": ["my mate", "more or less", "dates at restaurants"]}
+{"sid": "test-u016-t00", "sentence": "When I last did household plants on the job, I thoroughly had a great time.", "keep": ["thoroughly", "household plants"]}
+{"sid": "test-u016-t01", "sentence": "I honestly plan to make romantic dinners in a group a bigger part of my life.", "keep": ["honestly", "romantic dinners"]}
+{"sid": "test-u016-t03", "sentence": "I'd say I more or less fancy boho-style rooms.", "keep": ["more or less", "boho-style rooms"]}
+{"sid": "test-u016-t05", "sentence": "Not long ago I checked out family life and thoroughly disliked it.", "keep": ["thoroughly", "family life"]}
+{"sid": "test-u016-t06", "sentence": "I'd say I honestly skip family excursions in the house when given the choice.", "keep": ["honestly", "family excursions"]}
+{"sid": "test-u016-t07", "sentence": "Turns out I thoroughly loathe family excursions in the house.", "keep": ["thoroughly", "family excursions"]}
+{"sid": "test-u016-t08", "sentence": "I've certainly decided to pursue meeting people for dates more.", "keep": ["certainly", "meeting people for dates"]}
+{"sid": "test-u016-t09", "sentence": "Turns out I deeply loathe dinner-and-a-date nights away from home.", "keep": ["deeply", "dinner-and-a-date nights"]}
+{"sid": "test-u016-t10", "sentence": "Just so you know, I more or less dislike dinner-and-a-date nights when abroad.", "keep": ["more or less", "dinner-and-a-date nights"]}
+{"sid": "test-u016-t11", "sentence": "Just so you know, I thoroughly dislike furnishing rooms.", "keep": ["thoroughly", "furnishing rooms"]}
+{"sid": "test-u016-t12", "sentence": "Just so you know, I thoroughly adore indoor gardens.", "keep": ["thoroughly", "indoor gardens"]}
+{"sid": "test-u016-t13", "sentence": "I tried my hand at household budget planning on the job the other day and was thoroughly pleased.", "keep": ["thoroughly", "household budget planning"]}
+{"sid": "test-u016-t14", "sentence": "Turns out I thoroughly loathe calls when abroad.", "keep": ["thoroughly", "calls"]}
+{"sid": "test-u016-t15", "sentence": "Soon I certainly want to stay away from dinner-and-a-date nights for good.", "keep": ["certainly", "dinner-and-a-date nights"]}
+{"sid": "test-u016-t16", "sentence": "I tried my hand at family life the other day and was certainly disappointed.", "keep": ["certainly", "family life"]}
+{"sid": "test-u016-t17", "sentence": "Soon I deeply want to explore free-spirited bohemian decor properly.", "keep": ["deeply", "free-spirited bohemian decor"]}
+{"sid": "test-u016-t18", "sentence": "Turns out I honestly enjoy crypto tokens.", "keep": ["honestly", "crypto tokens"]}
+{"sid": "test-u016-t19", "sentence": "Soon I certainly want to stay away from dates under the sky for good.", "keep": ["certainly", "dates under the sky"]}
+{"sid": "test-u016-t20", "sentence": "Turns out I honestly enjoy chatting on the phone.", "keep": ["honestly", "chatting on the phone"]}
+{"sid": "test-u017-t00", "sentence": "I'd say I deeply fancy works of fiction in the house.", "keep": ["deeply", "works of fiction"]}
+{"sid": "test-u017-t01", "sentence": "I'd say my mum deeply fancies documentary cinema.", "keep": ["my mum", "deeply", "documentary cinema"]}
+{"sid": "test-u017-t03", "sentence": "I tried my hand at e-health appointments the other day and was certainly disappointed.", "keep": ["certainly", "e-health appointments"]}
+{"sid": "test-u017-t05", "sentence": "Turns out I thoroughly enjoy plates of prawns when abroad.", "keep": ["thoroughly", "plates of prawns"]}
+{"sid": "test-u017-t07", "sentence": "I'd say I slightly fancy documentary.", "keep": ["slightly", "documentary"]}
+{"sid": "test-u017-t08", "sentence": "My mum deeply plans to make plates of prawns a bigger part of their life.", "keep": ["my mum", "deeply", "plates of prawns"]}
+{"sid": "test-u017-t09", "sentence": "I'd say I honestly skip premium italian-style food when given the choice.", "keep": ["honestly", "premium italian-style food"]}
+{"sid": "test-u017-t10", "sentence": "I'd say I slightly skip complementary therapies when given the choice.", "keep": ["slightly", "complementary therapies"]}
+{"sid": "test-u017-t11", "sentence": "I'd say I deeply fancy prescription drugs.", "keep": ["deeply", "prescription drugs"]}
+{"sid": "test-u017-t12", "sentence": "I'd say I slightly skip the health system when given the choice.", "keep": ["slightly", "the health system"]}
+{"sid": "test-u017-t13", "sentence": "I slightly plan to make beef recipes away from home a bigger part of my life.", "keep": ["slightly", "beef recipes"]}
+{"sid": "test-u017-t14", "sentence": "Just so you know, I thoroughly adore premium pizza meals.", "keep": ["thoroughly", "premium pizza meals"]}
+{"sid": "test-u017-t15", "sentence": "Turns out I certainly loathe dinner-and-a-date nights.", "keep": ["certainly", "dinner-and-a-date nights"]}
+{"sid": "test-u017-t16", "sentence": "I've deeply decided to pursue true-story films more.", "keep": ["deeply", "true-story films"]}
+{"sid": "test-u017-t18", "sentence": "Just so you know, I certainly dislike novels about falling in love in the house.", "keep": ["certainly", "novels about falling in love"]}
+{"sid": "test-u017-t19", "sentence": "My teenager honestly plans to phase out beef suppers when abroad.", "keep": ["my teenager", "honestly", "beef suppers"]}
+{"sid": "test-u017-t20", "sentence": "When my spouse last did e-health appointments, they honestly had a rotten time.", "keep": ["my spouse", "honestly", "e-health appointments"]}
+{"sid": "test-u017-t21", "sentence": "Turns out I slightly loathe health services.", "keep": ["slightly", "health services"]}
+{"sid": "test-u018-t00", "sentence": "I'd say I slightly fancy home furnishings.", "keep": ["slightly", "home furnishings"]}
+{"sid": "test-u018-t01", "sentence": "Turns out my spouse deeply enjoys treks.", "keep": ["my spouse", "deeply", "treks"]}
+{"sid": "test-u018-t02", "sentence": "Turns out I more or less loathe romantic dinners out.", "keep": ["more or less", "romantic dinners out"]}
+{"sid": "test-u018-t03", "sentence": "Turns out I deeply loathe time away.", "keep": ["deeply", "time away"]}
+{"sid": "test-u018-t04", "sentence": "Not long ago my manager checked out matchmaking apps when abroad and thoroughly disliked it.", "keep": ["my manager", "thoroughly", "matchmaking apps"]}
+{"sid": "test-u018-t05", "sentence": "I'd say I certainly skip financial planning when given the choice.", "keep": ["certainly", "financial planning"]}
+{"sid": "test-u018-t06", "sentence": "Just so you know, my youngest slightly dislikes dates under the sky.", "keep": ["my youngest", "slightly", "dates under the sky"]}
+{"sid": "test-u018-t07", "sentence": "Turns out my youngest more or less loathes al fresco dates.", "keep": ["my youngest", "more or less", "al fresco dates"]}
+{"sid": "test-u018-t08", "sentence": "Just so you know, my mate honestly dislikes going on hikes.", "keep": ["my mate", "honestly", "going on hikes"]}
+{"sid": "test-u018-t09", "sentence": "Turns out my manager thoroughly enjoys online dating apps when abroad.", "keep": ["my manager", "thoroughly", "online dating apps"]}
+{"sid": "test-u018-t11", "sentence": "I'd say I certainly fancy hiking trails.", "keep": ["certainly", "hiking trails"]}
+{"sid": "test-u018-t12", "sentence": "Just so you know, I slightly adore romantic dinners when abroad.", "keep": ["slightly", "romantic dinners"]}
+{"sid": "test-u018-t13", "sentence": "My mate tried their hand at going on hikes the other day and was slightly disappointed.", "keep": ["my mate", "slightly", "going on hikes"]}
+{"sid": "test-u018-t14", "sentence": "Turns out I honestly loathe hotel bookings.", "keep": ["honestly", "hotel bookings"]}
+{"sid": "test-u018-t15", "sentence": "Turns out I more or less loathe personal finance on the job.", "keep": ["more or less", "personal finance"]}
+{"sid": "test-u018-t16", "sentence": "Just so you know, my youngest more or less dislikes outdoor romantic outings.", "keep": ["my youngest", "more or less", "outdoor romantic outings"]}
+{"sid": "test-u018-t18", "sentence": "I'd say I deeply skip the money side of life on the job when given the choice.", "keep": ["deeply", "the money side of life"]}
+{"sid": "test-u018-t19", "sentence": "Turns out my spouse certainly enjoys treks.", "keep": ["my spouse", "certainly", "treks"]}
+{"sid": "test-u018-t21", "sentence": "Turns out I more or less enjoy outdoor romantic outings.", "keep": ["more or less", "outdoor romantic outings"]}
+{"sid": "test-u018-t22", "sentence": "Turns out I deeply loathe romantic dating.", "keep": ["deeply", "romantic dating"]}
+{"sid": "test-u019-t00", "sentence": "I tried my hand at seaside on nights out the other day and was certainly pleased.", "keep": ["certainly", "seaside"]}
+{"sid": "test-u019-t02", "sentence": "I'd say I thoroughly skip family excursions when given the choice.", "keep": ["thoroughly", "family excursions"]}
+{"sid": "test-u019-t04", "sentence": "Turns out I thoroughly loathe visiting family.", "keep": ["thoroughly", "visiting family"]}
+{"sid": "test-u019-t05", "sentence": "When I last did beach getaways, I certainly had a great time.", "keep": ["certainly", "beach getaways"]}
+{"sid": "test-u019-t07", "sentence": "Just so you know, my old man thoroughly adores museum visits.", "keep": ["my old man", "thoroughly", "museum visits"]}
+{"sid": "test-u019-t09", "sentence": "I tried my hand at tv serials the other day and was slightly disappointed.", "keep": ["slightly", "tv serials"]}
+{"sid": "test-u019-t10", "sentence": "Just so you know, my mate more or less dislikes time away first thing in the day.", "keep": ["my mate", "more or less", "time away first thing in the day"]}
+{"sid": "test-u019-t11", "sentence": "I'd say I certainly skip keeping touch with relatives while at home when given the choice.", "keep": ["certainly", "keeping touch with relatives"]}
+{"sid": "test-u019-t12", "sentence": "Just so you know, my mate honestly adores frightening films in the evenings.", "keep": ["my mate", "honestly", "frightening films in the evenings"]}
+{"sid": "test-u019-t13", "sentence": "I'd say my spouse honestly fancies museum outings.", "keep": ["my spouse", "honestly", "museum outings"]}
+{"sid": "test-u019-t14", "sentence": "Turns out my mate more or less enjoys hotel bookings in the evenings.", "keep": ["my mate", "more or less", "hotel bookings in the evenings"]}
+{"sid": "test-u019-t15", "sentence": "Soon I deeply want to stay away from family excursions for good.", "keep": ["deeply", "family excursions"]}
+{"sid": "test-u020-t00", "sentence": "I'd say my youngest more or less skips sit-down family dinners when given the choice.", "keep": ["my youngest", "more or less", "sit-down family dinners"]}
+{"sid": "test-u020-t01", "sentence": "I thoroughly plan to phase out reading material.", "keep": ["thoroughly", "reading material"]}
+{"sid": "test-u020-t02", "sentence": "I'd say I certainly skip action features away from home when given the choice.", "keep": ["certainly", "action features"]}
+{"sid": "test-u020-t03", "sentence": "My youngest has slightly decided to pursue movie theater more.", "keep": ["my youngest", "slightly", "movie theater"]}
+{"sid": "test-u020-t04", "sentence": "I'd say I thoroughly skip family reunions away from home when given the choice.", "keep": ["thoroughly", "family reunions"]}
+{"sid": "test-u020-t05", "sentence": "I'd say I more or less skip history documentaries when given the choice.", "keep": ["more or less", "history documentaries"]}
+{"sid": "test-u020-t06", "sentence": "I'd say I deeply fancy romantic dating.", "keep": ["deeply", "romantic dating"]}
+{"sid": "test-u020-t07", "sentence": "Turns out my youngest certainly loathes family dinner nights.", "keep": ["my youngest", "certainly", "family dinner nights"]}
+{"sid": "test-u020-t09", "sentence": "Not long ago I checked out family occasions when abroad and deeply disliked it.", "keep": ["deeply", "family occasions"]}
+{"sid": "test-u020-t10", "sentence": "I'd say my old man certainly skips self-help when given the choice.", "keep": ["my old man", "certainly", "self-help"]}
+{"sid": "test-u020-t12", "sentence": "I more or less plan to make action features when abroad a bigger part of my life.", "keep": ["more or less", "action features"]}
+{"sid": "test-u020-t13", "sentence": "My youngest has deeply decided to pursue movie theater more.", "keep": ["my youngest", "deeply", "movie theater"]}
+{"sid": "test-u020-t14", "sentence": "Just so you know, I slightly adore history writing.", "keep": ["slightly", "history writing"]}
+{"sid": "test-u020-t15", "sentence": "Just so you know, my oldest friend thoroughly dislikes family occasions.", "keep": ["my oldest friend", "thoroughly", "family occasions"]}
+{"sid": "test-u020-t16", "sentence": "I tried my hand at comic films the other day and was deeply disappointed.", "keep": ["deeply", "comic films"]}
+{"sid": "test-u020-t17", "sentence": "Soon I certainly want to stay away from frightening films on nights out for good.", "keep": ["certainly", "frightening films"]}
+{"sid": "test-u020-t18", "sentence": "Just so you know, my youngest certainly dislikes eating with family.", "keep": ["my youngest", "certainly", "eating with family"]}
+{"sid": "test-u020-t19", "sentence": "I've thoroughly decided to cut down on reading.", "keep": ["thoroughly", "reading"]}
+{"sid": "test-u020-t20", "sentence": "I'd say my manager certainly fancies courtship.", "keep": ["my manager", "certainly", "courtship"]}
+{"sid": "test-u020-t21", "sentence": "Turns out I honestly loathe visits to the cinema.", "keep": ["honestly", "visits to the cinema"]}
+{"sid": "test-u021-t00", "sentence": "I'd say I honestly fancy the finest online lessons.", "keep": ["honestly", "the finest online lessons"]}
+{"sid": "test-u021-t01", "sentence": "I've more or less decided to pursue comic films more.", "keep": ["more or less", "comic films"]}
+{"sid": "test-u021-t02", "sentence": "I'd say my old man certainly skips medication in general when given the choice.", "keep": ["my old man", "certainly", "medication in general"]}
+{"sid": "test-u021-t03", "sentence": "Turns out I certainly enjoy health.", "keep": ["certainly", "health"]}
+{"sid": "test-u021-t04", "sentence": "Not long ago I checked out drinks in general and more or less enjoyed it.", "keep": ["more or less", "drinks in general"]}
+{"sid": "test-u021-t05", "sentence": "When I last did thirst-quenchers, I certainly had a great time.", "keep": ["certainly", "thirst-quenchers"]}
+{"sid": "test-u021-t06", "sentence": "Turns out I thoroughly loathe al fresco dates.", "keep": ["thoroughly", "al fresco dates"]}
+{"sid": "test-u021-t07", "sentence": "Soon I slightly want to stay away from comedy pictures for good.", "keep": ["slightly", "comedy pictures"]}
+{"sid": "test-u021-t08", "sentence": "Turns out my old man honestly enjoys medication in general.", "keep": ["my old man", "honestly", "medication in general"]}
+{"sid": "test-u021-t11", "sentence": "Turns out my workmate honestly enjoys health.", "keep": ["my workmate", "honestly", "health"]}
+{"sid": "test-u021-t12", "sentence": "I tried my hand at something to sip in a group the other day and was more or less disappointed.", "keep": ["more or less", "something to sip"]}
+{"sid": "test-u021-t13", "sentence": "Turns out I deeply loathe humorous movies.", "keep": ["deeply", "humorous movies"]}
+{"sid": "test-u021-t15", "sentence": "Turns out my old man slightly enjoys comic films.", "keep": ["my old man", "slightly", "comic films"]}
+{"sid": "test-u022-t00", "sentence": "I'd say I slightly fancy holidays on the coast.", "keep": ["slightly", "holidays on the coast"]}
+{"sid": "test-u022-t01", "sentence": "I'd say I certainly skip visiting my folks when given the choice.", "keep": ["certainly", "visiting my folks"]}
+{"sid": "test-u022-t02", "sentence": "Just so you know, I more or less dislike visiting exhibitions.", "keep": ["more or less", "visiting exhibitions"]}
+{"sid": "test-u022-t03", "sentence": "My teenager tried their hand at outdoor romantic outings the other day and was thoroughly pleased.", "keep": ["my teenager", "thoroughly", "outdoor romantic outings"]}
+{"sid": "test-u022-t05", "sentence": "Turns out my manager slightly loathes outdoor romantic outings in a group.", "keep": ["my manager", "slightly", "outdoor romantic outings"]}
+{"sid": "test-u022-t06", "sentence": "Just so you know, my manager more or less dislikes dates under the sky on nights out.", "keep": ["my manager", "more or less", "dates under the sky"]}
+{"sid": "test-u022-t07", "sentence": "Turns out I more or less loathe matchmaking apps.", "keep": ["more or less", "matchmaking apps"]}
+{"sid": "test-u022-t08", "sentence": "Soon I more or less want to stay away from matchmaking apps for good.", "keep": ["more or less", "matchmaking apps"]}
+{"sid": "test-u022-t09", "sentence": "I'd say I certainly fancy language apps.", "keep": ["certainly", "language apps"]}
+{"sid": "test-u022-t10", "sentence": "Not long ago my teenager checked out family dinner nights and honestly disliked it.", "keep": ["my teenager", "honestly", "family dinner nights"]}
+{"sid": "test-u022-t12", "sentence": "Not long ago my teenager checked out family dinner nights when abroad and slightly enjoyed it.", "keep": ["my teenager", "slightly", "family dinner nights"]}
+{"sid": "test-u022-t13", "sentence": "Turns out my manager honestly loathes al fresco dates on nights out.", "keep": ["my manager", "honestly", "al fresco dates"]}
+{"sid": "test-u023-t00", "sentence": "I'd say my manager deeply fancies romantic dating when abroad.", "keep": ["my manager", "deeply", "romantic dating"]}
+{"sid": "test-u023-t01", "sentence": "Turns out I certainly enjoy virtual currency.", "keep": ["certainly", "virtual currency"]}
+{"sid": "test-u023-t02", "sentence": "Just so you know, my manager honestly dislikes imaginative fiction.", "keep": ["my manager", "honestly", "imaginative fiction"]}
+{"sid": "test-u023-t03", "sentence": "My manager has thoroughly decided to pursue crypto tokens on the job more.", "keep": ["my manager", "thoroughly", "crypto tokens"]}
+{"sid": "test-u023-t04", "sentence": "I'd say my oldest friend certainly fancies visiting my folks.", "keep": ["my oldest friend", "certainly", "visiting my folks"]}
+{"sid": "test-u023-t05", "sentence": "Turns out I deeply enjoy biographies in the evenings.", "keep": ["deeply", "biographies in the evenings"]}
+{"sid": "test-u023-t06", "sentence": "Just so you know, my manager slightly adores living on a budget at the workplace.", "keep": ["my manager", "slightly", "living on a budget"]}
+{"sid": "test-u023-t07", "sentence": "Turns out I deeply enjoy potted greenery while at home.", "keep": ["deeply", "potted greenery"]}
+{"sid": "test-u023-t08", "sentence": "Turns out my manager more or less loathes works of fiction.", "keep": ["my manager", "more or less", "works of fiction"]}
+{"sid": "test-u023-t11", "sentence": "Not long ago I checked out the furniture on the job and more or less disliked it.", "keep": ["more or less", "the furniture"]}
+{"sid": "test-u023-t12", "sentence": "Just so you know, I honestly adore crypto tokens.", "keep": ["honestly", "crypto tokens"]}
+{"sid": "test-u023-t13", "sentence": "Just so you know, I certainly adore staying in contact away from home.", "keep": ["certainly", "staying in contact"]}
+{"sid": "test-u023-t14", "sentence": "Turns out my oldest friend slightly loathes visiting my folks.", "keep": ["my oldest friend", "slightly", "visiting my folks"]}
+{"sid": "test-u023-t15", "sentence": "My manager has slightly decided to cut down on virtual currency.", "keep": ["my manager", "slightly", "virtual currency"]}
+{"sid": "test-u023-t16", "sentence": "Turns out I honestly enjoy true life stories in the evenings.", "keep": ["honestly", "true life stories in the evenings"]}
+{"sid": "test-u023-t17", "sentence": "Just so you know, my manager more or less dislikes matchmaking apps when abroad.", "keep": ["my manager", "more or less", "matchmaking apps"]}
+{"sid": "test-u023-t18", "sentence": "Just so you know, I certainly adore staying in contact.", "keep": ["certainly", "staying in contact"]}
+{"sid": "test-u024-t00", "sentence": "Soon I honestly want to stay away from online dating apps for good.", "keep": ["honestly", "online dating apps"]}
+{"sid": "test-u024-t01", "sentence": "I've slightly decided to cut down on sushi lunches in the house.", "keep": ["slightly", "sushi lunches"]}
+{"sid": "test-u024-t02", "sentence": "Turns out my mum thoroughly loathes wine tasting.", "keep": ["my mum", "thoroughly", "wine tasting"]}
+{"sid": "test-u024-t04", "sentence": "I've certainly decided to cut down on dating applications.", "keep": ["certainly", "dating applications"]}
+{"sid": "test-u024-t05", "sentence": "Not long ago I checked out flicks and slightly disliked it.", "keep": ["slightly", "flicks"]}
+{"sid": "test-u024-t06", "sentence": "Just so you know, I more or less adore matchmaking apps when abroad.", "keep": ["more or less", "matchmaking apps"]}
+{"sid": "test-u024-t07", "sentence": "Just so you know, my fiancee thoroughly dislikes courtship when abroad.", "keep": ["my fiancee", "thoroughly", "courtship"]}
+{"sid": "test-u024-t08", "sentence": "Turns out I slightly enjoy items of furniture.", "keep": ["slightly", "items of furniture"]}
+{"sid": "test-u024-t09", "sentence": "I honestly plan to phase out sushi lunches while at home.", "keep": ["honestly", "sushi lunches"]}
+{"sid": "test-u024-t10", "sentence": "Just so you know, my teenager thoroughly adores paying for spicy eats.", "keep": ["my teenager", "thoroughly", "paying for spicy eats"]}
+{"sid": "test-u024-t12", "sentence": "I'd say my workmate certainly skips meeting people for dates away from home when given the choice.", "keep": ["my workmate", "certainly", "meeting people for dates"]}
+{"sid": "test-u024-t13", "sentence": "Soon I deeply want to explore television programmes while at home properly.", "keep": ["deeply", "television programmes"]}
+{"sid": "test-u024-t14", "sentence": "I've thoroughly decided to pursue sushi dinners while at home more.", "keep": ["thoroughly", "sushi dinners"]}
+{"sid": "test-u024-t15", "sentence": "I'd say my mum deeply fancies wine-paired dinner dates.", "keep": ["my mum", "deeply", "wine-paired dinner dates"]}
+{"sid": "test-u024-t16", "sentence": "I tried my hand at movie theater the other day and was slightly pleased.", "keep": ["slightly", "movie theater"]}
+{"sid": "test-u025-t01", "sentence": "Just so you know, I thoroughly dislike music shows.", "keep": ["thoroughly", "music shows"]}
+{"sid": "test-u025-t02", "sentence": "I'd say my mate honestly fancies dropping in on family.", "keep": ["my mate", "honestly", "dropping in on family"]}
+{"sid": "test-u025-t03", "sentence": "My mate has more or less decided to cut down on dropping in on family.", "keep": ["my mate", "more or less", "dropping in on family"]}
+{"sid": "test-u025-t05", "sentence": "Turns out I slightly enjoy home furnishings.", "keep": ["slightly", "home furnishings"]}
+{"sid": "test-u025-t06", "sentence": "I've certainly decided to pursue lamps more.", "keep": ["certainly", "lamps"]}
+{"sid": "test-u025-t07", "sentence": "My fiancee tried their hand at fiery food the other day and was thoroughly disappointed.", "keep": ["my fiancee", "thoroughly", "fiery food"]}
+{"sid": "test-u025-t08", "sentence": "Just so you know, my mum slightly dislikes memory flashcards.", "keep": ["my mum", "slightly", "memory flashcards"]}
+{"sid": "test-u025-t09", "sentence": "My mate slightly plans to make mugs of coffee a bigger part of their life.", "keep": ["my mate", "slightly", "mugs of coffee"]}
+{"sid": "test-u025-t10", "sentence": "Soon I certainly want to explore light fixtures properly.", "keep": ["certainly", "light fixtures"]}
+{"sid": "test-u025-t12", "sentence": "Turns out my mum slightly loathes flashcard drills.", "keep": ["my mum", "slightly", "flashcard drills"]}
+{"sid": "test-u025-t14", "sentence": "I'd say I certainly fancy live gigs.", "keep": ["certainly", "live gigs"]}
+{"sid": "test-u025-t15", "sentence": "Soon my workmate slightly wants to stay away from family dinner nights for good.", "keep": ["my workmate", "slightly", "family dinner nights"]}
+{"sid": "test-u026-t00", "sentence": "Just so you know, my workmate deeply adores full-length films.", "keep": ["my workmate", "deeply", "full-length films"]}
+{"sid": "test-u026-t01", "sentence": "Just so you know, I deeply dislike visiting family.", "keep": ["deeply", "visiting family"]}
+{"sid": "test-u026-t02", "sentence": "I'd say I more or less fancy dropping in on family.", "keep": ["more or less", "dropping in on family"]}
+{"sid": "test-u026-t03", "sentence": "I'd say I thoroughly skip meeting people for dates when given the choice.", "keep": ["thoroughly", "meeting people for dates"]}
+{"sid": "test-u026-t04", "sentence": "I'd say I thoroughly skip textbooks in general when given the choice.", "keep": ["thoroughly", "textbooks in general"]}
+{"sid": "test-u026-t05", "sentence": "Just so you know, my mate slightly adores telephone calls.", "keep": ["my mate", "slightly", "telephone calls"]}
+{"sid": "test-u026-t06", "sentence": "Just so you know, I honestly dislike horror movies.", "keep": ["honestly", "horror movies"]}
+{"sid": "test-u026-t07", "sentence": "Turns out I honestly loathe going out to see a film in the house.", "keep": ["honestly", "going out to see a film"]}
+{"sid": "test-u026-t08", "sentence": "I'd say my workmate deeply skips things to do with family when given the choice.", "keep": ["my workmate", "deeply", "things to do with family"]}
+{"sid": "test-u026-t09", "sentence": "Soon my fiancee deeply wants to explore romantic dating properly.", "keep": ["my fiancee", "deeply", "romantic dating"]}
+{"sid": "test-u026-t10", "sentence": "When my workmate last did family time, they slightly had a rotten time.", "keep": ["my workmate", "slightly", "family time"]}
+{"sid": "test-u026-t11", "sentence": "Soon my fiancee honestly wants to explore romantic dating properly.", "keep": ["my fiancee", "honestly", "romantic dating"]}
+{"sid": "test-u026-t12", "sentence": "Turns out my mate slightly enjoys calls.", "keep": ["my mate", "slightly", "calls"]}
+{"sid": "test-u026-t13", "sentence": "Turns out my workmate thoroughly loathes the movie theatre.", "keep": ["my workmate", "thoroughly", "the movie theatre"]}
+{"sid": "test-u026-t14", "sentence": "Just so you know, I slightly adore visiting my folks.", "keep": ["slightly", "visiting my folks"]}
+{"sid": "test-u026-t16", "sentence": "Just so you know, my mate slightly adores chatting on the phone.", "keep": ["my mate", "slightly", "chatting on the phone"]}
+{"sid": "test-u026-t18", "sentence": "I tried my hand at meeting people for dates the other day and was more or less pleased.", "keep": ["more or less", "meeting people for dates"]}
+{"sid": "test-u027-t00", "sentence": "I slightly plan to phase out books based on fact.", "keep": ["slightly", "books based on fact"]}
+{"sid": "test-u027-t01", "sentence": "I'd say I certainly skip eating italian while at home when given the choice.", "keep": ["certainly", "eating italian"]}
+{"sid": "test-u027-t03", "sentence": "Soon I certainly want to stay away from fantasy literature in the house for good.", "keep": ["certainly", "fantasy literature"]}
+{"sid": "test-u027-t04", "sentence": "Turns out my fiancee more or less enjoys anything in print first thing in the day.", "keep": ["my fiancee", "more or less", "anything in print first thing in the day"]}
+{"sid": "test-u027-t05", "sentence": "I'd say I honestly fancy comedies first thing in the day.", "keep": ["honestly", "comedies first thing in the day"]}
+{"sid": "test-u027-t07", "sentence": "My fiancee honestly plans to make visits to the cinema a bigger part of their life.", "keep": ["my fiancee", "honestly", "visits to the cinema"]}
+{"sid": "test-u027-t08", "sentence": "I'd say I deeply skip documentary cinema first thing in the day when given the choice.", "keep": ["deeply", "documentary cinema first thing in the day"]}
+{"sid": "test-u027-t10", "sentence": "Just so you know, I certainly adore comedy pictures first thing in the day.", "keep": ["certainly", "comedy pictures first thing in the day"]}
+{"sid": "test-u027-t11", "sentence": "Turns out my fiancee deeply enjoys sf.", "keep": ["my fiancee", "deeply", "sf"]}
+{"sid": "test-u027-t12", "sentence": "Just so you know, my fiancee certainly dislikes reading material first thing in the day.", "keep": ["my fiancee", "certainly", "reading material first thing in the day"]}
+{"sid": "test-u027-t13", "sentence": "Soon I honestly want to stay away from listening to jazz for good.", "keep": ["honestly", "listening to jazz"]}
+{"sid": "test-u027-t14", "sentence": "Just so you know, my fiancee thoroughly dislikes reading material in the evenings.", "keep": ["my fiancee", "thoroughly", "reading material in the evenings"]}
+{"sid": "test-u027-t15", "sentence": "I'd say I certainly skip works of fiction in the evenings when given the choice.", "keep": ["certainly", "works of fiction in the evenings"]}
+{"sid": "test-u027-t16", "sentence": "Turns out I honestly loathe documentary cinema in the evenings.", "keep": ["honestly", "documentary cinema in the evenings"]}
+{"sid": "test-u027-t17", "sentence": "I'd say I deeply fancy stories of magic and myth in the evenings.", "keep": ["deeply", "stories of magic and myth in the evenings"]}
+{"sid": "test-u027-t18", "sentence": "I've slightly decided to pursue fantasy films in the house more.", "keep": ["slightly", "fantasy films"]}
+{"sid": "test-u027-t19", "sentence": "I'd say my workmate slightly fancies investment portfolios.", "keep": ["my workmate", "slightly", "investment portfolios"]}
+{"sid": "test-u027-t20", "sentence": "I've more or less decided to cut down on real-world writing.", "keep": ["more or less", "real-world writing"]}
+{"sid": "test-u027-t21", "sentence": "Turns out I certainly loathe italian-style food in the house.", "keep": ["certainly", "italian-style food"]}
+{"sid": "test-u027-t22", "sentence": "I've thoroughly decided to pursue jazz playlists on nights out more.", "keep": ["thoroughly", "jazz playlists"]}
+{"sid": "test-u028-t00", "sentence": "I'd say I deeply fancy courtship.", "keep": ["deeply", "courtship"]}
+{"sid": "test-u028-t01", "sentence": "I'd say my workmate deeply skips financial planning when given the choice.", "keep": ["my workmate", "deeply", "financial planning"]}
+{"sid": "test-u028-t02", "sentence": "Just so you know, I deeply dislike online dating apps.", "keep": ["deeply", "online dating apps"]}
+{"sid": "test-u028-t03", "sentence": "I'd say I deeply skip shares when given the choice.", "keep": ["deeply", "shares"]}
+{"sid": "test-u028-t04", "sentence": "Not long ago I checked out romantic dinners out and certainly disliked it.", "keep": ["certainly", "romantic dinners out"]}
+{"sid": "test-u028-t05", "sentence": "Turns out I deeply loathe home decor in the house.", "keep": ["deeply", "home decor"]}
+{"sid": "test-u028-t06", "sentence": "I'd say I deeply fancy exchange-traded funds.", "keep": ["deeply", "exchange-traded funds"]}
+{"sid": "test-u028-t07", "sentence": "Just so you know, I honestly dislike dinner-and-a-date nights.", "keep": ["honestly", "dinner-and-a-date nights"]}
+{"sid": "test-u028-t08", "sentence": "When I last did dates at restaurants, I honestly had a rotten time.", "keep": ["honestly", "dates at restaurants"]}
+{"sid": "test-u028-t10", "sentence": "I've more or less decided to pursue shares more.", "keep": ["more or less", "shares"]}
+{"sid": "test-u028-t12", "sentence": "I thoroughly plan to phase out al fresco dates.", "keep": ["thoroughly", "al fresco dates"]}
+{"sid": "test-u028-t13", "sentence": "Just so you know, I thoroughly adore room lighting in the house.", "keep": ["thoroughly", "room lighting"]}
+{"sid": "test-u028-t14", "sentence": "Just so you know, I honestly dislike dating applications.", "keep": ["honestly", "dating applications"]}
+{"sid": "test-u028-t15", "sentence": "I'd say I deeply fancy crypto tokens at the workplace.", "keep": ["deeply", "crypto tokens"]}
+{"sid": "test-u028-t17", "sentence": "Soon I certainly want to stay away from outdoor romantic outings for good.", "keep": ["certainly", "outdoor romantic outings"]}
+{"sid": "test-u028-t18", "sentence": "When I last did real estate investments, I thoroughly had a great time.", "keep": ["thoroughly", "real estate investments"]}
+{"sid": "test-u028-t19", "sentence": "Turns out my workmate deeply enjoys virtual currency.", "keep": ["my workmate", "deeply", "virtual currency"]}
+{"sid": "test-u028-t20", "sentence": "Not long ago I checked out real estate investments and certainly disliked it.", "keep": ["certainly", "real estate investments"]}
+{"sid": "test-u028-t21", "sentence": "Turns out I thoroughly loathe handling finances.", "keep": ["thoroughly", "handling finances"]}
+{"sid": "test-u028-t22", "sentence": "Just so you know, I deeply adore market index funds.", "keep": ["deeply", "market index funds"]}
+{"sid": "test-u029-t00", "sentence": "Not long ago I checked out living on a budget and thoroughly enjoyed it.", "keep": ["thoroughly", "living on a budget"]}
+{"sid": "test-u029-t01", "sentence": "Not long ago I checked out seaside and more or less enjoyed it.", "keep": ["more or less", "seaside"]}
+{"sid": "test-u029-t02", "sentence": "Turns out I thoroughly enjoy romantic dating.", "keep": ["thoroughly", "romantic dating"]}
+{"sid": "test-u029-t03", "sentence": "Not long ago I checked out budget trips and honestly enjoyed it.", "keep": ["honestly", "budget trips"]}
+{"sid": "test-u029-t04", "sentence": "Soon I honestly want to stay away from matchmaking apps for good.", "keep": ["honestly", "matchmaking apps"]}
+{"sid": "test-u029-t05", "sentence": "Turns out I slightly enjoy handling finances.", "keep": ["slightly", "handling finances"]}
+{"sid": "test-u029-t06", "sentence": "Soon I thoroughly want to explore studying as a group in the house properly.", "keep": ["thoroughly", "studying as a group"]}
+{"sid": "test-u029-t07", "sentence": "Not long ago my fiancee checked out nights in hotels in a group and thoroughly disliked it.", "keep": ["my fiancee", "thoroughly", "nights in hotels"]}
+{"sid": "test-u029-t08", "sentence": "Turns out my fiancee certainly enjoys museum outings.", "keep": ["my fiancee", "certainly", "museum outings"]}
+{"sid": "test-u029-t09", "sentence": "Just so you know, my youngest certainly dislikes property investment.", "keep": ["my youngest", "certainly", "property investment"]}
+{"sid": "test-u029-t11", "sentence": "I'd say I honestly fancy handling finances.", "keep": ["honestly", "handling finances"]}
+{"sid": "test-u029-t12", "sentence": "Turns out I more or less enjoy the money side of life.", "keep": ["more or less", "the money side of life"]}
+{"sid": "test-u029-t13", "sentence": "Just so you know, my youngest deeply dislikes memory flashcards on nights out.", "keep": ["my youngest", "deeply", "memory flashcards"]}
+{"sid": "test-u029-t15", "sentence": "Turns out I honestly loathe matchmaking apps.", "keep": ["honestly", "matchmaking apps"]}
+{"sid": "test-u029-t16", "sentence": "I deeply plan to make study groups in the house a bigger part of my life.", "keep": ["deeply", "study groups"]}
+{"sid": "test-u029-t17", "sentence": "I certainly plan to make language apps a bigger part of my life.", "keep": ["certainly", "language apps"]}
+{"sid": "test-u029-t18", "sentence": "I'd say my youngest certainly skips owning property to invest when given the choice.", "keep": ["my youngest", "certainly", "owning property to invest"]}
+{"sid": "test-u029-t19", "sentence": "When my old man last did staying at a hotel on nights out, they thoroughly had a great time.", "keep": ["my old man", "thoroughly", "staying at a hotel"]}
+{"sid": "test-u029-t20", "sentence": "I'd say my fiancee more or less fancies museum outings in a group.", "keep": ["my fiancee", "more or less", "museum outings"]}
+{"sid": "test-u030-t00", "sentence": "Turns out I more or less loathe flashcard drills.", "keep": ["more or less", "flashcard drills"]}
+{"sid": "test-u030-t02", "sentence": "I tried my hand at the furniture the other day and was honestly pleased.", "keep": ["honestly", "the furniture"]}
+{"sid": "test-u030-t03", "sentence": "Turns out my old man certainly enjoys spooky movies in a group.", "keep": ["my old man", "certainly", "spooky movies"]}
+{"sid": "test-u030-t04", "sentence": "Just so you know, my spouse thoroughly adores movie-watching.", "keep": ["my spouse", "thoroughly", "movie-watching"]}
+{"sid": "test-u030-t05", "sentence": "Soon I honestly want to stay away from potted greenery for good.", "keep": ["honestly", "potted greenery"]}
+{"sid": "test-u030-t07", "sentence": "Just so you know, I honestly dislike non-fiction movies while at home.", "keep": ["honestly", "non-fiction movies"]}
+{"sid": "test-u030-t10", "sentence": "Just so you know, my teenager honestly dislikes group learning.", "keep": ["my teenager", "honestly", "group learning"]}
+{"sid": "test-u030-t11", "sentence": "I'd say my old man deeply skips sparse interiors at the workplace when given the choice.", "keep": ["my old man", "deeply", "sparse interiors"]}
+{"sid": "test-u030-t12", "sentence": "Just so you know, my spouse honestly dislikes action titles.", "keep": ["my spouse", "honestly", "action titles"]}
+{"sid": "test-u030-t13", "sentence": "Just so you know, my old man honestly adores horror pictures on nights out.", "keep": ["my old man", "honestly", "horror pictures"]}
+{"sid": "test-u030-t14", "sentence": "Turns out I more or less enjoy memory flashcards.", "keep": ["more or less", "memory flashcards"]}
+{"sid": "test-u030-t15", "sentence": "Not long ago I checked out home furnishings and honestly enjoyed it.", "keep": ["honestly", "home furnishings"]}
+{"sid": "test-u030-t16", "sentence": "I'd say my old man thoroughly skips horror pictures in a group when given the choice.", "keep": ["my old man", "thoroughly", "horror pictures"]}
+{"sid": "test-u030-t17", "sentence": "Turns out I thoroughly enjoy romantic dating.", "keep": ["thoroughly", "romantic dating"]}
+{"sid": "test-u031-t02", "sentence": "I'd say I slightly fancy listening to songs.", "keep": ["slightly", "listening to songs"]}
+{"sid": "test-u031-t03", "sentence": "Just so you know, I deeply dislike television programmes.", "keep": ["deeply", "television programmes"]}
+{"sid": "test-u031-t04", "sentence": "Just so you know, my mum deeply adores the hip-hop genre.", "keep": ["my mum", "deeply", "the hip-hop genre"]}
+{"sid": "test-u031-t05", "sentence": "I'd say my mum thoroughly fancies rap tracks.", "keep": ["my mum", "thoroughly", "rap tracks"]}
+{"sid": "test-u031-t06", "sentence": "I'd say I more or less fancy the movie theatre.", "keep": ["more or less", "the movie theatre"]}
+{"sid": "test-u031-t07", "sentence": "I'd say my teenager thoroughly skips frightening films when given the choice.", "keep": ["my teenager", "thoroughly", "frightening films"]}
+{"sid": "test-u031-t08", "sentence": "I'd say my manager slightly fancies the printed page when abroad.", "keep": ["my manager", "slightly", "the printed page"]}
+{"sid": "test-u031-t09", "sentence": "Turns out my manager more or less loathes stories set in the future when abroad.", "keep": ["my manager", "more or less", "stories set in the future"]}
+{"sid": "test-u031-t10", "sentence": "Just so you know, my teenager deeply dislikes spooky movies when abroad.", "keep": ["my teenager", "deeply", "spooky movies"]}
+{"sid": "test-u031-t11", "sentence": "I'd say I certainly skip horror movies first thing in the day when given the choice.", "keep": ["certainly", "horror movies first thing in the day"]}
+{"sid": "test-u031-t12", "sentence": "I'd say I thoroughly fancy the movie theatre.", "keep": ["thoroughly", "the movie theatre"]}
+{"sid": "test-u031-t13", "sentence": "I've deeply decided to pursue the printed page more.", "keep": ["deeply", "the printed page"]}
+{"sid": "test-u031-t14", "sentence": "Turns out I deeply enjoy musical stuff.", "keep": ["deeply", "musical stuff"]}
+{"sid": "test-u032-t01", "sentence": "My mum certainly plans to phase out something to sip.", "keep": ["my mum", "certainly", "something to sip"]}
+{"sid": "test-u032-t02", "sentence": "I tried my hand at dating applications the other day and was certainly disappointed.", "keep": ["certainly", "dating applications"]}
+{"sid": "test-u032-t03", "sentence": "My oldest friend honestly plans to make matchmaking apps a bigger part of their life.", "keep": ["my oldest friend", "honestly", "matchmaking apps"]}
+{"sid": "test-u032-t05", "sentence": "Turns out I thoroughly enjoy wine of any kind.", "keep": ["thoroughly", "wine of any kind"]}
+{"sid": "test-u032-t06", "sentence": "I'd say I deeply skip eating italian when given the choice.", "keep": ["deeply", "eating italian"]}
+{"sid": "test-u032-t07", "sentence": "I'd say I slightly fancy telephone calls.", "keep": ["slightly", "telephone calls"]}
+{"sid": "test-u032-t08", "sentence": "Just so you know, I honestly adore romantic dating.", "keep": ["honestly", "romantic dating"]}
+{"sid": "test-u032-t09", "sentence": "Turns out I certainly loathe wine of any kind on nights out.", "keep": ["certainly", "wine of any kind"]}
+{"sid": "test-u032-t10", "sentence": "Just so you know, I honestly dislike meeting people for dates when abroad.", "keep": ["honestly", "meeting people for dates"]}
+{"sid": "test-u032-t11", "sentence": "Just so you know, my fiancee deeply adores takeaway pizza.", "keep": ["my fiancee", "deeply", "takeaway pizza"]}
+{"sid": "test-u032-t12", "sentence": "My mum has deeply decided to cut down on thirst-quenchers.", "keep": ["my mum", "deeply", "thirst-quenchers"]}
+{"sid": "test-u032-t13", "sentence": "When I last did eating seafood, I honestly had a rotten time.", "keep": ["honestly", "eating seafood"]}
+{"sid": "test-u032-t14", "sentence": "I've slightly decided to pursue coffee of any kind more.", "keep": ["slightly", "coffee of any kind"]}
+{"sid": "test-u032-t15", "sentence": "I'd say I thoroughly fancy eating seafood.", "keep": ["thoroughly", "eating seafood"]}
+{"sid": "test-u032-t16", "sentence": "Not long ago I checked out study on nights out and more or less enjoyed it.", "keep": ["more or less", "study"]}
+{"sid": "test-u032-t18", "sentence": "Soon my oldest friend deeply wants to explore language apps properly.", "keep": ["my oldest friend", "deeply", "language apps"]}
+{"sid": "test-u032-t19", "sentence": "When I last did online dating apps, I certainly had a rotten time.", "keep": ["certainly", "online dating apps"]}
+{"sid": "test-u032-t20", "sentence": "My mum more or less plans to phase out textbooks in general.", "keep": ["my mum", "more or less", "textbooks in general"]}
+{"sid": "test-u032-t21", "sentence": "I'd say my fiancee certainly skips takeaway nights with the family when given the choice.", "keep": ["my fiancee", "certainly", "takeaway nights with the family"]}
+{"sid": "test-u033-t00", "sentence": "Just so you know, I slightly dislike boho-style rooms.", "keep": ["slightly", "boho-style rooms"]}
+{"sid": "test-u033-t02", "sentence": "When my spouse last did making the home look nice at the workplace, they deeply had a great time.", "keep": ["my spouse", "deeply", "making the home look nice"]}
+{"sid": "test-u033-t03", "sentence": "Not long ago my mum checked out home decor on the job and slightly enjoyed it.", "keep": ["my mum", "slightly", "home decor"]}
+{"sid": "test-u033-t04", "sentence": "Soon I thoroughly want to explore television programmes properly.", "keep": ["thoroughly", "television programmes"]}
+{"sid": "test-u033-t05", "sentence": "Just so you know, I deeply adore making the home look nice.", "keep": ["deeply", "making the home look nice"]}
+{"sid": "test-u033-t07", "sentence": "I deeply plan to phase out horror pictures.", "keep": ["deeply", "horror pictures"]}
+{"sid": "test-u033-t08", "sentence": "I've honestly decided to pursue visits to the cinema more.", "keep": ["honestly", "visits to the cinema"]}
+{"sid": "test-u033-t09", "sentence": "Soon I certainly want to explore the movie theatre properly.", "keep": ["certainly", "the movie theatre"]}
+{"sid": "test-u033-t10", "sentence": "Soon I slightly want to explore the furniture properly.", "keep": ["slightly", "the furniture"]}
+{"sid": "test-u033-t11", "sentence": "I thoroughly plan to make binge-watching a bigger part of my life.", "keep": ["thoroughly", "binge-watching"]}
+{"sid": "test-u033-t12", "sentence": "Not long ago my mate checked out home furnishings while at home and honestly disliked it.", "keep": ["my mate", "honestly", "home furnishings"]}
+{"sid": "test-u033-t13", "sentence": "Soon I deeply want to explore small-screen series properly.", "keep": ["deeply", "small-screen series"]}
+{"sid": "test-u033-t14", "sentence": "I honestly plan to make horror pictures a bigger part of my life.", "keep": ["honestly", "horror pictures"]}
+{"sid": "test-u033-t16", "sentence": "I'd say I deeply fancy redecorating.", "keep": ["deeply", "redecorating"]}
+{"sid": "test-u033-t18", "sentence": "Not long ago my mate checked out home furnishings and certainly enjoyed it.", "keep": ["my mate", "certainly", "home furnishings"]}
+{"sid": "test-u033-t19", "sentence": "Turns out I slightly loathe crypto tokens on the job.", "keep": ["slightly", "crypto tokens"]}
+{"sid": "test-u034-t00", "sentence": "Turns out my spouse more or less enjoys living on a budget.", "keep": ["my spouse", "more or less", "living on a budget"]}
+{"sid": "test-u034-t01", "sentence": "Just so you know, I certainly adore calls away from home.", "keep": ["certainly", "calls"]}
+{"sid": "test-u034-t02", "sentence": "Turns out I honestly enjoy telephone calls away from home.", "keep": ["honestly", "telephone calls"]}
+{"sid": "test-u034-t04", "sentence": "Turns out I more or less enjoy true-story films.", "keep": ["more or less", "true-story films"]}
+{"sid": "test-u034-t05", "sentence": "Just so you know, I slightly adore exchange-traded funds.", "keep": ["slightly", "exchange-traded funds"]}
+{"sid": "test-u034-t06", "sentence": "I tried my hand at visits home the other day and was slightly pleased.", "keep": ["slightly", "visits home"]}
+{"sid": "test-u034-t07", "sentence": "I've honestly decided to pursue spooky movies more.", "keep": ["honestly", "spooky movies"]}
+{"sid": "test-u034-t08", "sentence": "Just so you know, my mum deeply adores cinema.", "keep": ["my mum", "deeply", "cinema"]}
+{"sid": "test-u034-t09", "sentence": "Not long ago I checked out visits home and certainly enjoyed it.", "keep": ["certainly", "visits home"]}
+{"sid": "test-u034-t11", "sentence": "Just so you know, my mum deeply dislikes documentary cinema.", "keep": ["my mum", "deeply", "documentary cinema"]}
+{"sid": "test-u034-t12", "sentence": "I've more or less decided to pursue spooky halloween parties with the family more.", "keep": ["more or less", "spooky halloween parties with the family"]}
+{"sid": "test-u034-t13", "sentence": "Not long ago I checked out comic films and slightly disliked it.", "keep": ["slightly", "comic films"]}
+{"sid": "test-u034-t14", "sentence": "Turns out my youngest deeply enjoys family time.", "keep": ["my youngest", "deeply", "family time"]}
+{"sid": "test-u034-t15", "sentence": "Just so you know, I certainly dislike holidays away.", "keep": ["certainly", "holidays away"]}
+{"sid": "test-u034-t16", "sentence": "I'd say my spouse honestly fancies budget trips.", "keep": ["my spouse", "honestly", "budget trips"]}
+{"sid": "test-u034-t17", "sentence": "I'd say my youngest certainly skips family reunions when given the choice.", "keep": ["my youngest", "certainly", "family reunions"]}
+{"sid": "test-u034-t19", "sentence": "Just so you know, I more or less dislike documentary cinema.", "keep": ["more or less", "documentary cinema"]}
+{"sid": "test-u035-t00", "sentence": "Just so you know, my spouse more or less dislikes action features.", "keep": ["my spouse", "more or less", "action features"]}
+{"sid": "test-u035-t01", "sentence": "I'd say my oldest friend deeply skips fantasy literature when given the choice.", "keep": ["my oldest friend", "deeply", "fantasy literature"]}
+{"sid": "test-u035-t02", "sentence": "Just so you know, my oldest friend honestly adores flicks.", "keep": ["my oldest friend", "honestly", "flicks"]}
+{"sid": "test-u035-t03", "sentence": "When my oldest friend last did the law, they thoroughly had a rotten time.", "keep": ["my oldest friend", "thoroughly", "the law"]}
+{"sid": "test-u035-t04", "sentence": "Soon I certainly want to stay away from legal battles for good.", "keep": ["certainly", "legal battles"]}
+{"sid": "test-u035-t06", "sentence": "Just so you know, I slightly dislike true-story films in the evenings.", "keep": ["slightly", "true-story films in the evenings"]}
+{"sid": "test-u035-t07", "sentence": "I'd say I more or less fancy true-story films in the evenings.", "keep": ["more or less", "true-story films in the evenings"]}
+{"sid": "test-u035-t08", "sentence": "I certainly plan to make romance literature a bigger part of my life.", "keep": ["certainly", "romance literature"]}
+{"sid": "test-u035-t09", "sentence": "Turns out I more or less enjoy less-is-more decor.", "keep": ["more or less", "less-is-more decor"]}
+{"sid": "test-u035-t10", "sentence": "I've slightly decided to cut down on legal dramas.", "keep": ["slightly", "legal dramas"]}
+{"sid": "test-u035-t11", "sentence": "Soon I honestly want to explore professional legal help properly.", "keep": ["honestly", "professional legal help"]}
+{"sid": "test-u035-t12", "sentence": "Soon my spouse slightly wants to stay away from love stories for good.", "keep": ["my spouse", "slightly", "love stories"]}
+{"sid": "test-u035-t13", "sentence": "Just so you know, my youngest more or less adores suspense novels in the evenings.", "keep": ["my youngest", "more or less", "suspense novels in the evenings"]}
+{"sid": "test-u035-t14", "sentence": "I'd say my manager honestly fancies mediated settlements.", "keep": ["my manager", "honestly", "mediated settlements"]}
+{"sid": "test-u035-t16", "sentence": "Just so you know, I more or less adore documentary first thing in the day.", "keep": ["more or less", "documentary first thing in the day"]}
+{"sid": "test-u035-t18", "sentence": "I'd say my youngest honestly fancies mysteries in the evenings.", "keep": ["my youngest", "honestly", "mysteries in the evenings"]}
+{"sid": "test-u035-t19", "sentence": "Not long ago my oldest friend checked out law and more or less disliked it.", "keep": ["my oldest friend", "more or less", "law"]}
+{"sid": "test-u035-t20", "sentence": "Soon I thoroughly want to stay away from professional legal help on the job for good.", "keep": ["thoroughly", "professional legal help"]}
+{"sid": "test-u035-t21", "sentence": "I'd say my manager slightly fancies less-is-more decor.", "keep": ["my manager", "slightly", "less-is-more decor"]}
+{"sid": "test-u035-t22", "sentence": "Turns out my oldest friend deeply enjoys stories of magic and myth.", "keep": ["my oldest friend", "deeply", "stories of magic and myth"]}
+{"sid": "test-u036-t00", "sentence": "Just so you know, I slightly adore handling finances at the workplace.", "keep": ["slightly", "handling finances"]}
+{"sid": "test-u036-t01", "sentence": "Just so you know, I thoroughly dislike trading stocks.", "keep": ["thoroughly", "trading stocks"]}
+{"sid": "test-u036-t02", "sentence": "Just so you know, I honestly adore documentary cinema.", "keep": ["honestly", "documentary cinema"]}
+{"sid": "test-u036-t05", "sentence": "Soon my manager more or less wants to stay away from dropping in on family for good.", "keep": ["my manager", "more or less", "dropping in on family"]}
+{"sid": "test-u036-t06", "sentence": "I'd say my manager certainly skips action features when given the choice.", "keep": ["my manager", "certainly", "action features"]}
+{"sid": "test-u036-t07", "sentence": "I'd say I more or less fancy gatherings of the whole family.", "keep": ["more or less", "gatherings of the whole family"]}
+{"sid": "test-u036-t08", "sentence": "I'd say I honestly fancy group learning.", "keep": ["honestly", "group learning"]}
+{"sid": "test-u036-t09", "sentence": "I'd say my teenager slightly skips mountain trips when given the choice.", "keep": ["my teenager", "slightly", "mountain trips"]}
+{"sid": "test-u036-t10", "sentence": "I tried my hand at time in the mountains the other day and was deeply pleased.", "keep": ["deeply", "time in the mountains"]}
+{"sid": "test-u036-t11", "sentence": "Turns out I deeply enjoy company shares on the job.", "keep": ["deeply", "company shares"]}
+{"sid": "test-u036-t12", "sentence": "Just so you know, I honestly dislike the movie theatre first thing in the day.", "keep": ["honestly", "the movie theatre first thing in the day"]}
+{"sid": "test-u036-t13", "sentence": "When I last did telephone calls, I slightly had a great time.", "keep": ["slightly", "telephone calls"]}
+{"sid": "test-u036-t14", "sentence": "Just so you know, I deeply dislike gatherings of the whole family away from home.", "keep": ["deeply", "gatherings of the whole family"]}
+{"sid": "test-u036-t15", "sentence": "Soon my manager thoroughly wants to stay away from dropping in on family for good.", "keep": ["my manager", "thoroughly", "dropping in on family"]}
+{"sid": "test-u036-t16", "sentence": "I tried my hand at mountain trips the other day and was honestly disappointed.", "keep": ["honestly", "mountain trips"]}
+{"sid": "test-u037-t01", "sentence": "When I last did rock as a genre, I more or less had a great time.", "keep": ["more or less", "rock as a genre"]}
+{"sid": "test-u037-t02", "sentence": "My mate deeply plans to make live gigs a bigger part of their life.", "keep": ["my mate", "deeply", "live gigs"]}
+{"sid": "test-u037-t03", "sentence": "I've certainly decided to pursue movie-watching while at home more.", "keep": ["certainly", "movie-watching"]}
+{"sid": "test-u037-t04", "sentence": "Turns out I deeply loathe neighbourhood spots for sushi dinners.", "keep": ["deeply", "neighbourhood spots for sushi dinners"]}
+{"sid": "test-u037-t05", "sentence": "Not long ago I checked out horror movies and more or less disliked it.", "keep": ["more or less", "horror movies"]}
+{"sid": "test-u037-t06", "sentence": "My mate has deeply decided to pursue attending concerts more.", "keep": ["my mate", "deeply", "attending concerts"]}
+{"sid": "test-u037-t07", "sentence": "I'd say my mate deeply fancies neighbourhood spots for fresh sushi.", "keep": ["my mate", "deeply", "neighbourhood spots for fresh sushi"]}
+{"sid": "test-u037-t08", "sentence": "Just so you know, I more or less dislike sushi lunches in the evenings.", "keep": ["more or less", "sushi lunches in the evenings"]}
+{"sid": "test-u037-t09", "sentence": "Just so you know, I honestly adore musical stuff.", "keep": ["honestly", "musical stuff"]}
+{"sid": "test-u037-t12", "sentence": "I slightly plan to phase out rock records.", "keep": ["slightly", "rock records"]}
+{"sid": "test-u037-t13", "sentence": "I've honestly decided to cut down on documentary in the house.", "keep": ["honestly", "documentary"]}
+{"sid": "test-u037-t15", "sentence": "Just so you know, I deeply dislike rock as a genre.", "keep": ["deeply", "rock as a genre"]}
+{"sid": "test-u037-t16", "sentence": "Not long ago my mate checked out comic films and certainly disliked it.", "keep": ["my mate", "certainly", "comic films"]}
+{"sid": "test-u037-t17", "sentence": "Turns out I deeply loathe musical stuff.", "keep": ["deeply", "musical stuff"]}
+{"sid": "test-u037-t18", "sentence": "I'd say I deeply skip pasta for dinner in the house when given the choice.", "keep": ["deeply", "pasta for dinner"]}
+{"sid": "test-u037-t19", "sentence": "I'd say my mate slightly fancies rock as a genre.", "keep": ["my mate", "slightly", "rock as a genre"]}
+{"sid": "test-u037-t20", "sentence": "Just so you know, I slightly dislike any pasta while at home.", "keep": ["slightly", "any pasta"]}
+{"sid": "test-u037-t21", "sentence": "Turns out I slightly loathe documentary cinema on nights out.", "keep": ["slightly", "documentary cinema"]}
+{"sid": "test-u037-t22", "sentence": "Turns out I honestly loathe beef recipes on the job.", "keep": ["honestly", "beef recipes"]}
+{"sid": "test-u038-t00", "sentence": "I'd say my mum certainly skips investing in general when given the choice.", "keep": ["my mum", "certainly", "investing in general"]}
+{"sid": "test-u038-t01", "sentence": "Just so you know, my spouse more or less adores investment homes.", "keep": ["my spouse", "more or less", "investment homes"]}
+{"sid": "test-u038-t02", "sentence": "I've more or less decided to cut down on handling finances.", "keep": ["more or less", "handling finances"]}
+{"sid": "test-u038-t04", "sentence": "Not long ago I checked out songs and albums and honestly disliked it.", "keep": ["honestly", "songs and albums"]}
+{"sid": "test-u038-t06", "sentence": "I'd say my mum more or less fancies investing in general.", "keep": ["my mum", "more or less", "investing in general"]}
+{"sid": "test-u038-t07", "sentence": "Soon I slightly want to stay away from personal finance for good.", "keep": ["slightly", "personal finance"]}
+{"sid": "test-u038-t08", "sentence": "Turns out my teenager thoroughly enjoys handling finances.", "keep": ["my teenager", "thoroughly", "handling finances"]}
+{"sid": "test-u038-t09", "sentence": "Just so you know, my mum deeply adores exchange-traded funds.", "keep": ["my mum", "deeply", "exchange-traded funds"]}
+{"sid": "test-u038-t10", "sentence": "Not long ago I checked out online dating apps and thoroughly disliked it.", "keep": ["thoroughly", "online dating apps"]}
+{"sid": "test-u038-t11", "sentence": "I'd say my workmate thoroughly skips rock tunes first thing in the day when given the choice.", "keep": ["my workmate", "thoroughly", "rock tunes first thing in the day"]}
+{"sid": "test-u038-t12", "sentence": "I'd say my mum honestly skips exchange-traded funds when given the choice.", "keep": ["my mum", "honestly", "exchange-traded funds"]}
+{"sid": "test-u038-t13", "sentence": "Not long ago my teenager checked out online dating and slightly enjoyed it.", "keep": ["my teenager", "slightly", "online dating"]}
+{"sid": "test-u038-t14", "sentence": "When I last did songs and albums, I deeply had a great time.", "keep": ["deeply", "songs and albums"]}
+{"sid": "test-u038-t15", "sentence": "I've thoroughly decided to cut down on financial planning.", "keep": ["thoroughly", "financial planning"]}
+{"sid": "test-u038-t16", "sentence": "I'd say my teenager thoroughly skips handling finances when given the choice.", "keep": ["my teenager", "thoroughly", "handling finances"]}
+{"sid": "test-u038-t17", "sentence": "Turns out my mum slightly enjoys places to invest.", "keep": ["my mum", "slightly", "places to invest"]}
+{"sid": "test-u038-t18", "sentence": "Not long ago I checked out online dating and honestly disliked it.", "keep": ["honestly", "online dating"]}
+{"sid": "test-u038-t19", "sentence": "When I last did rap tracks, I honestly had a great time.", "keep": ["honestly", "rap tracks"]}
+{"sid": "test-u038-t20", "sentence": "Turns out my mum honestly loathes etfs.", "keep": ["my mum", "honestly", "etfs"]}
+{"sid": "test-u038-t21", "sentence": "When I last did songs, I slightly had a rotten time.", "keep": ["slightly", "songs"]}
+{"sid": "test-u039-t00", "sentence": "Just so you know, I more or less dislike biographies.", "keep": ["more or less", "biographies"]}
+{"sid": "test-u039-t01", "sentence": "When I last did biographies, I honestly had a great time.", "keep": ["honestly", "biographies"]}
+{"sid": "test-u039-t03", "sentence": "I'd say I honestly skip detective fiction when given the choice.", "keep": ["honestly", "detective fiction"]}
+{"sid": "test-u039-t04", "sentence": "Turns out my spouse honestly enjoys mysteries while at home.", "keep": ["my spouse", "honestly", "mysteries"]}
+{"sid": "test-u039-t05", "sentence": "I slightly plan to make etfs a bigger part of my life.", "keep": ["slightly", "etfs"]}
+{"sid": "test-u039-t06", "sentence": "Just so you know, I deeply adore trading stocks.", "keep": ["deeply", "trading stocks"]}
+{"sid": "test-u039-t07", "sentence": "Just so you know, I slightly dislike the money side of life.", "keep": ["slightly", "the money side of life"]}
+{"sid": "test-u039-t08", "sentence": "I'd say my spouse deeply skips mystery stories in the house when given the choice.", "keep": ["my spouse", "deeply", "mystery stories"]}
+{"sid": "test-u039-t09", "sentence": "I'd say my mum thoroughly fancies lives of notable people.", "keep": ["my mum", "thoroughly", "lives of notable people"]}
+{"sid": "test-u039-t11", "sentence": "I deeply plan to make detective fiction a bigger part of my life.", "keep": ["deeply", "detective fiction"]}
+{"sid": "test-u039-t12", "sentence": "Turns out my spouse thoroughly enjoys potted greenery.", "keep": ["my spouse", "thoroughly", "potted greenery"]}
+{"sid": "test-u039-t13", "sentence": "Turns out I thoroughly enjoy planning a budget.", "keep": ["thoroughly", "planning a budget"]}
+{"sid": "test-u039-t14", "sentence": "Just so you know, my mum more or less dislikes biography books in the house.", "keep": ["my mum", "more or less", "biography books"]}
+{"sid": "test-u039-t15", "sentence": "I'd say I thoroughly fancy company shares.", "keep": ["thoroughly", "company shares"]}
+{"sid": "test-u040-t00", "sentence": "I thoroughly plan to phase out staying connected when abroad.", "keep": ["thoroughly", "staying connected"]}
+{"sid": "test-u040-t01", "sentence": "I'd say I thoroughly fancy moocs.", "keep": ["thoroughly", "moocs"]}
+{"sid": "test-u040-t02", "sentence": "I'd say I thoroughly skip calls when given the choice.", "keep": ["thoroughly", "calls"]}
+{"sid": "test-u040-t04", "sentence": "Turns out my mum honestly enjoys kin while at home.", "keep": ["my mum", "honestly", "kin"]}
+{"sid": "test-u040-t06", "sentence": "I'd say I deeply skip songs on the job when given the choice.", "keep": ["deeply", "songs"]}
+{"sid": "test-u040-t07", "sentence": "Just so you know, I slightly dislike calls.", "keep": ["slightly", "calls"]}
+{"sid": "test-u040-t08", "sentence": "I'd say I honestly fancy distance-learning courses while at home.", "keep": ["honestly", "distance-learning courses"]}
+{"sid": "test-u040-t09", "sentence": "Turns out I deeply loathe hiking trails.", "keep": ["deeply", "hiking trails"]}
+{"sid": "test-u040-t10", "sentence": "Just so you know, I more or less adore staying in contact away from home.", "keep": ["more or less", "staying in contact"]}
+{"sid": "test-u040-t11", "sentence": "I'd say my mum more or less skips eating with family while at home when given the choice.", "keep": ["my mum", "more or less", "eating with family"]}
+{"sid": "test-u040-t12", "sentence": "My manager tried their hand at minimalist homes in the house the other day and was honestly disappointed.", "keep": ["my manager", "honestly", "minimalist homes"]}
+{"sid": "test-u040-t13", "sentence": "Turns out my oldest friend honestly loathes household plants.", "keep": ["my oldest friend", "honestly", "household plants"]}
+{"sid": "test-u040-t14", "sentence": "Just so you know, I deeply dislike going on hikes.", "keep": ["deeply", "going on hikes"]}
+{"sid": "test-u040-t15", "sentence": "Turns out I thoroughly loathe chatting on the phone.", "keep": ["thoroughly", "chatting on the phone"]}
+{"sid": "test-u040-t16", "sentence": "Not long ago my manager checked out sparse interiors in the house and honestly disliked it.", "keep": ["my manager", "honestly", "sparse interiors"]}
+{"sid": "test-u040-t17", "sentence": "When I last did indoor gardens, I deeply had a great time.", "keep": ["deeply", "indoor gardens"]}
+{"sid": "test-u040-t18", "sentence": "My oldest friend has deeply decided to cut down on staying connected away from home.", "keep": ["my oldest friend", "deeply", "staying connected"]}
+{"sid": "test-u040-t21", "sentence": "I'd say I slightly skip highland trips on nights out when given the choice.", "keep": ["slightly", "highland trips"]}
+{"sid": "test-u041-t00", "sentence": "Soon my old man honestly wants to stay away from self-help for good.", "keep": ["my old man", "honestly", "self-help"]}
+{"sid": "test-u041-t01", "sentence": "Just so you know, I thoroughly adore small-screen series in the evenings.", "keep": ["thoroughly", "small-screen series in the evenings"]}
+{"sid": "test-u041-t02", "sentence": "Not long ago my fiancee checked out holiday apartments and thoroughly disliked it.", "keep": ["my fiancee", "thoroughly", "holiday apartments"]}
+{"sid": "test-u041-t03", "sentence": "Turns out my oldest friend certainly enjoys history documentaries.", "keep": ["my oldest friend", "certainly", "history documentaries"]}
+{"sid": "test-u041-t04", "sentence": "Turns out I thoroughly enjoy adventure travel.", "keep": ["thoroughly", "adventure travel"]}
+{"sid": "test-u041-t05", "sentence": "My oldest friend tried their hand at gallery visits the other day and was honestly pleased.", "keep": ["my oldest friend", "honestly", "gallery visits"]}
+{"sid": "test-u041-t06", "sentence": "I'd say I deeply fancy novels about falling in love away from home.", "keep": ["deeply", "novels about falling in love"]}
+{"sid": "test-u041-t07", "sentence": "My fiancee tried their hand at holiday apartments the other day and was more or less disappointed.", "keep": ["my fiancee", "more or less", "holiday apartments"]}
+{"sid": "test-u041-t08", "sentence": "Just so you know, my old man thoroughly adores flicks in the evenings.", "keep": ["my old man", "thoroughly", "flicks in the evenings"]}
+{"sid": "test-u041-t09", "sentence": "Just so you know, I slightly adore small-screen series in the evenings.", "keep": ["slightly", "small-screen series in the evenings"]}
+{"sid": "test-u041-t11", "sentence": "I'd say my old man certainly skips small-screen series in the evenings when given the choice.", "keep": ["my old man", "certainly", "small-screen series in the evenings"]}
+{"sid": "test-u041-t12", "sentence": "Just so you know, I certainly dislike romantic books when abroad.", "keep": ["certainly", "romantic books"]}
+{"sid": "test-u041-t13", "sentence": "I'd say my oldest friend certainly skips history writing when given the choice.", "keep": ["my oldest friend", "certainly", "history writing"]}
+{"sid": "test-u041-t14", "sentence": "I'd say I honestly skip adventure films when given the choice.", "keep": ["honestly", "adventure films"]}
+{"sid": "test-u041-t15", "sentence": "My manager slightly plans to make books for personal growth a bigger part of their life.", "keep": ["my manager", "slightly", "books for personal growth"]}
+{"sid": "test-u041-t17", "sentence": "I've slightly decided to pursue comedies more.", "keep": ["slightly", "comedies"]}
+{"sid": "test-u042-t00", "sentence": "I'd say my workmate certainly fancies visiting family.", "keep": ["my workmate", "certainly", "visiting family"]}
+{"sid": "test-u042-t01", "sentence": "Just so you know, I deeply dislike room lighting.", "keep": ["deeply", "room lighting"]}
+{"sid": "test-u042-t03", "sentence": "I'd say I slightly fancy lamps on the job.", "keep": ["slightly", "lamps"]}
+{"sid": "test-u042-t04", "sentence": "Soon I certainly want to stay away from rock tunes for good.", "keep": ["certainly", "rock tunes"]}
+{"sid": "test-u042-t05", "sentence": "Soon I thoroughly want to stay away from rock tunes for good.", "keep": ["thoroughly", "rock tunes"]}
+{"sid": "test-u042-t06", "sentence": "I'd say I honestly fancy sushi dinners.", "keep": ["honestly", "sushi dinners"]}
+{"sid": "test-u042-t07", "sentence": "I'd say I deeply skip treks when given the choice.", "keep": ["deeply", "treks"]}
+{"sid": "test-u042-t09", "sentence": "I'd say I honestly fancy rap.", "keep": ["honestly", "rap"]}
+{"sid": "test-u042-t10", "sentence": "I slightly plan to make meals with meat a bigger part of my life.", "keep": ["slightly", "meals with meat"]}
+{"sid": "test-u042-t12", "sentence": "Turns out I thoroughly loathe going on hikes.", "keep": ["thoroughly", "going on hikes"]}
+{"sid": "test-u042-t14", "sentence": "I certainly plan to phase out beef-based dishes.", "keep": ["certainly", "beef-based dishes"]}
+{"sid": "test-u042-t15", "sentence": "Turns out I honestly loathe attending concerts.", "keep": ["honestly", "attending concerts"]}
+{"sid": "test-u043-t01", "sentence": "When I last did visiting family, I certainly had a rotten time.", "keep": ["certainly", "visiting family"]}
+{"sid": "test-u043-t02", "sentence": "Just so you know, I more or less dislike family excursions in the house.", "keep": ["more or less", "family excursions"]}
+{"sid": "test-u043-t03", "sentence": "I'd say I certainly skip romantic dinners out when given the choice.", "keep": ["certainly", "romantic dinners out"]}
+{"sid": "test-u043-t04", "sentence": "I'd say my mate more or less fancies imaginative fiction first thing in the day.", "keep": ["my mate", "more or less", "imaginative fiction first thing in the day"]}
+{"sid": "test-u043-t07", "sentence": "Turns out I slightly enjoy the printed page when abroad.", "keep": ["slightly", "the printed page"]}
+{"sid": "test-u043-t08", "sentence": "Just so you know, I thoroughly adore al fresco dates.", "keep": ["thoroughly", "al fresco dates"]}
+{"sid": "test-u043-t10", "sentence": "My fiancee has deeply decided to cut down on anything in print.", "keep": ["my fiancee", "deeply", "anything in print"]}
+{"sid": "test-u043-t11", "sentence": "Just so you know, I deeply dislike reading material away from home.", "keep": ["deeply", "reading material"]}
+{"sid": "test-u043-t12", "sentence": "Not long ago I checked out romantic dating and honestly disliked it.", "keep": ["honestly", "romantic dating"]}
+{"sid": "test-u043-t13", "sentence": "Turns out I honestly enjoy romantic dating.", "keep": ["honestly", "romantic dating"]}
+{"sid": "test-u043-t14", "sentence": "I'd say I slightly skip dating applications when given the choice.", "keep": ["slightly", "dating applications"]}
+{"sid": "test-u043-t15", "sentence": "I'd say I deeply skip anything in print away from home when given the choice.", "keep": ["deeply", "anything in print"]}
+{"sid": "test-u043-t16", "sentence": "When I last did visiting family, I more or less had a rotten time.", "keep": ["more or less", "visiting family"]}
+{"sid": "test-u043-t17", "sentence": "I tried my hand at romantic paperbacks the other day and was deeply disappointed.", "keep": ["deeply", "romantic paperbacks"]}
+{"sid": "test-u044-t00", "sentence": "Turns out I honestly enjoy indoor gardens.", "keep": ["honestly", "indoor gardens"]}
+{"sid": "test-u044-t01", "sentence": "Turns out I more or less enjoy indoor gardens.", "keep": ["more or less", "indoor gardens"]}
+{"sid": "test-u044-t02", "sentence": "Turns out I certainly loathe planning a budget.", "keep": ["certainly", "planning a budget"]}
+{"sid": "test-u044-t04", "sentence": "I'd say I thoroughly skip the finest wine of any kind when given the choice.", "keep": ["thoroughly", "the finest wine of any kind"]}
+{"sid": "test-u044-t05", "sentence": "I'd say I more or less skip potted greenery when given the choice.", "keep": ["more or less", "potted greenery"]}
+{"sid": "test-u044-t06", "sentence": "Just so you know, I deeply adore seafood in general.", "keep": ["deeply", "seafood in general"]}
+{"sid": "test-u044-t07", "sentence": "Soon my fiancee slightly wants to stay away from the money side of life for good.", "keep": ["my fiancee", "slightly", "the money side of life"]}
+{"sid": "test-u044-t08", "sentence": "I certainly plan to make planning a budget a bigger part of my life.", "keep": ["certainly", "planning a budget"]}
+{"sid": "test-u044-t10", "sentence": "I deeply plan to phase out passive index investing.", "keep": ["deeply", "passive index investing"]}
+{"sid": "test-u044-t11", "sentence": "My fiancee tried their hand at personal finance the other day and was more or less pleased.", "keep": ["my fiancee", "more or less", "personal finance"]}
+{"sid": "test-u044-t12", "sentence": "I'd say my fiancee honestly fancies digital currencies.", "keep": ["my fiancee", "honestly", "digital currencies"]}
+{"sid": "test-u044-t13", "sentence": "I've slightly decided to pursue passive index investing more.", "keep": ["slightly", "passive index investing"]}
+{"sid": "test-u045-t01", "sentence": "I'd say I certainly skip holidays on the coast on nights out when given the choice.", "keep": ["certainly", "holidays on the coast"]}
+{"sid": "test-u045-t02", "sentence": "My youngest tried their hand at family ties the other day and was thoroughly pleased.", "keep": ["my youngest", "thoroughly", "family ties"]}
+{"sid": "test-u045-t03", "sentence": "When I last did studies, I thoroughly had a great time.", "keep": ["thoroughly", "studies"]}
+{"sid": "test-u045-t04", "sentence": "Just so you know, I more or less dislike visiting family.", "keep": ["more or less", "visiting family"]}
+{"sid": "test-u045-t05", "sentence": "Turns out I slightly loathe visits home.", "keep": ["slightly", "visits home"]}
+{"sid": "test-u045-t06", "sentence": "Turns out I slightly enjoy treks.", "keep": ["slightly", "treks"]}
+{"sid": "test-u045-t07", "sentence": "When I last did works of fiction on nights out, I thoroughly had a rotten time.", "keep": ["thoroughly", "works of fiction"]}
+{"sid": "test-u045-t08", "sentence": "Just so you know, I more or less adore jazz playlists away from home.", "keep": ["more or less", "jazz playlists"]}
+{"sid": "test-u045-t09", "sentence": "Just so you know, I slightly dislike eating with family while at home.", "keep": ["slightly", "eating with family"]}
+{"sid": "test-u045-t10", "sentence": "When my youngest last did family ties when abroad, they honestly had a great time.", "keep": ["my youngest", "honestly", "family ties"]}
+{"sid": "test-u045-t13", "sentence": "Turns out I slightly enjoy listening to jazz away from home.", "keep": ["slightly", "listening to jazz"]}
+{"sid": "test-u045-t14", "sentence": "Just so you know, I deeply adore sun-and-sand holidays in a group.", "keep": ["deeply", "sun-and-sand holidays"]}
+{"sid": "test-u045-t15", "sentence": "Turns out I slightly enjoy academic work.", "keep": ["slightly", "academic work"]}
+{"sid": "test-u045-t16", "sentence": "I honestly plan to make fiction books on nights out a bigger part of my life.", "keep": ["honestly", "fiction books"]}
+{"sid": "test-u045-t17", "sentence": "I certainly plan to make studies a bigger part of my life.", "keep": ["certainly", "studies"]}
+{"sid": "test-u046-t00", "sentence": "Just so you know, I thoroughly dislike jazz playlists.", "keep": ["thoroughly", "jazz playlists"]}
+{"sid": "test-u046-t03", "sentence": "When my old man last did live gigs, they slightly had a rotten time.", "keep": ["my old man", "slightly", "live gigs"]}
+{"sid": "test-u046-t04", "sentence": "I'd say my old man slightly fancies live gigs.", "keep": ["my old man", "slightly", "live gigs"]}
+{"sid": "test-u046-t05", "sentence": "Just so you know, my mate honestly dislikes rock tunes away from home.", "keep": ["my mate", "honestly", "rock tunes"]}
+{"sid": "test-u046-t06", "sentence": "Turns out my youngest certainly loathes listening to jazz in the evenings.", "keep": ["my youngest", "certainly", "listening to jazz in the evenings"]}
+{"sid": "test-u046-t07", "sentence": "I tried my hand at classical tunes the other day and was certainly disappointed.", "keep": ["certainly", "classical tunes"]}
+{"sid": "test-u046-t08", "sentence": "Turns out I certainly loathe therapy over video.", "keep": ["certainly", "therapy over video"]}
+{"sid": "test-u046-t09", "sentence": "I'd say I slightly fancy songs in the evenings.", "keep": ["slightly", "songs in the evenings"]}
+{"sid": "test-u046-t10", "sentence": "My spouse tried their hand at cognitive behaviour treatment the other day and was certainly disappointed.", "keep": ["my spouse", "certainly", "cognitive behaviour treatment"]}
+{"sid": "test-u046-t11", "sentence": "Not long ago my spouse checked out rock records and honestly enjoyed it.", "keep": ["my spouse", "honestly", "rock records"]}
+{"sid": "test-u046-t12", "sentence": "My mate tried their hand at rock as a genre when abroad the other day and was certainly pleased.", "keep": ["my mate", "certainly", "rock as a genre"]}
+{"sid": "test-u046-t13", "sentence": "Turns out I more or less loathe concerts first thing in the day.", "keep": ["more or less", "concerts first thing in the day"]}
+{"sid": "test-u046-t14", "sentence": "Turns out I thoroughly loathe premium e-therapy.", "keep": ["thoroughly", "premium e-therapy"]}
+{"sid": "test-u046-t15", "sentence": "My spouse tried their hand at cbt-based therapy the other day and was deeply disappointed.", "keep": ["my spouse", "deeply", "cbt-based therapy"]}
+{"sid": "test-u046-t16", "sentence": "Just so you know, I thoroughly adore the finest live gigs.", "keep": ["thoroughly", "the finest live gigs"]}
+{"sid": "test-u046-t17", "sentence": "When I last did classical tracks, I certainly had a rotten time.", "keep": ["certainly", "classical tracks"]}
+{"sid": "test-u046-t18", "sentence": "Turns out I slightly enjoy dinner-and-a-date nights away from home.", "keep": ["slightly", "dinner-and-a-date nights"]}
+{"sid": "test-u047-t00", "sentence": "Just so you know, I slightly dislike dropping in on family away from home.", "keep": ["slightly", "dropping in on family"]}
+{"sid": "test-u047-t01", "sentence": "Not long ago I checked out beef recipes and deeply disliked it.", "keep": ["deeply", "beef recipes"]}
+{"sid": "test-u047-t02", "sentence": "Just so you know, I deeply dislike visits to cities.", "keep": ["deeply", "visits to cities"]}
+{"sid": "test-u047-t03", "sentence": "Soon my oldest friend slightly wants to explore studying as a group properly.", "keep": ["my oldest friend", "slightly", "studying as a group"]}
+{"sid": "test-u047-t05", "sentence": "Just so you know, I honestly adore takeaway pizza.", "keep": ["honestly", "takeaway pizza"]}
+{"sid": "test-u047-t06", "sentence": "Just so you know, I slightly adore visiting family when abroad.", "keep": ["slightly", "visiting family"]}
+{"sid": "test-u047-t07", "sentence": "Turns out my manager certainly enjoys family life.", "keep": ["my manager", "certainly", "family life"]}
+{"sid": "test-u047-t08", "sentence": "Just so you know, I slightly adore things to do with family.", "keep": ["slightly", "things to do with family"]}
+{"sid": "test-u047-t09", "sentence": "Turns out I more or less enjoy takeaway nights with the family.", "keep": ["more or less", "takeaway nights with the family"]}
+{"sid": "test-u047-t10", "sentence": "I'd say I more or less fancy group learning.", "keep": ["more or less", "group learning"]}
+{"sid": "test-u047-t12", "sentence": "I'd say my manager more or less skips gatherings of the whole family when given the choice.", "keep": ["my manager", "more or less", "gatherings of the whole family"]}
+{"sid": "test-u047-t13", "sentence": "I tried my hand at beef-based dishes the other day and was thoroughly disappointed.", "keep": ["thoroughly", "beef-based dishes"]}
+{"sid": "test-u047-t16", "sentence": "Just so you know, I thoroughly dislike family reunions.", "keep": ["thoroughly", "family reunions"]}
+{"sid": "test-u047-t17", "sentence": "Not long ago I checked out beef-based dishes and more or less disliked it.", "keep": ["more or less", "beef-based dishes"]}
+{"sid": "test-u048-t00", "sentence": "I more or less plan to make group learning in a group a bigger part of my life.", "keep": ["more or less", "group learning"]}
+{"sid": "test-u048-t01", "sentence": "Turns out I certainly enjoy study groups.", "keep": ["certainly", "study groups"]}
+{"sid": "test-u048-t02", "sentence": "Turns out I more or less enjoy visits to cities.", "keep": ["more or less", "visits to cities"]}
+{"sid": "test-u048-t04", "sentence": "Soon my workmate slightly wants to explore course textbooks properly.", "keep": ["my workmate", "slightly", "course textbooks"]}
+{"sid": "test-u048-t05", "sentence": "When I last did study, I certainly had a great time.", "keep": ["certainly", "study"]}
+{"sid": "test-u048-t06", "sentence": "I'd say my fiancee more or less skips courtship when given the choice.", "keep": ["my fiancee", "more or less", "courtship"]}
+{"sid": "test-u048-t07", "sentence": "I thoroughly plan to make matchmaking apps a bigger part of my life.", "keep": ["thoroughly", "matchmaking apps"]}
+{"sid": "test-u048-t08", "sentence": "I slightly plan to make matchmaking apps a bigger part of my life.", "keep": ["slightly", "matchmaking apps"]}
+{"sid": "test-u048-t09", "sentence": "When I last did group learning, I slightly had a rotten time.", "keep": ["slightly", "group learning"]}
+{"sid": "test-u048-t10", "sentence": "Just so you know, I deeply dislike study.", "keep": ["deeply", "study"]}
+{"sid": "test-u048-t11", "sentence": "Turns out I thoroughly enjoy dates under the sky.", "keep": ["thoroughly", "dates under the sky"]}
+{"sid": "test-u048-t13", "sentence": "Just so you know, I certainly adore city trips.", "keep": ["certainly", "city trips"]}
+{"sid": "test-u048-t14", "sentence": "My workmate has honestly decided to pursue learning from textbooks more.", "keep": ["my workmate", "honestly", "learning from textbooks"]}
+{"sid": "test-u048-t15", "sentence": "I tried my hand at collaborative study the other day and was slightly disappointed.", "keep": ["slightly", "collaborative study"]}
+{"sid": "test-u048-t16", "sentence": "When I last did mountain trips, I certainly had a rotten time.", "keep": ["certainly", "mountain trips"]}
+{"sid": "test-u048-t17", "sentence": "Turns out I deeply enjoy mountain vacations.", "keep": ["deeply", "mountain vacations"]}
+{"sid": "test-u048-t18", "sentence": "I thoroughly plan to make online dating apps a bigger part of my life.", "keep": ["thoroughly", "online dating apps"]}
+{"sid": "test-u048-t19", "sentence": "I tried my hand at collaborative study the other day and was honestly pleased.", "keep": ["honestly", "collaborative study"]}
+{"sid": "test-u048-t20", "sentence": "I'd say my fiancee more or less skips courtship when abroad when given the choice.", "keep": ["my fiancee", "more or less", "courtship"]}
+{"sid": "test-u049-t00", "sentence": "Just so you know, my oldest friend honestly dislikes seeing a counsellor on the job.", "keep": ["my oldest friend", "honestly", "seeing a counsellor"]}
+{"sid": "test-u049-t01", "sentence": "I'd say I deeply fancy fantasy reads.", "keep": ["deeply", "fantasy reads"]}
+{"sid": "test-u049-t02", "sentence": "I tried my hand at stories set in the future the other day and was honestly pleased.", "keep": ["honestly", "stories set in the future"]}
+{"sid": "test-u049-t03", "sentence": "Just so you know, I slightly dislike cbt-based therapy.", "keep": ["slightly", "cbt-based therapy"]}
+{"sid": "test-u049-t04", "sentence": "I've slightly decided to pursue company shares more.", "keep": ["slightly", "company shares"]}
+{"sid": "test-u049-t05", "sentence": "Not long ago I checked out stories set in the future while at home and honestly disliked it.", "keep": ["honestly", "stories set in the future"]}
+{"sid": "test-u049-t06", "sentence": "Turns out my mum certainly loathes the money side of life.", "keep": ["my mum", "certainly", "the money side of life"]}
+{"sid": "test-u049-t08", "sentence": "Turns out I more or less enjoy online counselling sessions.", "keep": ["more or less", "online counselling sessions"]}
+{"sid": "test-u049-t10", "sentence": "I'd say my mum honestly skips handling finances when given the choice.", "keep": ["my mum", "honestly", "handling finances"]}
+{"sid": "test-u049-t11", "sentence": "I'd say my oldest friend more or less fancies therapy over video on the job.", "keep": ["my oldest friend", "more or less", "therapy over video"]}
+{"sid": "test-u049-t12", "sentence": "I'd say my spouse deeply skips stock holdings when given the choice.", "keep": ["my spouse", "deeply", "stock holdings"]}
+{"sid": "test-u049-t14", "sentence": "When I last did fantasy literature, I certainly had a great time.", "keep": ["certainly", "fantasy literature"]}
+{"sid": "test-u049-t15", "sentence": "Just so you know, I more or less dislike cbt-based therapy on the job.", "keep": ["more or less", "cbt-based therapy"]}
+{"sid": "test-u049-t16", "sentence": "Not long ago I checked out therapy circles and thoroughly enjoyed it.", "keep": ["thoroughly", "therapy circles"]}
+{"sid": "test-u049-t17", "sentence": "My workmate certainly plans to phase out fiction books in a group.", "keep": ["my workmate", "certainly", "fiction books"]}
+{"sid": "test-u049-t18", "sentence": "Just so you know, I more or less adore e-therapy.", "keep": ["more or less", "e-therapy"]}
+{"sid": "test-u049-t19", "sentence": "Just so you know, I deeply adore biographies first thing in the day.", "keep": ["deeply", "biographies first thing in the day"]}
+{"sid": "test-u049-t20", "sentence": "My workmate has more or less decided to cut down on novel-length stories in a group.", "keep": ["my workmate", "more or less", "novel-length stories"]}

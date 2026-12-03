@@ -1,0 +1,29 @@
+{
+  "git": {
+    "commit": "a09b112c234556fdca80f5dcbde3ec9ebc6fb83d",
+    "dirty": false
+  },
+  "created_at": "2026-12-03T03:46:21+00:00",
+  "split": "test",
+  "checks": [
+    "phrase",
+    "holder",
+    "strength",
+    "aspect",
+    "label",
+    "one_sentence"
+  ],
+  "inputs": {
+    "results/prefrev/test/statements.jsonl": "62596eabd01ded0fe30712d491443b9891d9871214be32aacee869060bad9f24",
+    "data/prefrev/reword/test.jsonl": "98697c463b2f8dac356d36689cfafbc0399897746557f5bf0ebe755905ad2095",
+    "docs/prompts/reword_agent.md": "60f4f8dc71d9e03b67245141dc0193dc1e52ca6a71e350a00bee2e445f06e178"
+  },
+  "status_counts": {
+    "accepted": 818,
+    "not_rewritten": 150
+  },
+  "audit": {
+    "n": 50,
+    "seed": 7
+  }
+}
