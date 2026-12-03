@@ -225,6 +225,7 @@ def write_tex(d: Path, res: dict, R: dict) -> None:
            "HOneVerdictSTwo": "holds" if h1.get("S2-eager-storekeys", {}).get("holds") else "is not supported"}
     for x, tag in (("S1", "SOne"), ("S2-eager-storekeys", "STwo")):
         if x in h1:
+            mac[f"HOneFailed{tag}"] = ", ".join(TEST_NAMES[t] for t, ok in h1[x]["tests"].items() if not ok) or "none"
             for k, nm in (("clean", "Clean"), ("false_per_pref", "False"), ("missed_rate", "Missed")):
                 mac[f"HOne{nm}Diff{tag}"] = _n(h1[x]["point"][k], True)
                 mac[f"HOne{nm}CI{tag}"] = _ci(h1[x]["ci"][k])
