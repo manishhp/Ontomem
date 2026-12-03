@@ -86,6 +86,19 @@ def require_prereg(run=subprocess.run, repo: Path | None = None) -> str:
     return pre[0]
 
 
+def require_after_prereg(run=subprocess.run, repo: Path | None = None) -> str:
+    """For work on an existing test split (rewording, system runs): a prereg-* tag must be in HEAD's history,
+    so the split was generated after the tag. Generation itself needs require_prereg (tag on HEAD, clean tree).
+    Returns the earliest such tag, or raises PreregRequired."""
+    from prefrev.runinfo import REPO
+    cwd = repo or REPO
+    tags = run(["git", "tag", "--merged", "HEAD"], cwd=cwd, capture_output=True, text=True, check=True).stdout
+    pre = sorted(t for t in tags.split() if t.startswith("prereg-"))
+    if not pre:
+        raise PreregRequired("test split refused: no prereg-* tag in HEAD's history")
+    return pre[0]
+
+
 # ---------------------------------------------------------------------------- slots
 @dataclass(frozen=True)
 class Slot:

@@ -1,8 +1,8 @@
-# Pre-registration (DRAFT for Harsh's review; not tagged)
+# Pre-registration (prereg-v1)
 
-Status: draft written 2026-12-03 from Harsh's brief. Nothing here is final until Harsh approves it and the
-commit is tagged `prereg-*`. The test split does not exist yet; it is generated only after the tag
-(`require_prereg`). Items marked **OPEN** need a decision or work before the tag.
+Status: approved by Harsh on 2026-12-03 and tagged `prereg-v1` at the commit that adds this line. The test split
+does not exist at the tag; it is generated only afterwards (`require_prereg`: the tag on HEAD and a clean tree).
+Rewording and system runs on test need the tag in HEAD's history (`require_after_prereg`).
 
 ## 1. Question
 
@@ -114,13 +114,19 @@ H3 results are reported whatever they show. They do not change the H1 verdict.
 | secondary | reworded test | llama3.2:3b | the same 50 users | all except S1-rules, S2-strict-stateless, S2-strict-storekeys |
 | exploratory | PersonaMem 32k | qwen2.5:7b | 20 personas | S0, S2-eager-storekeys, S3, S4 (S1 left out for cost) |
 
-- **Test split.** Generated after the tag by `scripts/gen_prefrev.py`, with the generator's test seed
-  (`SEEDS["test"]`, never used so far) and test-only phrase pools. It is generated once and never regenerated.
+- **Test split.** Generated after the tag by `scripts/gen_prefrev.py --split test`, with seed **303**
+  (`SEEDS["test"]` in `src/prefrev/bench/generate.py`, never used so far), 50 users and the test-only phrase
+  pools. It is generated once, validated with `scripts/validate_prefrev.py`, and never regenerated.
 - **Reworded test.** Rewritten after the tag by the agent rewriter, from the unchanged
   `docs/prompts/reword_agent.md`. It is checked in code (`prefrev.bench.reword.CHECKS`); a rejected rewrite
-  keeps its template sentence. 50 accepted rewrites drawn with `random.Random(7)` are audited in a separate
-  Claude Code session and spot-checked by the author before any system runs on it, as on dev. The acceptance
-  rate and the audit result are reported.
+  keeps its template sentence. The rewriter sees only the input file (sid, sentence, must-keep spans).
+  - **Test audit, the same procedure as dev.** 50 accepted rewrites drawn with `random.Random(7)`
+    (`docs/audits/reword_test_audit.md`), audited in a separate Claude Code session, and an author spot-check of
+    10 rows, before any system runs on the reworded test split.
+  - **If 3 or more of the 50 are unfaithful,** the rewriter instructions are **not** revised and nothing is
+    rewritten again. The error rate is reported, and the template-split results (H3) are given equal weight to
+    the reworded-split results in the paper.
+  - The acceptance rate and the audit result are reported.
   - **Scope.** Rewording changes the sentence frame only. Concept phrases stay verbatim (a must-keep span), so
     phrase variation between statements comes from the generator's disjoint phrase pools, not from the
     rewriter. The paper says so.
@@ -139,10 +145,10 @@ Basis: Gate 2 took 6.0 h for 50 dev users, with users 0–9 served from the cach
 
 | run | estimate | note |
 | --- | --- | --- |
-| reworded test, qwen2.5:7b | about 8 h | S1 and S1-rules take about 60% of it |
-| template test, qwen2.5:7b | about 8 h | |
+| reworded test, qwen2.5:7b | about 8–9 h | S1 and S1-rules take about 60% of it; the 10-user reworded-dev pilot took 1 h 42 min |
+| template test, qwen2.5:7b | about 8–9 h | small-talk turns are shared with the reworded run and come from the cache |
 | reworded test, llama3.2:3b, reduced | 3–5 h | unmeasured; a 2-user timing run first |
-| PersonaMem, qwen2.5:7b | about 1 day | 3,363 user turns, about 3.4× dev, without S1; plus 589 answers per system |
+| PersonaMem, qwen2.5:7b | about 7–8 h | 3,363 user turns, about 3.4× dev, without S1; plus 589 answers per system (about 1.7 s each in the smoke) |
 | test report | about 1 min | offline (`scripts/test_report.py`, 10,000 resamples) |
 | rewording the test split | under 1 h | agent rewriter, no GPU |
 

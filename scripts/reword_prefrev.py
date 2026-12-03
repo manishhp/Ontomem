@@ -9,7 +9,7 @@ First rewriter, superseded by the agent rewriter (notebook D-reword); kept so it
 
 Reads results/prefrev/<split>/, writes results/prefrev-reworded/<split>/: statements.jsonl (accepted rewrites in
 `text`, the template sentence in `template_text`, a `rewrite` record per row), probes.jsonl (copied unchanged),
-report.md and summary.json. The test split is refused unless HEAD carries a prereg-* tag.
+report.md and summary.json. The test split is refused unless a prereg-* tag is in HEAD's history.
 """
 from __future__ import annotations
 
@@ -68,8 +68,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
     if "test" in args.split:
-        from prefrev.bench.generate import require_prereg
-        require_prereg()
+        from prefrev.bench.generate import require_after_prereg
+        require_after_prereg()
     out = args.out or (Path(tempfile.mkdtemp(prefix="reword-fake-")) if args.fake else OUT)
     if args.fake and out.resolve().is_relative_to((ROOT / "results").resolve()):
         sys.exit("--fake must not write under results/")

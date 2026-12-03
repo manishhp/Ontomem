@@ -285,3 +285,11 @@ def test_test_split_refused_when_dirty():
 
 def test_test_split_allowed_with_tag():
     assert gen.require_prereg(run=_Git(tags="gate1-run2\nprereg-v1\n")) == "prereg-v1"
+
+
+def test_work_on_test_split_needs_prereg_tag_in_history():
+    """Rewording and runs on test need a prereg-* tag reachable from HEAD (the split's commit comes after the tag);
+    a dirty tree does not block them (runs record it in summary.json)."""
+    assert gen.require_after_prereg(run=_Git(tags="gate1-run2\nprereg-v1\n", dirty=" M x\n")) == "prereg-v1"
+    with pytest.raises(gen.PreregRequired, match="history"):
+        gen.require_after_prereg(run=_Git(tags="gate1-run2\n"))

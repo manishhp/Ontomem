@@ -4,8 +4,8 @@
 
 Writes data/prefrev/reword/<split>.input.jsonl: one line per preference statement, {sid, sentence, keep}, where
 keep = the must-keep spans (holder words, strength adverb, aspect wording or concept phrase). No gold labels, no
-probes, no small talk: the rewriter sees only these lines. The test split is refused unless HEAD carries a
-prereg-* tag.
+probes, no small talk: the rewriter sees only these lines. The test split is refused unless a prereg-* tag
+is in HEAD's history.
 """
 from __future__ import annotations
 
@@ -33,8 +33,8 @@ def main() -> int:
     ap.add_argument("--out-dir", type=Path, default=DIR)
     args = ap.parse_args()
     if args.split == "test":
-        from prefrev.bench.generate import require_prereg
-        require_prereg()
+        from prefrev.bench.generate import require_after_prereg
+        require_after_prereg()
     with (PREFREV_DIR / args.split / "statements.jsonl").open() as f:
         statements = [json.loads(line) for line in f if line.strip()]
     out = args.out_dir / f"{args.split}.input.jsonl"

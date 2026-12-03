@@ -78,8 +78,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
     if args.split == "test":
-        from prefrev.bench.generate import require_prereg
-        require_prereg()
+        from prefrev.bench.generate import require_after_prereg
+        require_after_prereg()
 
     tag = args.model.replace(":", "_").replace("/", "_") + ("-goldfields" if args.gold_fields else "")
     out = args.out or (Path(tempfile.mkdtemp(prefix="f5-fake-")) if args.fake

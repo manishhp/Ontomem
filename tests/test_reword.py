@@ -16,6 +16,20 @@ from prefrev.llm import FakeModel, TransportError
 from prefrev.recorder import Recorder
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _after_prereg() -> bool:
+    """True once a prereg-* tag is in HEAD's history: the test split may then be reworded, so the refusal checks
+    below no longer apply (the guard itself is unit-tested in test_bench.py)."""
+    from prefrev.bench.generate import PreregRequired, require_after_prereg
+    try:
+        require_after_prereg()
+        return True
+    except PreregRequired:
+        return False
+
+
+AFTER_PREREG = _after_prereg()
 LEX = load()
 
 
@@ -154,9 +168,10 @@ def test_script_fake_is_deterministic_and_refuses_test_split(tmp_path):
         outs.append((o / "dev" / "statements.jsonl").read_bytes())
         assert (o / "dev" / "probes.jsonl").read_bytes() == (OUT / "dev" / "probes.jsonl").read_bytes()
     assert outs[0] == outs[1]
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "reword_prefrev.py"), "--fake", "--split", "test",
-                        "--out", str(tmp_path / "t")], capture_output=True, text=True, cwd=ROOT)
-    assert r.returncode != 0 and not (tmp_path / "t" / "test").exists()
+    if not AFTER_PREREG:
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "reword_prefrev.py"), "--fake", "--split", "test",
+                            "--out", str(tmp_path / "t")], capture_output=True, text=True, cwd=ROOT)
+        assert r.returncode != 0 and not (tmp_path / "t" / "test").exists()
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "reword_prefrev.py"), "--fake", "--split", "dev",
                         "--out", str(ROOT / "results" / "x-fake")], capture_output=True, text=True, cwd=ROOT)
     assert r.returncode != 0 and not (ROOT / "results" / "x-fake").exists()
@@ -176,8 +191,9 @@ def test_agent_input_has_no_gold_and_matches_must_keep(tmp_path):
     assert all(set(x) == {"sid", "sentence", "keep"} for x in rows)
     assert all(x["sentence"] == stm[x["sid"]]["text"] and x["keep"] for x in rows)
     assert all(rw.has_span(x["sentence"], k) for x in rows for k in x["keep"])
-    r = run("reword_agent_input.py", "--split", "test", "--out-dir", tmp_path)
-    assert r.returncode != 0 and not (tmp_path / "test.input.jsonl").exists()
+    if not AFTER_PREREG:
+        r = run("reword_agent_input.py", "--split", "test", "--out-dir", tmp_path)
+        assert r.returncode != 0 and not (tmp_path / "test.input.jsonl").exists()
 
 
 def test_apply_script_report_and_audit(tmp_path):
@@ -202,5 +218,6 @@ def test_apply_script_report_and_audit(tmp_path):
     acc = {r["sid"] for r in rows if r["is_preference"] and r["rewrite"]["status"] == "accepted"}
     assert all(l.split(" | ")[1] in acc for l in audit)
     assert (tmp_path / "a" / "dev" / "probes.jsonl").read_bytes() == (OUT / "dev" / "probes.jsonl").read_bytes()
-    r = run("reword_apply.py", "--split", "test", "--rewrites", rw_file, "--out", tmp_path / "t")
-    assert r.returncode != 0 and not (tmp_path / "t" / "test").exists()
+    if not AFTER_PREREG:
+        r = run("reword_apply.py", "--split", "test", "--rewrites", rw_file, "--out", tmp_path / "t")
+        assert r.returncode != 0 and not (tmp_path / "t" / "test").exists()

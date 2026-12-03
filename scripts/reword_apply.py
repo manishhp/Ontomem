@@ -7,7 +7,7 @@ A rewrite is kept only if every check passes; a rejected or missing rewrite keep
 Writes results/prefrev-reworded-agent/<split>/: statements.jsonl, probes.jsonl (copied unchanged), report.md
 (acceptance overall, per check, per revision type), audit.md (50 accepted rewrites drawn with random.Random(7),
 for a hand check of polarity, intent, context and meaning) and summary.json. The test split is refused unless
-HEAD carries a prereg-* tag.
+a prereg-* tag is in HEAD's history.
 """
 from __future__ import annotations
 
@@ -88,8 +88,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
     if args.split == "test":
-        from prefrev.bench.generate import require_prereg
-        require_prereg()
+        from prefrev.bench.generate import require_after_prereg
+        require_after_prereg()
     src = PREFREV_DIR / args.split
     rw_path = args.rewrites or REWORD_DIR / f"{args.split}.jsonl"
     with (src / "statements.jsonl").open() as f:

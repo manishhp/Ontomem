@@ -876,3 +876,16 @@ F6 change.
     - S4 differs from S0 in 10 of 12 blocks and 4 of 12 answers.
     - S3 equals S0, because S3 closed no facts for this persona.
 - **Pre-registration:** no OPEN items left. Not tagged.
+
+## 2026-12-03 (cont.): prereg-v1
+
+- **Final pre-tag edits** (Harsh):
+  - the test seed is stated: 303;
+  - the test-rewording audit uses the dev procedure;
+  - if 3 or more of 50 rewrites are unfaithful, the instructions are not revised: the error rate is reported,
+    and the template results get equal weight.
+- **New guard, `require_after_prereg`:** rewording and runs on test need a `prereg-*` tag in HEAD's history.
+  Generation keeps `require_prereg` (tag on HEAD, clean tree).
+  - **Why:** otherwise every test run would be refused once the split was committed after the tag.
+  - **Tests:** the refusal tests now apply only before the tag.
+- **Tag:** `prereg-v1` on this commit.
