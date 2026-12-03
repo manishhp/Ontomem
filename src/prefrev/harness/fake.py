@@ -54,6 +54,9 @@ def reply(messages, schema=None) -> str:
                            "intent": "standing", "context": "any",
                            "polarity": "dislikes" if re.search(r"n't|not|hate|dislike", msg.lower()) else "likes",
                            "strength": ["weak", "moderate", "strong"][h % 3]})
+    if text.startswith("You are a personal assistant. Below is what you remember"):
+        ids = schema["properties"]["answer"]["enum"]
+        return "maybe" if h % 31 == 0 else json.dumps({"answer": ids[h % len(ids)]})
     if "Choose the concept from the list" in text:
         ids = schema["properties"]["concept"]["enum"]
         return json.dumps({"concept": ids[h % len(ids)]})

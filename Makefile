@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report reword reword-fake reword-rescore reword-agent-input reword-apply reworded-pilot reworded-pilot-replay prereg-failure-modes
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report reword reword-fake reword-rescore reword-agent-input reword-apply reworded-pilot reworded-pilot-replay prereg-failure-modes personamem-smoke personamem-smoke-replay
 
 test:
 	.venv/bin/pytest -q
@@ -101,3 +101,10 @@ reworded-pilot-replay:
 
 prereg-failure-modes:
 	$(PY) scripts/prereg_failure_modes.py
+
+# PersonaMem (exploratory): one-persona smoke on control question types only. Needs the GPU.
+personamem-smoke:
+	$(PY) scripts/personamem_run.py --smoke
+
+personamem-smoke-replay:
+	$(PY) scripts/personamem_run.py --smoke --replay
