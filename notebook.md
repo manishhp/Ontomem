@@ -855,3 +855,24 @@ F6 change.
     - rephrasing missed merges are below S3 and S4-lookup.
   - The failure-mode counting is now shared (`prefrev.harness.failure_modes`). Its output is unchanged.
 - **Pre-registration updated.** Still open: the reworded-dev pilot and the PersonaMem smoke. Not tagged.
+
+## 2026-12-03 (cont.): decisions before the tag (Harsh)
+
+- **Reworded-dev pilot** (10 users, qwen2.5:7b): complete, committed (`results/f7-pilot-reworded-dev10/`).
+  - It replays offline to the same table.
+  - Replaying in place overwrote the live `summary.json`. The live copy was restored from a backup taken just
+    before.
+- **Replay** now writes to `<run>/replay/` in f5_pilot, personamem_run, gate1 and reword_prefrev
+  (`prefrev.runinfo.run_dirs`), with tests.
+- **Rewording scope:** rewording changes the sentence frame only. Concept phrases stay verbatim, and phrase
+  variation comes from the disjoint phrase pools. Recorded in the pre-registration §3 and in D-reword.
+- **PersonaMem budget:** k = 6, B = 6,000 for PersonaMem only; PrefRev keeps B = 800. Settable with
+  `--k`/`--budget`, and recorded in `summary.json`.
+  - Reason: user-turn lengths (`results/turn-lengths/table.md`, new `scripts/turn_lengths.py`), and the base
+    paper's larger budget on public corpora (1,200; card §1).
+  - Smoke at B = 800 (`results/personamem-smoke/`): at most 1 fact per block, and S0, S3 and S4 gave identical
+    answers.
+  - Smoke at B = 6,000 (`results/personamem-smoke-b6000/`): 6 facts in every block.
+    - S4 differs from S0 in 10 of 12 blocks and 4 of 12 answers.
+    - S3 equals S0, because S3 closed no facts for this persona.
+- **Pre-registration:** no OPEN items left. Not tagged.

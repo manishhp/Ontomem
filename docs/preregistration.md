@@ -45,8 +45,8 @@ other.
 **Secondary tests** (each reported on its own; they do not change the H1 verdict):
 
 1. **Narrower exceptions:** clean on narrower-exception probes, S4 non-inferior to S3 with margin 0.05. Holds if
-   the lower end of the CI of clean(S4) − clean(S3) is above −0.05. On dev this did not hold (lower end −0.100,
-   `results/test-report-dev-check/test_report.md`); we report it whatever test shows.
+   the lower end of the CI of clean(S4) − clean(S3) is above −0.05. On dev this did not hold
+   (`results/test-report-dev-check/test_report.md`, "Secondary tests"); we report it whatever test shows.
 2. **Rephrasings:** missed-merge rate on rephrasings, S4 below S3 and below S4-lookup. Holds against each X if
    the upper end of the CI of S4 − X is below 0.
 
@@ -89,15 +89,19 @@ the inherited flag and the strength.
   cost: it was the costliest pass at Gate 2, and PersonaMem is about 3.4× dev in user turns.
   - Ingestion: user turns only ("User: " prefix stripped; persona and assistant messages skipped). A question
     sees the facts active before its position in the conversation (`prefrev.harness.personamem`).
-  - Answering: the fixed prompt `docs/prompts/personamem_answer.md`, from the shared memory block (k = 6,
-    B = 800); a JSON reply checked against the option letters. Failed or invalid answers are counted as wrong
-    and reported, never replaced.
+  - Answering: the fixed prompt `docs/prompts/personamem_answer.md`, from the shared memory-block format with
+    **k = 6 facts and B = 6,000 characters for PersonaMem only** (PrefRev keeps k = 6, B = 800). Reason:
+    PersonaMem user turns have a median of 680 characters against 55 in PrefRev (`results/turn-lengths/table.md`),
+    so at B = 800 the block held at most one fact (`results/personamem-smoke/`); the base paper also used a larger
+    budget on public corpora (1,200; card §1). A JSON reply is checked against the option letters. Failed or
+    invalid answers are counted as wrong and reported, never replaced.
   - Reported: accuracy by question type with persona-level CIs; S4 − X on the two update-related types
     (`track_full_preference_evolution`, `recalling_the_reasons_behind_previous_updates`), paired over personas.
     Exploratory: no verdict.
-  - The smoke test before the tag (`make personamem-smoke`, one persona) answers only the control types we do not
-    score as update-related (`suggest_new_ideas`, `generalizing_to_new_scenarios`,
-    `provide_preference_aligned_recommendations`, `recalling_facts_mentioned_by_the_user`).
+  - The smoke test before the tag (`make personamem-smoke`, one persona) answered only the control types we do
+    not score as update-related (`suggest_new_ideas`, `generalizing_to_new_scenarios`,
+    `provide_preference_aligned_recommendations`, `recalling_facts_mentioned_by_the_user`). Done at B = 800
+    (`results/personamem-smoke/`) and at B = 6,000 (`results/personamem-smoke-b6000/`), both complete.
 
 H3 results are reported whatever they show. They do not change the H1 verdict.
 
@@ -117,6 +121,9 @@ H3 results are reported whatever they show. They do not change the H1 verdict.
   keeps its template sentence. 50 accepted rewrites drawn with `random.Random(7)` are audited in a separate
   Claude Code session and spot-checked by the author before any system runs on it, as on dev. The acceptance
   rate and the audit result are reported.
+  - **Scope.** Rewording changes the sentence frame only. Concept phrases stay verbatim (a must-keep span), so
+    phrase variation between statements comes from the generator's disjoint phrase pools, not from the
+    rewriter. The paper says so.
   - **Dev result.** Rewording audit: 50/50 faithful on a random.Random(7) sample of accepted rewrites (auditor:
     claude-opus-5-5, 2026-12-03, a separate Claude Code session; same model family as the rewriter); author
     spot-check of 10 rows agreed; 1 of 849 rejected by the code checks. The same instructions, checks and audit
@@ -155,7 +162,8 @@ Basis: Gate 2 took 6.0 h for 50 dev users, with users 0–9 served from the cach
 - **D-merges:** a pair is missed only if x is still active right after y is stored. Pairs where Mem0 stored
   nothing for y are reported separately.
 - **D-scoring:** facts are scored by their source statement, and every table carries a combined-memories count.
-- **Retrieval:** k = 6 facts and B = 800 characters; the shared store, update rule and memory-block format.
+- **Retrieval:** k = 6 facts and B = 800 characters on PrefRev, k = 6 and B = 6,000 on PersonaMem; the shared
+  store, update rule and memory-block format.
 - **Statistics:**
   - user-level paired bootstrap, 10,000 resamples, seed 7 (`gate2_report.py --n-boot 10000`; the test report
     uses the same function);
@@ -197,9 +205,11 @@ deviation. Analyses not listed here are labelled exploratory.
 
 ## 8. OPEN before the tag
 
-1. **Reworded-dev pilot:** should come back before the tag. The dev rewording audit is done (§3).
-2. **PersonaMem smoke** (`make personamem-smoke`, GPU, one persona, control types only): to run before the tag,
-   to check that ingestion and answering work on real model output.
+None. Closed on 2026-12-03:
+- the PersonaMem harness, system list and memory budget (H3), and its smoke test (§2, H3);
+- the test report script (checked on dev);
+- the H2 keep-both decision (descriptive by type, plus the two secondary tests);
+- the rewording scope (§3);
+- the reworded-dev pilot (`results/f7-pilot-reworded-dev10/qwen2.5_7b/`; it replays offline to the same table).
 
-Closed on 2026-12-03: the PersonaMem harness and system list (H3), the test report script (checked on dev), and
-the H2 keep-both decision (descriptive by type, plus the two secondary tests).
+A replay now writes to `<run>/replay/` and cannot overwrite a live run's files.

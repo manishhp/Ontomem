@@ -134,6 +134,10 @@ That gives its R (right slot), I (right holder) and V (value still current), as 
 - acceptance is decided in code;
 - a fixed random sample is audited in a separate session (same model family) and spot-checked by the author.
 
+**Scope (Harsh, 2026-12-03).** Rewording changes the sentence frame only. Concept phrases stay verbatim (a
+must-keep span), so phrase variation between statements comes from the generator's disjoint phrase pools, not
+from the rewriter. The paper says "reworded" means the sentence frame, not the concept phrase.
+
 **Audit.** Rewording audit: 50/50 faithful on a random.Random(7) sample of accepted rewrites (auditor: claude-opus-5-5, 2026-12-03, a separate Claude Code session; same model family as the rewriter); author spot-check of 10 rows agreed; 1 of 849 rejected by the code checks. The same instructions, checks and audit procedure apply to the test split after the tag. Rows and verdicts: `docs/audits/reword_dev_audit.md`.
 
 **Sources.** Harsh, rewording brief (2026-12-03). qwen numbers: `results/prefrev-reworded/report.md` (as run)
