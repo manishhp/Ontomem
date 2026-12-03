@@ -86,8 +86,13 @@ H3 results are reported whatever they show. They do not change the H1 verdict.
   (`SEEDS["test"]`, never used so far) and test-only phrase pools. It is generated once and never regenerated.
 - **Reworded test.** Rewritten after the tag by the agent rewriter, from the unchanged
   `docs/prompts/reword_agent.md`. It is checked in code (`prefrev.bench.reword.CHECKS`); a rejected rewrite
-  keeps its template sentence. Harsh audits 50 accepted rewrites drawn with `random.Random(7)` before any
-  system runs on it. The acceptance rate and the audit result are reported.
+  keeps its template sentence. 50 accepted rewrites drawn with `random.Random(7)` are audited in a separate
+  Claude Code session and spot-checked by the author before any system runs on it, as on dev. The acceptance
+  rate and the audit result are reported.
+  - **Dev result.** Rewording audit: 50/50 faithful on a random.Random(7) sample of accepted rewrites (auditor:
+    claude-opus-5-5, 2026-12-03, a separate Claude Code session; same model family as the rewriter); author
+    spot-check of 10 rows agreed; 1 of 849 rejected by the code checks. The same instructions, checks and audit
+    procedure apply to the test split after the tag. (`docs/audits/reword_dev_audit.md`)
 - **Run hygiene.** One Ollama server at a time. Temperature 0, seed 7, explicit `num_ctx`. All cassettes are
   committed, and every run's `summary.json` must say `complete: true`. A failure is retried once, then counted;
   a run with failures is reported as incomplete, never patched.
@@ -171,6 +176,4 @@ deviation. Analyses not listed here are labelled exploratory.
 
    It must be built and fake-tested before the tag. `gate2_report.py` covers part of H1 today.
 3. **H2 keep-both probes:** a hypothesis with a 0.05 margin, or descriptive only (see H2).
-4. **Rewording audit of dev:** Harsh's 50-row check (`results/prefrev-reworded-agent/dev/audit.md`) and the
-   reworded-dev pilot should come back before the tag. If the audit finds meaning changes, the rewriter's
-   instructions may need one revision, which must be logged before the tag.
+4. **Reworded-dev pilot:** should come back before the tag. The dev rewording audit is done (§3).

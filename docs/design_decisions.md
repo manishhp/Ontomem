@@ -134,5 +134,7 @@ That gives its R (right slot), I (right holder) and V (value still current), as 
 - acceptance is decided in code;
 - a human audits a fixed random sample.
 
+**Audit.** Rewording audit: 50/50 faithful on a random.Random(7) sample of accepted rewrites (auditor: claude-opus-5-5, 2026-12-03, a separate Claude Code session; same model family as the rewriter); author spot-check of 10 rows agreed; 1 of 849 rejected by the code checks. The same instructions, checks and audit procedure apply to the test split after the tag. Rows and verdicts: `docs/audits/reword_dev_audit.md`.
+
 **Sources.** Harsh, rewording brief (2026-12-03). qwen numbers: `results/prefrev-reworded/report.md` (as run)
 and `results/prefrev-reworded-rescored/report.md` (the same replies under the new checks).
