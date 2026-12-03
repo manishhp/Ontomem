@@ -69,6 +69,7 @@ def test_fake_smoke_answers_control_types_only_and_replays(tmp_path):
     before = (out / "report.md").read_bytes()
     r = run("--smoke", "--replay", "--model", "fake:f5", "--embed-model", "fake:f5-embed", "--out", out)
     assert r.returncode == 0, r.stderr[-2000:]
+    assert (out / "replay" / "report.md").read_bytes() == before
     assert (out / "report.md").read_bytes() == before
     r = run("--smoke", "--types", pm.UPDATE_TYPES[0], "--fake", "--out", tmp_path / "x")
     assert r.returncode != 0

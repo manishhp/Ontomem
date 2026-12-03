@@ -160,3 +160,13 @@ def test_offline_does_not_confuse_tag_prefixes(tmp_path):
     Recorder(FakeModel(["b"], tag="fake:f5-embed", digest="1" * 64), cassette_dir=tmp_path).chat(MSG)
     assert Recorder.offline("fake:f5", cassette_dir=tmp_path).chat(MSG) == "a"
     assert Recorder.offline("fake:f5-embed", cassette_dir=tmp_path).chat(MSG) == "b"
+
+
+def test_run_dirs_replay_never_writes_into_the_live_folder(tmp_path):
+    from prefrev.runinfo import run_dirs
+    results, shared = tmp_path / "results", tmp_path / "results" / "cassettes"
+    live = results / "some-run"
+    assert run_dirs(live, False, results, shared) == (live, shared)
+    assert run_dirs(live, True, results, shared) == (live / "replay", shared)    # same cassettes as the live run
+    elsewhere = tmp_path / "scratch"
+    assert run_dirs(elsewhere, True, results, shared) == (elsewhere / "replay", elsewhere / "cassettes")

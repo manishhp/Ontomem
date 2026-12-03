@@ -1,7 +1,7 @@
 """F5 pilot: systems S0–S4 on the shared harness, first N users of a PrefRev split.
 
   python scripts/f5_pilot.py                      # real run: dev, 10 users, qwen2.5:7b (record mode, resumable)
-  python scripts/f5_pilot.py --replay             # offline from the committed cassettes; fails on anything unrecorded
+  python scripts/f5_pilot.py --replay             # offline from the committed cassettes, writes <out>/replay/; fails on anything unrecorded
   python scripts/f5_pilot.py --fake               # scripted fake models, writes to a temporary folder
   python scripts/f5_pilot.py --gold-fields        # diagnostic: S3/S4/S4-lookup read gold fields (never headline)
 
@@ -21,7 +21,7 @@ from prefrev.harness.context import CAPS, Ctx
 from prefrev.harness.data import PREFREV_DIR, load_split
 from prefrev.llm import DEFAULT_NUM_CTX, SEED, TEMPERATURE, FakeModel, OllamaClient
 from prefrev.recorder import DEFAULT_CASSETTE_DIR, Recorder
-from prefrev.runinfo import write_summary
+from prefrev.runinfo import run_dirs, write_summary
 
 ROOT = Path(__file__).resolve().parent.parent
 EMBED_NUM_CTX = 2048
@@ -87,8 +87,7 @@ def main() -> int:
     results = (ROOT / "results").resolve()
     if args.fake and out.resolve().is_relative_to(results):
         sys.exit("--fake must not write under results/")
-    out.mkdir(parents=True, exist_ok=True)
-    cassette_dir = DEFAULT_CASSETTE_DIR if out.resolve().is_relative_to(results) else out / "cassettes"
+    out, cassette_dir = run_dirs(out, args.replay, results, DEFAULT_CASSETTE_DIR)
     started = datetime.now(timezone.utc)
     print(f"out={out}  cassettes={cassette_dir}  mode={'fake' if args.fake else 'replay' if args.replay else 'record'}")
 

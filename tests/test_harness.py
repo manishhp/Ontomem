@@ -544,12 +544,15 @@ def test_fake_pilot_end_to_end(tmp_path):
     for name in ("S0", "S1-rules", "S2-eager-storekeys", "S3", "S4-lookup", "S4", "Oracle", "Sim(p=0.1,q=0.0)"):
         assert f"| {name} |" in table
     assert "## S4" in (out / "errors.md").read_text()
-    # offline replay from the cassettes just written reproduces table.md and errors.md byte for byte
-    before = {n: (out / n).read_bytes() for n in ("table.md", "errors.md")}
+    # offline replay from the cassettes just written reproduces table.md and errors.md byte for byte, in
+    # <out>/replay/, and leaves every live file untouched
+    live = {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()}
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "f5_pilot.py"), "--replay", "--users", "2", "--out", str(out),
                         "--model", "fake:f5", "--embed-model", "fake:f5-embed"], capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stderr[-2000:]
-    assert {n: (out / n).read_bytes() for n in before} == before
+    for n in ("table.md", "errors.md"):
+        assert (out / "replay" / n).read_bytes() == live[Path(n)]
+    assert {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file() and "replay" not in p.parts} == live
 
 
 def test_fake_pilot_reworded_root_and_skip(tmp_path):

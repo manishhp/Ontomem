@@ -45,3 +45,18 @@ def write_summary(run_dir: Path | str, *, model: dict | list[dict], seed: int, s
     path = run_dir / "summary.json"
     path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
     return path
+
+
+REPLAY_SUBDIR = "replay"
+
+
+def run_dirs(out: Path, replay: bool, results: Path, default_cassettes: Path) -> tuple[Path, Path]:
+    """(folder to write, cassette folder) for a run whose output folder is `out`.
+
+    A replay writes to <out>/replay/, never to <out> itself, so it cannot overwrite a live run's files
+    (Harsh, 2026-12-03). Cassettes: the shared folder when `out` is under results/, else <out>/cassettes,
+    in both cases the folder the live run recorded into."""
+    cassettes = default_cassettes if out.resolve().is_relative_to(results.resolve()) else out / "cassettes"
+    write = out / REPLAY_SUBDIR if replay else out
+    write.mkdir(parents=True, exist_ok=True)
+    return write, cassettes

@@ -1,7 +1,7 @@
 """Rewording pass (card §4): rewrite PrefRev preference statements with qwen2:7b and keep only checked rewrites.
 
   python scripts/reword_prefrev.py --split train dev          # real run (record mode, resumable)
-  python scripts/reword_prefrev.py --split dev --replay       # offline from the cassette
+  python scripts/reword_prefrev.py --split dev --replay       # offline from the cassette, writes <out>/replay/
   python scripts/reword_prefrev.py --fake                     # scripted fake rewriter, temporary folder
   python scripts/reword_prefrev.py --checks phrase holder label   # only the named checks (default: all)
 
@@ -28,7 +28,7 @@ from prefrev.bench.io import OUT as PREFREV_DIR
 from prefrev.bench.lexicon import load as load_lexicon
 from prefrev.llm import DEFAULT_NUM_CTX, SEED, TEMPERATURE, FakeModel, OllamaClient
 from prefrev.recorder import DEFAULT_CASSETTE_DIR, Recorder
-from prefrev.runinfo import write_summary
+from prefrev.runinfo import run_dirs, write_summary
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "prefrev-reworded"
@@ -73,7 +73,7 @@ def main() -> int:
     out = args.out or (Path(tempfile.mkdtemp(prefix="reword-fake-")) if args.fake else OUT)
     if args.fake and out.resolve().is_relative_to((ROOT / "results").resolve()):
         sys.exit("--fake must not write under results/")
-    cassette_dir = DEFAULT_CASSETTE_DIR if out.resolve().is_relative_to((ROOT / "results").resolve()) else out / "cassettes"
+    out, cassette_dir = run_dirs(out, args.replay, ROOT / "results", DEFAULT_CASSETTE_DIR)
     opts = {"num_predict": rw.CAP, "temperature": TEMPERATURE, "seed": SEED, "num_ctx": DEFAULT_NUM_CTX}
     if args.fake:
         rec = Recorder(FakeModel(fake_reply, tag="fake:reword", digest="2" * 64, options=opts), cassette_dir=cassette_dir)

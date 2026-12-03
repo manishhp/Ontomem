@@ -5,7 +5,7 @@ Every model call goes through the cached recorder; record mode resumes from the
 cassette after an interruption.
 
   python scripts/gate1.py                     # real run, qwen2:7b, record mode -> results/gate1/
-  python scripts/gate1.py --replay            # offline; fails on anything unrecorded
+  python scripts/gate1.py --replay            # offline, writes <out>/replay/; fails on anything unrecorded
   python scripts/gate1.py --fake              # scripted fake model, writes to a temp folder
   python scripts/gate1.py --limit 20 --out D  # first 20 calls per stage only (timing probe)
   python scripts/gate1.py --revision 2        # run 2 (revised prompts) -> results/gate1-run2/
@@ -26,7 +26,7 @@ from prefrev.lme import build_corpus, load_oracle
 from prefrev.llm import DEFAULT_NUM_CTX, SEED, TEMPERATURE, FakeModel, OllamaClient
 from prefrev.prompts import PROMPT_DIR
 from prefrev.recorder import DEFAULT_CASSETTE_DIR, Recorder
-from prefrev.runinfo import write_summary
+from prefrev.runinfo import run_dirs, write_summary
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIRS = {1: ROOT / "results" / "gate1", 2: ROOT / "results" / "gate1-run2"}
@@ -69,9 +69,7 @@ def main() -> int:
     out = args.out or (Path(tempfile.mkdtemp(prefix="gate1-fake-")) if args.fake else RESULTS_DIRS[args.revision])
     if args.fake and out.resolve().is_relative_to((ROOT / "results").resolve()):
         sys.exit("--fake must not write under results/")
-    out.mkdir(parents=True, exist_ok=True)
-    in_results = out.resolve().is_relative_to((ROOT / "results").resolve())
-    cassette_dir = DEFAULT_CASSETTE_DIR if in_results else out / "cassettes"
+    out, cassette_dir = run_dirs(out, args.replay, ROOT / "results", DEFAULT_CASSETTE_DIR)
     started = datetime.now(timezone.utc)
     print(f"out={out}  cassettes={cassette_dir}  revision={args.revision}  "
           f"mode={'fake' if args.fake else 'replay' if args.replay else 'record'}")

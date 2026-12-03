@@ -3,7 +3,7 @@
   python scripts/personamem_run.py --smoke                    # one persona, control question types only
   python scripts/personamem_run.py --personas all             # every persona, every question type
   python scripts/personamem_run.py --smoke --fake --out DIR   # scripted fake model (tests)
-  ... --replay                                                # offline from the cassettes
+  ... --replay                                                # offline from the cassettes, writes <out>/replay/
 
 --smoke picks the persona with the fewest user turns to ingest for its control-type questions and answers only
 those types (suggest_new_ideas, generalizing_to_new_scenarios, provide_preference_aligned_recommendations,
@@ -26,7 +26,7 @@ from prefrev.harness import run as hr
 from prefrev.harness.context import CAPS, Ctx
 from prefrev.llm import DEFAULT_NUM_CTX, SEED, TEMPERATURE, FakeModel, OllamaClient
 from prefrev.recorder import DEFAULT_CASSETTE_DIR, Recorder
-from prefrev.runinfo import write_summary
+from prefrev.runinfo import run_dirs, write_summary
 
 ROOT = Path(__file__).resolve().parent.parent
 EMBED_NUM_CTX = 2048
@@ -101,8 +101,7 @@ def main() -> int:
     results = (ROOT / "results").resolve()
     if args.fake and out.resolve().is_relative_to(results):
         sys.exit("--fake must not write under results/")
-    out.mkdir(parents=True, exist_ok=True)
-    cassette_dir = DEFAULT_CASSETTE_DIR if out.resolve().is_relative_to(results) else out / "cassettes"
+    out, cassette_dir = run_dirs(out, args.replay, results, DEFAULT_CASSETTE_DIR)
     started = datetime.now(timezone.utc)
 
     users = pm.build_users(qs, pm.load_contexts({q["shared_context_id"] for q in qs}))
