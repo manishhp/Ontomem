@@ -778,3 +778,13 @@ F6 change.
 - **Result: PASS** on the pre-registered mark (best S2 = S2-eager-storekeys). It also passes on users 10–49
   alone, the users not used for field-prompt revision 1.
 - **Full report:** `results/gate2-dev50/qwen2.5_7b/gate2.md` (`scripts/gate2_report.py`).
+
+### Rewording pass, first real run (qwen2:7b, all checks)
+- **Run.** `make reword` at e0573b8, complete, with no failures or invalid replies.
+- **Accepted:** train 154 of 1,567, dev 12 of 849 (`results/prefrev-reworded/report.md`).
+- **Why so few.** The rewriter rarely keeps the strength adverb, drops or rewords the concept phrase in about
+  a third of replies, sometimes adds an ontology label (e.g. "movies", "music", "cuisine"), and opens almost
+  every reply with "Hey there".
+- **Checks too strict.** The rule-based polarity check also rejects correct paraphrases ("prefer not to",
+  "not my cup of tea").
+- **Not used anywhere yet.** The check set and prompt are pending Harsh's decision; nothing runs on this corpus.
