@@ -247,22 +247,20 @@ def _paired_values(rows_by_user: dict, merge_detail: dict, uids: list[str]) -> d
             "false_per_pref": sum(len(m["false"]) for m in md) / n_pref if n_pref else None}
 
 
-def paired_bootstrap(ev_a: dict, ev_b: dict, uids: list[str] | None = None, n: int = N_BOOT,
-                     seed: int = BOOT_SEED) -> dict:
-    """a − b for paper-mix clean, missed rate and false merges per preference statement: point value and a
-    user-level paired percentile 95% CI (each replicate resamples users once and scores both systems on them)."""
-    ra, rb = _by_user(ev_a), _by_user(ev_b)
-    uids = sorted(uids if uids is not None else ev_a["merge_detail"])
-
-    def vals(s):
-        return _paired_values(ra, ev_a["merge_detail"], s), _paired_values(rb, ev_b["merge_detail"], s)
-    pa, pb = vals(uids)
-    point = {k: None if pa[k] is None or pb[k] is None else pa[k] - pb[k] for k in PAIRED}
+def paired_bootstrap_stat(stat_a, stat_b, uids: list[str], n: int = N_BOOT, seed: int = BOOT_SEED) -> dict:
+    """a − b for every measure of two statistics over a user subset: point value and a user-level paired
+    percentile 95% CI (each replicate resamples users once, with replacement, and scores both on them).
+    stat_x(list of uids) -> {measure: value or None}."""
+    uids = sorted(uids)
+    pa, pb = stat_a(uids), stat_b(uids)
+    keys = list(pa)
+    point = {k: None if pa[k] is None or pb[k] is None else pa[k] - pb[k] for k in keys}
     rng = random.Random(seed)
-    reps: dict[str, list[float]] = {k: [] for k in PAIRED}
+    reps: dict[str, list[float]] = {k: [] for k in keys}
     for _ in range(n):
-        a, b = vals([rng.choice(uids) for _ in uids])
-        for k in PAIRED:
+        sample = [rng.choice(uids) for _ in uids]
+        a, b = stat_a(sample), stat_b(sample)
+        for k in keys:
             if a[k] is not None and b[k] is not None:
                 reps[k].append(a[k] - b[k])
     ci = {}
@@ -270,6 +268,16 @@ def paired_bootstrap(ev_a: dict, ev_b: dict, uids: list[str] | None = None, n: i
         v.sort()
         ci[k] = [v[int(0.025 * (len(v) - 1))], v[int(0.975 * (len(v) - 1))]] if v else None
     return {"point": point, "ci": ci, "a": pa, "b": pb, "users": len(uids)}
+
+
+def paired_bootstrap(ev_a: dict, ev_b: dict, uids: list[str] | None = None, n: int = N_BOOT,
+                     seed: int = BOOT_SEED) -> dict:
+    """a − b for paper-mix clean, missed rate and false merges per preference statement (PAIRED), via
+    paired_bootstrap_stat."""
+    ra, rb = _by_user(ev_a), _by_user(ev_b)
+    uids = uids if uids is not None else list(ev_a["merge_detail"])
+    return paired_bootstrap_stat(lambda s: _paired_values(ra, ev_a["merge_detail"], s),
+                                 lambda s: _paired_values(rb, ev_b["merge_detail"], s), uids, n, seed)
 
 
 def by_revision_type(ev: dict, stmts: dict[str, dict]) -> dict:

@@ -10,9 +10,10 @@ from pathlib import Path
 
 from prefrev.bench import generate as gen
 from prefrev.bench import lexicon as lx
+from prefrev.bench import stance_probes as stp
 
 OUT = Path(__file__).resolve().parents[3] / "results" / "prefrev"
-INPUTS = (lx.LEXICON_TOML, lx.TEMPLATES_TOML, Path(gen.__file__), Path(lx.__file__), Path(__file__))
+INPUTS = (lx.LEXICON_TOML, lx.TEMPLATES_TOML, Path(gen.__file__), Path(lx.__file__), Path(__file__), Path(stp.__file__))
 
 
 def sha(b: bytes) -> str:
@@ -21,7 +22,9 @@ def sha(b: bytes) -> str:
 
 def render_split(split: str, **kw) -> dict[str, bytes]:
     turns, probes = gen.generate_split(split, **kw)
-    return {"statements.jsonl": gen.dumps_jsonl(turns), "probes.jsonl": gen.dumps_jsonl(probes)}
+    stance, _ = stp.generate(turns, probes, lx.load(), split)
+    return {"statements.jsonl": gen.dumps_jsonl(turns), "probes.jsonl": gen.dumps_jsonl(probes),
+            "stance_probes.jsonl": stp.dumps(stance)}
 
 
 def manifest_entry(split: str, files: dict[str, bytes], prereg_tag: str | None = None) -> dict:

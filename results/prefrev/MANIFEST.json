@@ -1,9 +1,10 @@
 {
   "inputs": {
     "generate.py": "d8c36d26a09c9166ee75a7636b7c46e979a902a0bedcc2c444978822f647c1e6",
-    "io.py": "ea0131e812c9c8140c4ef240d44c5323826047682d29c997a27b53b898178d65",
+    "io.py": "fbcc649929a6b27a4ed97d23ad67b7378d8767548ad5b420b6be0b025eab36d1",
     "lexicon.py": "01d4cec575934ad9e2fa8d97e81615a3cf75b004ce40829abf47ce3c8b7482ea",
     "lexicon.toml": "d4e74117f306a1e5edb37002615f4efdaa51f4a5c15063f3776c623fc4912f4a",
+    "stance_probes.py": "4be2c3b24834b29eb54f4abf76fcbaad7984896802420740fc6eb9e9cb111ffd",
     "templates.toml": "7b48b8d738fd9a7438cdf28512b883ef906245fcdbc9f6e7e66bff0221b8e6d9"
   },
   "splits": {
@@ -13,6 +14,11 @@
           "bytes": 553205,
           "rows": 659,
           "sha256": "43e9773554fc81cf6ac3e71f5ea4a7880cbb68d0a5ab3901254a49a645905dfb"
+        },
+        "stance_probes.jsonl": {
+          "bytes": 22565,
+          "rows": 61,
+          "sha256": "efded9d1613796d8fc4f3eaa70a9d3187f09cbe7857e1ef1be329294780e3d1a"
         },
         "statements.jsonl": {
           "bytes": 594216,
@@ -29,6 +35,11 @@
           "bytes": 1032979,
           "rows": 1225,
           "sha256": "9e1f06ebd2163942a295f05de08689a689a729c59460e0f03e80db4e26aed933"
+        },
+        "stance_probes.jsonl": {
+          "bytes": 40107,
+          "rows": 106,
+          "sha256": "8e59d987583a1cdaefb147e3261deb4afd31307e974ebb4053fdfe60486543b6"
         },
         "statements.jsonl": {
           "bytes": 1112676,
