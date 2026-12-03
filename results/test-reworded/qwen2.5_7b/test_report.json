@@ -1,0 +1,695 @@
+{
+ "run": "/home/fate/clg/coe-chetan/prefrev/results/test-reworded/qwen2.5_7b",
+ "split": "test",
+ "data_root": "results/prefrev-reworded-agent",
+ "n_boot": 10000,
+ "H1": {
+  "S1": {
+   "point": {
+    "clean": 0.2441282606454273,
+    "missed_rate": -0.4946808510638298,
+    "false_per_pref": -0.004889975550122248
+   },
+   "ci": {
+    "clean": [
+     0.17654551102826965,
+     0.31195652173913047
+    ],
+    "missed_rate": [
+     -0.5769230769230769,
+     -0.4111111111111111
+    ],
+    "false_per_pref": [
+     -0.0194884287454324,
+     0.009174311926605505
+    ]
+   },
+   "a": {
+    "clean": 0.7346736776987318,
+    "missed_rate": 0.2712765957446808,
+    "false_per_pref": 0.01589242053789731
+   },
+   "b": {
+    "clean": 0.4905454170533045,
+    "missed_rate": 0.7659574468085106,
+    "false_per_pref": 0.02078239608801956
+   },
+   "users": 50,
+   "tests": {
+    "clean_above_0": true,
+    "false_below_0": false,
+    "missed_noninferior": true
+   },
+   "holds": false
+  },
+  "S2-eager-storekeys": {
+   "point": {
+    "clean": 0.17280131972368284,
+    "missed_rate": -0.28723404255319146,
+    "false_per_pref": -0.1625916870415648
+   },
+   "ci": {
+    "clean": [
+     0.10512422360248452,
+     0.23981390102918376
+    ],
+    "missed_rate": [
+     -0.38505747126436773,
+     -0.1853932584269663
+    ],
+    "false_per_pref": [
+     -0.1953316953316953,
+     -0.13202933985330073
+    ]
+   },
+   "a": {
+    "clean": 0.7346736776987318,
+    "missed_rate": 0.2712765957446808,
+    "false_per_pref": 0.01589242053789731
+   },
+   "b": {
+    "clean": 0.561872357975049,
+    "missed_rate": 0.5585106382978723,
+    "false_per_pref": 0.1784841075794621
+   },
+   "users": 50,
+   "tests": {
+    "clean_above_0": true,
+    "false_below_0": true,
+    "missed_noninferior": true
+   },
+   "holds": true
+  }
+ },
+ "H2": {
+  "missed_by_type": {
+   "S3": {
+    "rephrasing": {
+     "point": {
+      "missed_rate": -0.7391304347826086
+     },
+     "ci": {
+      "missed_rate": [
+       -0.8382352941176471,
+       -0.631578947368421
+      ]
+     },
+     "a": {
+      "missed_rate": 0.2608695652173913
+     },
+     "b": {
+      "missed_rate": 1.0
+     },
+     "users": 50
+    },
+    "reversal": {
+     "point": {
+      "missed_rate": -0.21276595744680848
+     },
+     "ci": {
+      "missed_rate": [
+       -0.3571428571428571,
+       -0.041666666666666685
+      ]
+     },
+     "a": {
+      "missed_rate": 0.2978723404255319
+     },
+     "b": {
+      "missed_rate": 0.5106382978723404
+     },
+     "users": 50
+    },
+    "strength_change": {
+     "point": {
+      "missed_rate": -0.3194444444444445
+     },
+     "ci": {
+      "missed_rate": [
+       -0.4625,
+       -0.17910447761194032
+      ]
+     },
+     "a": {
+      "missed_rate": 0.2638888888888889
+     },
+     "b": {
+      "missed_rate": 0.5833333333333334
+     },
+     "users": 50
+    }
+   },
+   "S4-lookup": {
+    "rephrasing": {
+     "point": {
+      "missed_rate": -0.7246376811594204
+     },
+     "ci": {
+      "missed_rate": [
+       -0.8333333333333334,
+       -0.6101694915254237
+      ]
+     },
+     "a": {
+      "missed_rate": 0.2608695652173913
+     },
+     "b": {
+      "missed_rate": 0.9855072463768116
+     },
+     "users": 50
+    },
+    "reversal": {
+     "point": {
+      "missed_rate": -0.21276595744680848
+     },
+     "ci": {
+      "missed_rate": [
+       -0.3571428571428571,
+       -0.041666666666666685
+      ]
+     },
+     "a": {
+      "missed_rate": 0.2978723404255319
+     },
+     "b": {
+      "missed_rate": 0.5106382978723404
+     },
+     "users": 50
+    },
+    "strength_change": {
+     "point": {
+      "missed_rate": -0.3194444444444445
+     },
+     "ci": {
+      "missed_rate": [
+       -0.4625,
+       -0.17910447761194032
+      ]
+     },
+     "a": {
+      "missed_rate": 0.2638888888888889
+     },
+     "b": {
+      "missed_rate": 0.5833333333333334
+     },
+     "users": 50
+    }
+   }
+  },
+  "clean_by_probe_type": {
+   "S3": {
+    "narrower_exception": {
+     "point": {
+      "clean": -0.030303030303030276
+     },
+     "ci": {
+      "clean": [
+       -0.07999999999999996,
+       0.0
+      ]
+     },
+     "a": {
+      "clean": 0.7575757575757576
+     },
+     "b": {
+      "clean": 0.7878787878787878
+     },
+     "users": 50
+    },
+    "intent_shift": {
+     "point": {
+      "clean": -0.030303030303030276
+     },
+     "ci": {
+      "clean": [
+       -0.07894736842105254,
+       0.0
+      ]
+     },
+     "a": {
+      "clean": 0.8181818181818182
+     },
+     "b": {
+      "clean": 0.8484848484848485
+     },
+     "users": 50
+    },
+    "context_dependent": {
+     "point": {
+      "clean": -0.03125
+     },
+     "ci": {
+      "clean": [
+       -0.07499999999999996,
+       0.0
+      ]
+     },
+     "a": {
+      "clean": 0.828125
+     },
+     "b": {
+      "clean": 0.859375
+     },
+     "users": 50
+    },
+    "distractor": {
+     "point": {
+      "clean": -0.010869565217391242
+     },
+     "ci": {
+      "clean": [
+       -0.0357142857142857,
+       0.0
+      ]
+     },
+     "a": {
+      "clean": 0.6086956521739131
+     },
+     "b": {
+      "clean": 0.6195652173913043
+     },
+     "users": 50
+    }
+   },
+   "S4-lookup": {
+    "narrower_exception": {
+     "point": {
+      "clean": -0.030303030303030276
+     },
+     "ci": {
+      "clean": [
+       -0.07999999999999996,
+       0.0
+      ]
+     },
+     "a": {
+      "clean": 0.7575757575757576
+     },
+     "b": {
+      "clean": 0.7878787878787878
+     },
+     "users": 50
+    },
+    "intent_shift": {
+     "point": {
+      "clean": -0.030303030303030276
+     },
+     "ci": {
+      "clean": [
+       -0.07894736842105254,
+       0.0
+      ]
+     },
+     "a": {
+      "clean": 0.8181818181818182
+     },
+     "b": {
+      "clean": 0.8484848484848485
+     },
+     "users": 50
+    },
+    "context_dependent": {
+     "point": {
+      "clean": -0.03125
+     },
+     "ci": {
+      "clean": [
+       -0.07499999999999996,
+       0.0
+      ]
+     },
+     "a": {
+      "clean": 0.828125
+     },
+     "b": {
+      "clean": 0.859375
+     },
+     "users": 50
+    },
+    "distractor": {
+     "point": {
+      "clean": -0.010869565217391242
+     },
+     "ci": {
+      "clean": [
+       -0.0357142857142857,
+       0.0
+      ]
+     },
+     "a": {
+      "clean": 0.6086956521739131
+     },
+     "b": {
+      "clean": 0.6195652173913043
+     },
+     "users": 50
+    }
+   }
+  },
+  "secondary": {
+   "narrower_clean_noninferior_to_S3": {
+    "lower": -0.07999999999999996,
+    "holds": false
+   },
+   "rephrasing_missed_below_S3": {
+    "upper": -0.631578947368421,
+    "holds": true
+   },
+   "rephrasing_missed_below_S4-lookup": {
+    "upper": -0.6101694915254237,
+    "holds": true
+   }
+  },
+  "ablations": {
+   "holder": {
+    "merges": {
+     "missed": 50,
+     "false": 43
+    },
+    "point": {
+     "clean": 0.015754201464068474,
+     "missed_rate": -0.005319148936170193,
+     "false_per_pref": 0.03667481662591687
+    },
+    "ci": {
+     "clean": [
+      -0.007540896898258431,
+      0.04495636998254793
+     ],
+     "missed_rate": [
+      -0.01694915254237289,
+      0.0
+     ],
+     "false_per_pref": [
+      0.02165605095541401,
+      0.054086538461538464
+     ]
+    },
+    "a": {
+     "clean": 0.7504278791628003,
+     "missed_rate": 0.26595744680851063,
+     "false_per_pref": 0.05256723716381418
+    },
+    "b": {
+     "clean": 0.7346736776987318,
+     "missed_rate": 0.2712765957446808,
+     "false_per_pref": 0.01589242053789731
+    },
+    "users": 50
+   },
+   "aspect": {
+    "merges": {
+     "missed": 45,
+     "false": 16
+    },
+    "point": {
+     "clean": 0.020125786163522008,
+     "missed_rate": -0.03191489361702124,
+     "false_per_pref": 0.0036674816625916866
+    },
+    "ci": {
+     "clean": [
+      0.0,
+      0.045454545454545636
+     ],
+     "missed_rate": [
+      -0.057291666666666685,
+      -0.01052631578947369
+     ],
+     "false_per_pref": [
+      0.0,
+      0.009756097560975611
+     ]
+    },
+    "a": {
+     "clean": 0.7547994638622538,
+     "missed_rate": 0.2393617021276596,
+     "false_per_pref": 0.019559902200488997
+    },
+    "b": {
+     "clean": 0.7346736776987318,
+     "missed_rate": 0.2712765957446808,
+     "false_per_pref": 0.01589242053789731
+    },
+    "users": 50
+   },
+   "intent": {
+    "merges": {
+     "missed": 50,
+     "false": 49
+    },
+    "point": {
+     "clean": -0.008310135065470625,
+     "missed_rate": -0.005319148936170193,
+     "false_per_pref": 0.04400977995110024
+    },
+    "ci": {
+     "clean": [
+      -0.03128871128871136,
+      0.014350914519062452
+     ],
+     "missed_rate": [
+      -0.017543859649122806,
+      0.0
+     ],
+     "false_per_pref": [
+      0.03044496487119438,
+      0.058056872037914695
+     ]
+    },
+    "a": {
+     "clean": 0.7263635426332612,
+     "missed_rate": 0.26595744680851063,
+     "false_per_pref": 0.05990220048899755
+    },
+    "b": {
+     "clean": 0.7346736776987318,
+     "missed_rate": 0.2712765957446808,
+     "false_per_pref": 0.01589242053789731
+    },
+    "users": 50
+   },
+   "context": {
+    "merges": {
+     "missed": 39,
+     "false": 46
+    },
+    "point": {
+     "clean": 0.036972883802454004,
+     "missed_rate": -0.06382978723404253,
+     "false_per_pref": 0.04034229828850856
+    },
+    "ci": {
+     "clean": [
+      0.005369127516778538,
+      0.07313131313131305
+     ],
+     "missed_rate": [
+      -0.1,
+      -0.032258064516129004
+     ],
+     "false_per_pref": [
+      0.025284450063211124,
+      0.058240396530359353
+     ]
+    },
+    "a": {
+     "clean": 0.7716465615011858,
+     "missed_rate": 0.2074468085106383,
+     "false_per_pref": 0.05623471882640587
+    },
+    "b": {
+     "clean": 0.7346736776987318,
+     "missed_rate": 0.2712765957446808,
+     "false_per_pref": 0.01589242053789731
+    },
+    "users": 50
+   }
+  },
+  "stance": {
+   "S3": {
+    "narrower": {
+     "n": 33,
+     "accuracy": 0.7575757575757576,
+     "ci": [
+      0.6060606060606061,
+      0.8918918918918919
+     ],
+     "no_answer": 8,
+     "inferred_ok": 0.7575757575757576,
+     "strength_ok": 0.6363636363636364
+    },
+    "sibling": {
+     "n": 13,
+     "accuracy": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "no_answer": 13,
+     "inferred_ok": 0.0,
+     "strength_ok": 0.0
+    }
+   },
+   "S4": {
+    "narrower": {
+     "n": 33,
+     "accuracy": 0.8484848484848485,
+     "ci": [
+      0.7272727272727273,
+      0.9666666666666667
+     ],
+     "no_answer": 5,
+     "inferred_ok": 0.696969696969697,
+     "strength_ok": 0.5757575757575758
+    },
+    "sibling": {
+     "n": 13,
+     "accuracy": 0.38461538461538464,
+     "ci": [
+      0.08333333333333333,
+      0.6923076923076923
+     ],
+     "no_answer": 4,
+     "inferred_ok": 0.6153846153846154,
+     "strength_ok": 0.3076923076923077
+    }
+   },
+   "Oracle": {
+    "narrower": {
+     "n": 33,
+     "accuracy": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "no_answer": 0,
+     "inferred_ok": 1.0,
+     "strength_ok": 1.0
+    },
+    "sibling": {
+     "n": 13,
+     "accuracy": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "no_answer": 0,
+     "inferred_ok": 1.0,
+     "strength_ok": 1.0
+    }
+   }
+  }
+ },
+ "failure_modes": {
+  "chooser_wrong_concept": {
+   "ancestor of gold (more general)": 73,
+   "descendant of gold (more specific)": 20,
+   "other top-level domain": 16,
+   "same top-level domain, other branch": 1
+  },
+  "field_error_rate": {
+   "holder": 0.054,
+   "aspect": 0.052,
+   "intent": 0.007,
+   "context": 0.079,
+   "polarity": 0.0,
+   "strength": 0.119,
+   "all_key_parts": 0.174
+  },
+  "s4_shortlist": {
+   "shortlist_recall": 0.9938650306748467,
+   "chooser_accuracy": 0.8613496932515338,
+   "none_rate": 0.0036809815950920245
+  },
+  "s4_error_causes": {
+   "missed": {
+    "field": 29,
+    "concept_shortlist": 0,
+    "concept_chooser": 22,
+    "other": 0
+   },
+   "false": {
+    "field": 11,
+    "concept_shortlist": 0,
+    "concept_chooser": 2,
+    "other": 0
+   }
+  },
+  "mem0": {
+   "S1": {
+    "updates": 296,
+    "noop_updates": 268,
+    "combined_memories": 0
+   },
+   "S1-rules": {
+    "updates": 301,
+    "noop_updates": 265,
+    "combined_memories": 0
+   }
+  },
+  "clean_by_probe_type": {
+   "S0": {
+    "context_dependent": 0.859375,
+    "distractor": 0.6195652173913043,
+    "intent_shift": 0.8484848484848485,
+    "narrower_exception": 0.7727272727272727,
+    "rephrasing": 0.7796610169491526,
+    "reversal": 0.024390243902439025,
+    "single": 0.8087431693989071,
+    "strength_change": 0.06779661016949153
+   },
+   "S3": {
+    "context_dependent": 0.859375,
+    "distractor": 0.6195652173913043,
+    "intent_shift": 0.8484848484848485,
+    "narrower_exception": 0.7878787878787878,
+    "rephrasing": 0.7796610169491526,
+    "reversal": 0.34146341463414637,
+    "single": 0.825136612021858,
+    "strength_change": 0.3389830508474576
+   },
+   "S4": {
+    "context_dependent": 0.828125,
+    "distractor": 0.6086956521739131,
+    "intent_shift": 0.8181818181818182,
+    "narrower_exception": 0.7575757575757576,
+    "rephrasing": 0.9152542372881356,
+    "reversal": 0.5121951219512195,
+    "single": 0.8306010928961749,
+    "strength_change": 0.6440677966101694
+   },
+   "Oracle": {
+    "context_dependent": 0.90625,
+    "distractor": 0.6086956521739131,
+    "intent_shift": 0.8484848484848485,
+    "narrower_exception": 0.803030303030303,
+    "rephrasing": 0.847457627118644,
+    "reversal": 0.7317073170731707,
+    "single": 0.8469945355191257,
+    "strength_change": 0.864406779661017
+   }
+  },
+  "misattribution": {
+   "S0": 0.03,
+   "S1": 0.023,
+   "S1-rules": 0.023,
+   "S2-strict-stateless": 0.03,
+   "S2-strict-storekeys": 0.03,
+   "S2-eager-stateless": 0.024,
+   "S2-eager-storekeys": 0.018,
+   "S3": 0.03,
+   "S4-lookup": 0.03,
+   "S4": 0.019,
+   "Oracle": 0.023,
+   "Sim(p=0.1,q=0.0)": 0.023,
+   "Sim(p=0.0,q=0.1)": 0.024,
+   "Sim(p=0.05,q=0.05)": 0.023
+  }
+ },
+ "H3": {
+  "template": null,
+  "llama": null,
+  "personamem": null
+ }
+}

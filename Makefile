@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report reword reword-fake reword-rescore reword-agent-input reword-apply reworded-pilot reworded-pilot-replay prereg-failure-modes personamem-smoke personamem-smoke-replay test-report-dev
+.PHONY: test gate1 gate1-replay gate1-fake gate1-run2 gate1-run2-replay prefrev prefrev-validate f5-pilot f5-pilot-replay f5-pilot-fake f5-pilot-goldfields f6-s1-rescore f6-pilot f6-pilot-replay f6-merges-rescore gate2 gate2-replay gate2-report reword reword-fake reword-rescore reword-agent-input reword-apply reworded-pilot reworded-pilot-replay prereg-failure-modes personamem-smoke personamem-smoke-replay test-report-dev test-report-primary
 
 test:
 	.venv/bin/pytest -q
@@ -112,3 +112,6 @@ personamem-smoke-replay:
 # Pre-registered analysis report, checked on dev (Gate 2 run as the primary); offline, no GPU.
 test-report-dev:
 	$(PY) scripts/test_report.py --run results/gate2-dev50/qwen2.5_7b --n-boot 10000 --out results/test-report-dev-check
+
+test-report-primary:  # H1/H2 on the primary run alone; H3 parts print as pending
+	$(PY) scripts/test_report.py --run results/test-reworded/qwen2.5_7b --n-boot 10000

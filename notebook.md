@@ -889,3 +889,14 @@ F6 change.
   - **Why:** otherwise every test run would be refused once the split was committed after the tag.
   - **Tests:** the refusal tests now apply only before the tag.
 - **Tag:** `prereg-v1` on this commit.
+
+## 2026-12-03 (cont.): deviation, test report output wording
+
+- **Change to frozen analysis code** (`scripts/test_report.py`, frozen at `prereg-v1`), output text only:
+  - a header line gives the run's `complete` flag and commit (prereg §3: incomplete runs are reported as
+    incomplete);
+  - H3 parts whose runs were not passed now read "pending" instead of "not run".
+- **Why:** Harsh wants the H1/H2 report on the primary run as soon as it finishes, before the H3 runs exist.
+- **Unchanged:** H1/H2/H3 logic, tests, margins, resamples. Rerun on the Gate 2 dev run: `test_report.json`
+  byte-identical to `results/test-report-dev-check/`, and the .md differs only in those lines.
+- **New target:** `make test-report-primary` (reworded test, qwen2.5:7b, 10,000 resamples, output in the run folder).
