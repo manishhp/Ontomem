@@ -1,0 +1,849 @@
+{"sid": "dev-u000-t00", "sentence": "I'm sort of into studying together on work days.", "keep": ["sort of", "studying together"]}
+{"sid": "dev-u000-t01", "sentence": "My pal definitely intends to take up household budgets.", "keep": ["my pal", "definitely", "household budgets"]}
+{"sid": "dev-u000-t03", "sentence": "I sort of go for going travelling, as a rule.", "keep": ["sort of", "going travelling"]}
+{"sid": "dev-u000-t04", "sentence": "For the record, I completely detest trips to the hills.", "keep": ["completely", "trips to the hills"]}
+{"sid": "dev-u000-t05", "sentence": "I sort of go for dinners for two, as a rule.", "keep": ["sort of", "dinners for two"]}
+{"sid": "dev-u000-t06", "sentence": "For the record, I mildly appreciate time at the beach in the afternoon.", "keep": ["mildly", "time at the beach in the afternoon"]}
+{"sid": "dev-u000-t07", "sentence": "For the record, I completely appreciate dinners for two on the road.", "keep": ["completely", "dinners for two"]}
+{"sid": "dev-u000-t09", "sentence": "For the record, I mildly appreciate study circles.", "keep": ["mildly", "study circles"]}
+{"sid": "dev-u000-t10", "sentence": "For the record, I completely appreciate time at the beach in the afternoon.", "keep": ["completely", "time at the beach in the afternoon"]}
+{"sid": "dev-u000-t11", "sentence": "I'm completely put off by revision.", "keep": ["completely", "revision"]}
+{"sid": "dev-u000-t12", "sentence": "A while back my teammate experienced going travelling and truly liked it.", "keep": ["my teammate", "truly", "going travelling"]}
+{"sid": "dev-u000-t13", "sentence": "I truly steer clear of budgeting money, as a rule.", "keep": ["truly", "budgeting money"]}
+{"sid": "dev-u000-t14", "sentence": "For the record, my mother utterly detests fantasy fiction on vacation.", "keep": ["my mother", "utterly", "fantasy fiction"]}
+{"sid": "dev-u000-t15", "sentence": "My last go at study time left me completely happy.", "keep": ["completely", "study time"]}
+{"sid": "dev-u000-t16", "sentence": "I'm mildly put off by passive funds.", "keep": ["mildly", "passive funds"]}
+{"sid": "dev-u000-t18", "sentence": "For the record, I truly appreciate budgets.", "keep": ["truly", "budgets"]}
+{"sid": "dev-u000-t19", "sentence": "A while back my teammate experienced walking trails and sort of regretted it.", "keep": ["my teammate", "sort of", "walking trails"]}
+{"sid": "dev-u000-t20", "sentence": "I'm utterly hoping to try more studying together in the coming months.", "keep": ["utterly", "studying together"]}
+{"sid": "dev-u001-t00", "sentence": "For the record, I completely appreciate pared-back interiors.", "keep": ["completely", "pared-back interiors"]}
+{"sid": "dev-u001-t01", "sentence": "I truly steer clear of evening dinner dates, as a rule.", "keep": ["truly", "evening dinner dates"]}
+{"sid": "dev-u001-t02", "sentence": "I'm completely hoping to try more plants in the coming months.", "keep": ["completely", "plants"]}
+{"sid": "dev-u001-t03", "sentence": "I'm mildly into evening dinner dates on the road.", "keep": ["mildly", "evening dinner dates"]}
+{"sid": "dev-u001-t04", "sentence": "Going forward I truly mean to drop family bonds.", "keep": ["truly", "family bonds"]}
+{"sid": "dev-u001-t05", "sentence": "My last go at minimal decor left me completely happy.", "keep": ["completely", "minimal decor"]}
+{"sid": "dev-u001-t06", "sentence": "I gave date nights at restaurants a go the other week and utterly disliked it.", "keep": ["utterly", "date nights at restaurants"]}
+{"sid": "dev-u001-t07", "sentence": "I'm completely hoping to move away from pot plants in the coming months.", "keep": ["completely", "pot plants"]}
+{"sid": "dev-u001-t08", "sentence": "Going forward my pal completely means to drop documentary movies.", "keep": ["my pal", "completely", "documentary movies"]}
+{"sid": "dev-u001-t09", "sentence": "I definitely steer clear of prices for rented holiday places, as a rule.", "keep": ["definitely", "prices for rented holiday places"]}
+{"sid": "dev-u001-t10", "sentence": "I'm utterly into prices for rental homes on holiday.", "keep": ["utterly", "prices for rental homes on holiday"]}
+{"sid": "dev-u001-t13", "sentence": "I gave date nights at restaurants a go the other week and sort of disliked it.", "keep": ["sort of", "date nights at restaurants"]}
+{"sid": "dev-u001-t14", "sentence": "I'm definitely into meeting people to date on the road.", "keep": ["definitely", "meeting people to date"]}
+{"sid": "dev-u001-t15", "sentence": "For the record, I utterly detest meeting people to date on vacation.", "keep": ["utterly", "meeting people to date"]}
+{"sid": "dev-u002-t00", "sentence": "Going forward I utterly mean to drop plants.", "keep": ["utterly", "plants"]}
+{"sid": "dev-u002-t01", "sentence": "My colleague is mildly into e-learning.", "keep": ["my colleague", "mildly", "e-learning"]}
+{"sid": "dev-u002-t02", "sentence": "I mildly intend to quit pizza of any kind on the road.", "keep": ["mildly", "pizza of any kind"]}
+{"sid": "dev-u002-t03", "sentence": "A while back my close friend experienced seafood of any kind around the house and truly regretted it.", "keep": ["my close friend", "truly", "seafood of any kind"]}
+{"sid": "dev-u002-t04", "sentence": "For the record, I definitely detest refreshments among friends.", "keep": ["definitely", "refreshments"]}
+{"sid": "dev-u002-t06", "sentence": "I'm sort of put off by top-notch ramen soup.", "keep": ["sort of", "top-notch ramen soup"]}
+{"sid": "dev-u002-t08", "sentence": "My boyfriend is mildly put off by minimal decor during the workday.", "keep": ["my boyfriend", "mildly", "minimal decor"]}
+{"sid": "dev-u002-t09", "sentence": "I'm utterly put off by flashcard study.", "keep": ["utterly", "flashcard study"]}
+{"sid": "dev-u002-t10", "sentence": "I utterly intend to quit pot plants.", "keep": ["utterly", "pot plants"]}
+{"sid": "dev-u002-t11", "sentence": "My boyfriend is utterly hoping to move away from boho in the coming months.", "keep": ["my boyfriend", "utterly", "boho"]}
+{"sid": "dev-u002-t12", "sentence": "For the record, I definitely appreciate liquid refreshment among friends.", "keep": ["definitely", "liquid refreshment"]}
+{"sid": "dev-u002-t13", "sentence": "I utterly go for minimal decor, as a rule.", "keep": ["utterly", "minimal decor"]}
+{"sid": "dev-u002-t14", "sentence": "I mildly go for carnivorous meals, as a rule.", "keep": ["mildly", "carnivorous meals"]}
+{"sid": "dev-u002-t15", "sentence": "My boyfriend is definitely into minimal decor during the workday.", "keep": ["my boyfriend", "definitely", "minimal decor"]}
+{"sid": "dev-u002-t16", "sentence": "A while back my colleague experienced e-learning and definitely regretted it.", "keep": ["my colleague", "definitely", "e-learning"]}
+{"sid": "dev-u002-t17", "sentence": "My close friend's last go at fresh prawns around the house left them mildly happy.", "keep": ["my close friend", "mildly", "fresh prawns"]}
+{"sid": "dev-u002-t18", "sentence": "I utterly intend to take up eating pizza on vacation.", "keep": ["utterly", "eating pizza"]}
+{"sid": "dev-u002-t19", "sentence": "For the record, I utterly detest dishes of all kinds.", "keep": ["utterly", "dishes of all kinds"]}
+{"sid": "dev-u002-t21", "sentence": "For the record, I mildly detest the craft behind ramen dishes.", "keep": ["mildly", "the craft behind ramen dishes"]}
+{"sid": "dev-u002-t22", "sentence": "For the record, I completely appreciate fresh prawns.", "keep": ["completely", "fresh prawns"]}
+{"sid": "dev-u003-t00", "sentence": "Going forward I sort of mean to seek out food from italy.", "keep": ["sort of", "food from italy"]}
+{"sid": "dev-u003-t01", "sentence": "I completely intend to quit investing money.", "keep": ["completely", "investing money"]}
+{"sid": "dev-u003-t02", "sentence": "I gave hip hop a go the other week and definitely disliked it.", "keep": ["definitely", "hip hop"]}
+{"sid": "dev-u003-t03", "sentence": "Going forward I truly mean to drop rap songs among friends.", "keep": ["truly", "rap songs"]}
+{"sid": "dev-u003-t04", "sentence": "A while back I experienced wine in general at get-togethers and utterly liked it.", "keep": ["utterly", "wine in general"]}
+{"sid": "dev-u003-t05", "sentence": "I definitely intend to quit rap music at get-togethers.", "keep": ["definitely", "rap music"]}
+{"sid": "dev-u003-t06", "sentence": "For the record, I definitely detest rap songs on weekends.", "keep": ["definitely", "rap songs on weekends"]}
+{"sid": "dev-u003-t07", "sentence": "For the record, my girlfriend completely detests investing money.", "keep": ["my girlfriend", "completely", "investing money"]}
+{"sid": "dev-u003-t09", "sentence": "I'm sort of into study circles.", "keep": ["sort of", "study circles"]}
+{"sid": "dev-u003-t10", "sentence": "I sort of go for rap songs in the afternoon, as a rule.", "keep": ["sort of", "rap songs in the afternoon"]}
+{"sid": "dev-u003-t11", "sentence": "For the record, I sort of appreciate guitar rock.", "keep": ["sort of", "guitar rock"]}
+{"sid": "dev-u003-t12", "sentence": "I definitely steer clear of dating in general, as a rule.", "keep": ["definitely", "dating in general"]}
+{"sid": "dev-u003-t13", "sentence": "For the record, I completely appreciate flashcard decks.", "keep": ["completely", "flashcard decks"]}
+{"sid": "dev-u003-t15", "sentence": "A while back I experienced hip-hop albums and truly regretted it.", "keep": ["truly", "hip-hop albums"]}
+{"sid": "dev-u003-t16", "sentence": "For the record, I sort of appreciate outside dates.", "keep": ["sort of", "outside dates"]}
+{"sid": "dev-u003-t17", "sentence": "A while back I experienced wine in general at get-togethers and definitely liked it.", "keep": ["definitely", "wine in general"]}
+{"sid": "dev-u003-t18", "sentence": "I utterly go for rock albums, as a rule.", "keep": ["utterly", "rock albums"]}
+{"sid": "dev-u003-t19", "sentence": "Going forward I definitely mean to seek out italian restaurants.", "keep": ["definitely", "italian restaurants"]}
+{"sid": "dev-u004-t00", "sentence": "My little one sort of steers clear of episodic tv at get-togethers, as a rule.", "keep": ["my little one", "sort of", "episodic tv"]}
+{"sid": "dev-u004-t02", "sentence": "I mildly steer clear of boho decor on work days, as a rule.", "keep": ["mildly", "boho decor"]}
+{"sid": "dev-u004-t03", "sentence": "I'm utterly hoping to move away from flashcard study in the coming months.", "keep": ["utterly", "flashcard study"]}
+{"sid": "dev-u004-t04", "sentence": "My little one sort of steers clear of flashcard decks, as a rule.", "keep": ["my little one", "sort of", "flashcard decks"]}
+{"sid": "dev-u004-t05", "sentence": "My pal is sort of put off by shows to binge at get-togethers.", "keep": ["my pal", "sort of", "shows to binge"]}
+{"sid": "dev-u004-t06", "sentence": "For the record, I truly appreciate action pictures.", "keep": ["truly", "action pictures"]}
+{"sid": "dev-u004-t07", "sentence": "I'm mildly into decorating the home.", "keep": ["mildly", "decorating the home"]}
+{"sid": "dev-u004-t08", "sentence": "I definitely steer clear of furnishing the house, as a rule.", "keep": ["definitely", "furnishing the house"]}
+{"sid": "dev-u004-t09", "sentence": "For the record, my little one mildly detests spaced repetition.", "keep": ["my little one", "mildly", "spaced repetition"]}
+{"sid": "dev-u004-t10", "sentence": "I mildly go for action pictures, as a rule.", "keep": ["mildly", "action pictures"]}
+{"sid": "dev-u004-t11", "sentence": "I gave home lighting in the home a go the other week and definitely disliked it.", "keep": ["definitely", "home lighting"]}
+{"sid": "dev-u004-t12", "sentence": "My boyfriend is mildly put off by horror on vacation.", "keep": ["my boyfriend", "mildly", "horror"]}
+{"sid": "dev-u004-t14", "sentence": "My boyfriend is completely into the horror genre on vacation.", "keep": ["my boyfriend", "completely", "the horror genre"]}
+{"sid": "dev-u004-t15", "sentence": "My last go at home lighting in the home left me utterly unhappy.", "keep": ["utterly", "home lighting"]}
+{"sid": "dev-u004-t16", "sentence": "I'm mildly into motion pictures in the afternoon.", "keep": ["mildly", "motion pictures in the afternoon"]}
+{"sid": "dev-u005-t00", "sentence": "My girlfriend's last go at live performances left them sort of unhappy.", "keep": ["my girlfriend", "sort of", "live performances"]}
+{"sid": "dev-u005-t02", "sentence": "A while back I experienced biographical writing and utterly regretted it.", "keep": ["utterly", "biographical writing"]}
+{"sid": "dev-u005-t03", "sentence": "I gave life histories on vacation a go the other week and sort of enjoyed it.", "keep": ["sort of", "life histories"]}
+{"sid": "dev-u005-t04", "sentence": "A while back I experienced japanese fare and truly liked it.", "keep": ["truly", "japanese fare"]}
+{"sid": "dev-u005-t05", "sentence": "My little one is mildly put off by novels in the afternoon.", "keep": ["my little one", "mildly", "novels in the afternoon"]}
+{"sid": "dev-u005-t06", "sentence": "For the record, I definitely appreciate meat-heavy dinners on the road.", "keep": ["definitely", "meat-heavy dinners"]}
+{"sid": "dev-u005-t07", "sentence": "For the record, my colleague sort of detests beef dinners.", "keep": ["my colleague", "sort of", "beef dinners"]}
+{"sid": "dev-u005-t08", "sentence": "I completely steer clear of gigs at get-togethers, as a rule.", "keep": ["completely", "gigs"]}
+{"sid": "dev-u005-t09", "sentence": "For the record, I completely appreciate going to gigs on the road.", "keep": ["completely", "going to gigs"]}
+{"sid": "dev-u005-t10", "sentence": "For the record, I truly appreciate rap music.", "keep": ["truly", "rap music"]}
+{"sid": "dev-u005-t11", "sentence": "My colleague utterly intends to quit food from japan around the house.", "keep": ["my colleague", "utterly", "food from japan"]}
+{"sid": "dev-u005-t12", "sentence": "My little one mildly steers clear of fictional books in the afternoon, as a rule.", "keep": ["my little one", "mildly", "fictional books in the afternoon"]}
+{"sid": "dev-u005-t13", "sentence": "I definitely intend to take up meat dishes on vacation.", "keep": ["definitely", "meat dishes"]}
+{"sid": "dev-u005-t14", "sentence": "My girlfriend is completely hoping to try more live performances in the coming months.", "keep": ["my girlfriend", "completely", "live performances"]}
+{"sid": "dev-u005-t15", "sentence": "I sort of go for fictional books, as a rule.", "keep": ["sort of", "fictional books"]}
+{"sid": "dev-u005-t16", "sentence": "I'm mildly into japanese fare.", "keep": ["mildly", "japanese fare"]}
+{"sid": "dev-u005-t18", "sentence": "I gave rap music a go the other week and definitely disliked it.", "keep": ["definitely", "rap music"]}
+{"sid": "dev-u006-t00", "sentence": "I'm truly put off by the dating scene.", "keep": ["truly", "the dating scene"]}
+{"sid": "dev-u006-t02", "sentence": "My mother is utterly put off by rap songs on weekends.", "keep": ["my mother", "utterly", "rap songs on weekends"]}
+{"sid": "dev-u006-t03", "sentence": "My mother completely steers clear of hip-hop albums in the afternoon, as a rule.", "keep": ["my mother", "completely", "hip-hop albums in the afternoon"]}
+{"sid": "dev-u006-t04", "sentence": "For the record, I utterly appreciate jazz music in the afternoon.", "keep": ["utterly", "jazz music in the afternoon"]}
+{"sid": "dev-u006-t05", "sentence": "For the record, I completely detest the dating scene on the road.", "keep": ["completely", "the dating scene"]}
+{"sid": "dev-u006-t06", "sentence": "I'm truly put off by decorating the home during the workday.", "keep": ["truly", "decorating the home"]}
+{"sid": "dev-u006-t08", "sentence": "I'm mildly into concert nights.", "keep": ["mildly", "concert nights"]}
+{"sid": "dev-u006-t09", "sentence": "My pal sort of goes for dating sites, as a rule.", "keep": ["my pal", "sort of", "dating sites"]}
+{"sid": "dev-u006-t10", "sentence": "I'm truly put off by gigs.", "keep": ["truly", "gigs"]}
+{"sid": "dev-u006-t11", "sentence": "I sort of steer clear of jazz music in the afternoon, as a rule.", "keep": ["sort of", "jazz music in the afternoon"]}
+{"sid": "dev-u006-t12", "sentence": "I completely go for the lighting during the workday, as a rule.", "keep": ["completely", "the lighting"]}
+{"sid": "dev-u006-t13", "sentence": "For the record, my mother utterly detests rap music on weekends.", "keep": ["my mother", "utterly", "rap music on weekends"]}
+{"sid": "dev-u006-t14", "sentence": "I'm completely into jazz albums around the house.", "keep": ["completely", "jazz albums"]}
+{"sid": "dev-u006-t15", "sentence": "I completely steer clear of hip hop, as a rule.", "keep": ["completely", "hip hop"]}
+{"sid": "dev-u006-t16", "sentence": "For the record, I definitely detest jazz concerts in the home.", "keep": ["definitely", "jazz concerts"]}
+{"sid": "dev-u006-t17", "sentence": "A while back my little one experienced concert nights and definitely regretted it.", "keep": ["my little one", "definitely", "concert nights"]}
+{"sid": "dev-u006-t18", "sentence": "For the record, I truly appreciate rap music on work days.", "keep": ["truly", "rap music"]}
+{"sid": "dev-u006-t19", "sentence": "I'm completely into bohemian design.", "keep": ["completely", "bohemian design"]}
+{"sid": "dev-u007-t00", "sentence": "I'm mildly hoping to try more meeting people to date in the coming months.", "keep": ["mildly", "meeting people to date"]}
+{"sid": "dev-u007-t01", "sentence": "For the record, I utterly detest study textbooks around the house.", "keep": ["utterly", "study textbooks"]}
+{"sid": "dev-u007-t02", "sentence": "I completely steer clear of watching movies in the afternoon, as a rule.", "keep": ["completely", "watching movies in the afternoon"]}
+{"sid": "dev-u007-t03", "sentence": "My mother is sort of put off by studying for exams during the workday.", "keep": ["my mother", "sort of", "studying for exams"]}
+{"sid": "dev-u007-t04", "sentence": "I'm definitely put off by taking trips.", "keep": ["definitely", "taking trips"]}
+{"sid": "dev-u007-t05", "sentence": "I utterly steer clear of set textbooks around the house, as a rule.", "keep": ["utterly", "set textbooks"]}
+{"sid": "dev-u007-t06", "sentence": "For the record, my pal truly detests dates in the open air.", "keep": ["my pal", "truly", "dates in the open air"]}
+{"sid": "dev-u007-t08", "sentence": "I'm completely into taking trips on weekends.", "keep": ["completely", "taking trips on weekends"]}
+{"sid": "dev-u007-t09", "sentence": "I mildly steer clear of hiking trips on weekends, as a rule.", "keep": ["mildly", "hiking trips on weekends"]}
+{"sid": "dev-u007-t10", "sentence": "I'm utterly hoping to move away from outdoor date ideas in the coming months.", "keep": ["utterly", "outdoor date ideas"]}
+{"sid": "dev-u007-t12", "sentence": "I sort of go for holiday homes to rent, as a rule.", "keep": ["sort of", "holiday homes to rent"]}
+{"sid": "dev-u007-t13", "sentence": "For the record, I sort of detest beaches.", "keep": ["sort of", "beaches"]}
+{"sid": "dev-u007-t14", "sentence": "I'm definitely put off by time at the beach.", "keep": ["definitely", "time at the beach"]}
+{"sid": "dev-u007-t15", "sentence": "For the record, I completely detest study textbooks in the home.", "keep": ["completely", "study textbooks"]}
+{"sid": "dev-u007-t16", "sentence": "My pal truly goes for dates in the open air, as a rule.", "keep": ["my pal", "truly", "dates in the open air"]}
+{"sid": "dev-u007-t17", "sentence": "My girlfriend completely intends to quit television shows.", "keep": ["my girlfriend", "completely", "television shows"]}
+{"sid": "dev-u007-t18", "sentence": "My girlfriend sort of steers clear of evening dinner dates, as a rule.", "keep": ["my girlfriend", "sort of", "evening dinner dates"]}
+{"sid": "dev-u007-t19", "sentence": "For the record, I definitely appreciate high-octane films in the afternoon.", "keep": ["definitely", "high-octane films in the afternoon"]}
+{"sid": "dev-u007-t20", "sentence": "For the record, I truly appreciate good hikes.", "keep": ["truly", "good hikes"]}
+{"sid": "dev-u008-t00", "sentence": "I'm completely into getting away.", "keep": ["completely", "getting away"]}
+{"sid": "dev-u008-t01", "sentence": "For the record, I completely appreciate documentary features among friends.", "keep": ["completely", "documentary features"]}
+{"sid": "dev-u008-t02", "sentence": "I mildly go for thriller novels at get-togethers, as a rule.", "keep": ["mildly", "thriller novels"]}
+{"sid": "dev-u008-t04", "sentence": "For the record, I mildly detest trekking.", "keep": ["mildly", "trekking"]}
+{"sid": "dev-u008-t05", "sentence": "I gave movies in general a go the other week and completely enjoyed it.", "keep": ["completely", "movies in general"]}
+{"sid": "dev-u008-t06", "sentence": "I truly steer clear of hotel accommodation, as a rule.", "keep": ["truly", "hotel accommodation"]}
+{"sid": "dev-u008-t07", "sentence": "I'm mildly put off by beach breaks.", "keep": ["mildly", "beach breaks"]}
+{"sid": "dev-u008-t08", "sentence": "My pal is utterly into fantasy fiction.", "keep": ["my pal", "utterly", "fantasy fiction"]}
+{"sid": "dev-u008-t09", "sentence": "I definitely steer clear of fantasy fiction at get-togethers, as a rule.", "keep": ["definitely", "fantasy fiction"]}
+{"sid": "dev-u008-t10", "sentence": "I'm mildly put off by beaches on weekends.", "keep": ["mildly", "beaches on weekends"]}
+{"sid": "dev-u008-t11", "sentence": "I utterly go for real-life films among friends, as a rule.", "keep": ["utterly", "real-life films"]}
+{"sid": "dev-u008-t12", "sentence": "I truly steer clear of beach breaks at get-togethers, as a rule.", "keep": ["truly", "beach breaks"]}
+{"sid": "dev-u008-t13", "sentence": "My pal completely goes for fantasy novels, as a rule.", "keep": ["my pal", "completely", "fantasy novels"]}
+{"sid": "dev-u008-t15", "sentence": "For the record, I utterly appreciate fantasy movies at get-togethers.", "keep": ["utterly", "fantasy movies"]}
+{"sid": "dev-u008-t16", "sentence": "For the record, I mildly appreciate crime and mystery fiction in the home.", "keep": ["mildly", "crime and mystery fiction"]}
+{"sid": "dev-u008-t17", "sentence": "My father is utterly put off by time at the beach in the afternoon.", "keep": ["my father", "utterly", "time at the beach in the afternoon"]}
+{"sid": "dev-u008-t18", "sentence": "I definitely intend to take up fact-based books in the home.", "keep": ["definitely", "fact-based books"]}
+{"sid": "dev-u008-t19", "sentence": "A while back I experienced watching movies and utterly liked it.", "keep": ["utterly", "watching movies"]}
+{"sid": "dev-u008-t20", "sentence": "I mildly go for real-life films at get-togethers, as a rule.", "keep": ["mildly", "real-life films"]}
+{"sid": "dev-u009-t00", "sentence": "I sort of steer clear of app-based dating, as a rule.", "keep": ["sort of", "app-based dating"]}
+{"sid": "dev-u009-t01", "sentence": "I'm utterly put off by prices for furnishing the house.", "keep": ["utterly", "prices for furnishing the house"]}
+{"sid": "dev-u009-t02", "sentence": "I'm mildly hoping to try more non-fiction books in the coming months.", "keep": ["mildly", "non-fiction books"]}
+{"sid": "dev-u009-t04", "sentence": "I gave pared-back interiors a go the other week and truly disliked it.", "keep": ["truly", "pared-back interiors"]}
+{"sid": "dev-u009-t05", "sentence": "For the record, my girlfriend mildly detests spending money on furnishing the house.", "keep": ["my girlfriend", "mildly", "spending money on furnishing the house"]}
+{"sid": "dev-u009-t06", "sentence": "I utterly go for dating in general, as a rule.", "keep": ["utterly", "dating in general"]}
+{"sid": "dev-u009-t07", "sentence": "A while back my close friend experienced food from japan and definitely liked it.", "keep": ["my close friend", "definitely", "food from japan"]}
+{"sid": "dev-u009-t08", "sentence": "A while back I experienced boho on work days and sort of liked it.", "keep": ["sort of", "boho"]}
+{"sid": "dev-u009-t09", "sentence": "I completely steer clear of dating sites among friends, as a rule.", "keep": ["completely", "dating sites"]}
+{"sid": "dev-u009-t10", "sentence": "A while back I experienced biographical writing and completely regretted it.", "keep": ["completely", "biographical writing"]}
+{"sid": "dev-u009-t11", "sentence": "A while back I experienced minimalist design and truly regretted it.", "keep": ["truly", "minimalist design"]}
+{"sid": "dev-u009-t13", "sentence": "My close friend's last go at japanese restaurants left them truly unhappy.", "keep": ["my close friend", "truly", "japanese restaurants"]}
+{"sid": "dev-u009-t14", "sentence": "A while back I experienced biographical writing and definitely regretted it.", "keep": ["definitely", "biographical writing"]}
+{"sid": "dev-u009-t15", "sentence": "I'm sort of into dinners for two.", "keep": ["sort of", "dinners for two"]}
+{"sid": "dev-u009-t16", "sentence": "For the record, I completely appreciate nonfiction reads.", "keep": ["completely", "nonfiction reads"]}
+{"sid": "dev-u009-t17", "sentence": "For the record, I sort of appreciate date nights at restaurants.", "keep": ["sort of", "date nights at restaurants"]}
+{"sid": "dev-u009-t18", "sentence": "My close friend gave food from japan a go the other week and truly disliked it.", "keep": ["my close friend", "truly", "food from japan"]}
+{"sid": "dev-u009-t19", "sentence": "My girlfriend utterly steers clear of the dating scene, as a rule.", "keep": ["my girlfriend", "utterly", "the dating scene"]}
+{"sid": "dev-u009-t20", "sentence": "I'm utterly into refreshments.", "keep": ["utterly", "refreshments"]}
+{"sid": "dev-u010-t00", "sentence": "I'm completely put off by documentary features.", "keep": ["completely", "documentary features"]}
+{"sid": "dev-u010-t01", "sentence": "I gave watching movies a go the other week and completely enjoyed it.", "keep": ["completely", "watching movies"]}
+{"sid": "dev-u010-t02", "sentence": "For the record, I truly appreciate meeting people to date at get-togethers.", "keep": ["truly", "meeting people to date"]}
+{"sid": "dev-u010-t03", "sentence": "I definitely go for rap music around the house, as a rule.", "keep": ["definitely", "rap music"]}
+{"sid": "dev-u010-t04", "sentence": "For the record, I completely detest food from japan in the home.", "keep": ["completely", "food from japan"]}
+{"sid": "dev-u010-t05", "sentence": "For the record, I sort of detest dates in nature.", "keep": ["sort of", "dates in nature"]}
+{"sid": "dev-u010-t08", "sentence": "I gave tv shows a go the other week and truly disliked it.", "keep": ["truly", "tv shows"]}
+{"sid": "dev-u010-t09", "sentence": "For the record, I definitely detest food from japan among friends.", "keep": ["definitely", "food from japan"]}
+{"sid": "dev-u010-t10", "sentence": "I utterly go for the dating scene at get-togethers, as a rule.", "keep": ["utterly", "the dating scene"]}
+{"sid": "dev-u010-t11", "sentence": "I mildly steer clear of dates in the open air, as a rule.", "keep": ["mildly", "dates in the open air"]}
+{"sid": "dev-u010-t12", "sentence": "I mildly steer clear of films, as a rule.", "keep": ["mildly", "films"]}
+{"sid": "dev-u010-t13", "sentence": "For the record, I utterly detest outside dates.", "keep": ["utterly", "outside dates"]}
+{"sid": "dev-u010-t14", "sentence": "I'm truly put off by documentary features around the house.", "keep": ["truly", "documentary features"]}
+{"sid": "dev-u010-t15", "sentence": "My last go at meat in general left me sort of happy.", "keep": ["sort of", "meat in general"]}
+{"sid": "dev-u010-t16", "sentence": "I'm sort of hoping to move away from calling in the coming months.", "keep": ["sort of", "calling"]}
+{"sid": "dev-u010-t18", "sentence": "A while back my mother experienced outside dates and utterly liked it.", "keep": ["my mother", "utterly", "outside dates"]}
+{"sid": "dev-u010-t19", "sentence": "A while back my colleague experienced fish and seafood and sort of liked it.", "keep": ["my colleague", "sort of", "fish and seafood"]}
+{"sid": "dev-u010-t20", "sentence": "My mother gave dates in the open air a go the other week and truly enjoyed it.", "keep": ["my mother", "truly", "dates in the open air"]}
+{"sid": "dev-u010-t21", "sentence": "My colleague's last go at omakase tastings left them completely unhappy.", "keep": ["my colleague", "completely", "omakase tastings"]}
+{"sid": "dev-u011-t00", "sentence": "My kid is completely put off by dinners for two at get-togethers.", "keep": ["my kid", "completely", "dinners for two"]}
+{"sid": "dev-u011-t01", "sentence": "I truly steer clear of vacations on work days, as a rule.", "keep": ["truly", "vacations"]}
+{"sid": "dev-u011-t02", "sentence": "I'm utterly put off by galleries among friends.", "keep": ["utterly", "galleries"]}
+{"sid": "dev-u011-t04", "sentence": "I truly steer clear of chicken in general, as a rule.", "keep": ["truly", "chicken in general"]}
+{"sid": "dev-u011-t05", "sentence": "My boyfriend mildly steers clear of short-term holiday rentals during the workday, as a rule.", "keep": ["my boyfriend", "mildly", "short-term holiday rentals"]}
+{"sid": "dev-u011-t06", "sentence": "For the record, I truly detest fresh prawns.", "keep": ["truly", "fresh prawns"]}
+{"sid": "dev-u011-t07", "sentence": "For the record, I mildly detest chicken in general.", "keep": ["mildly", "chicken in general"]}
+{"sid": "dev-u011-t08", "sentence": "I'm mildly into galleries at get-togethers.", "keep": ["mildly", "galleries"]}
+{"sid": "dev-u011-t09", "sentence": "My close friend completely steers clear of resorts, as a rule.", "keep": ["my close friend", "completely", "resorts"]}
+{"sid": "dev-u011-t10", "sentence": "A while back I experienced getting away during the workday and truly regretted it.", "keep": ["truly", "getting away"]}
+{"sid": "dev-u011-t11", "sentence": "For the record, I definitely detest dating in general.", "keep": ["definitely", "dating in general"]}
+{"sid": "dev-u011-t12", "sentence": "My kid is definitely into evening dinner dates.", "keep": ["my kid", "definitely", "evening dinner dates"]}
+{"sid": "dev-u011-t13", "sentence": "I mildly go for museum days among friends, as a rule.", "keep": ["mildly", "museum days"]}
+{"sid": "dev-u011-t14", "sentence": "My boyfriend completely goes for rental homes on holiday on work days, as a rule.", "keep": ["my boyfriend", "completely", "rental homes on holiday"]}
+{"sid": "dev-u012-t01", "sentence": "For the record, I mildly detest dates in nature on the road.", "keep": ["mildly", "dates in nature"]}
+{"sid": "dev-u012-t02", "sentence": "I'm utterly into films on weekends.", "keep": ["utterly", "films on weekends"]}
+{"sid": "dev-u012-t03", "sentence": "For the record, my father utterly appreciates revision.", "keep": ["my father", "utterly", "revision"]}
+{"sid": "dev-u012-t04", "sentence": "For the record, I completely detest dates in nature on the road.", "keep": ["completely", "dates in nature"]}
+{"sid": "dev-u012-t05", "sentence": "I'm sort of hoping to try more flashcard decks in the home in the coming months.", "keep": ["sort of", "flashcard decks"]}
+{"sid": "dev-u012-t06", "sentence": "My last go at vino on work days left me mildly happy.", "keep": ["mildly", "vino"]}
+{"sid": "dev-u012-t07", "sentence": "I sort of go for flashcard decks, as a rule.", "keep": ["sort of", "flashcard decks"]}
+{"sid": "dev-u012-t08", "sentence": "My father truly goes for outside dates on vacation, as a rule.", "keep": ["my father", "truly", "outside dates"]}
+{"sid": "dev-u012-t09", "sentence": "For the record, I utterly appreciate outdoor date ideas on the road.", "keep": ["utterly", "outdoor date ideas"]}
+{"sid": "dev-u012-t11", "sentence": "My kid's last go at meals with the family on the road left them utterly happy.", "keep": ["my kid", "utterly", "meals with the family"]}
+{"sid": "dev-u012-t12", "sentence": "My pal gave chef's choice sushi on the road a go the other week and definitely disliked it.", "keep": ["my pal", "definitely", "chef's choice sushi"]}
+{"sid": "dev-u012-t13", "sentence": "For the record, I utterly appreciate movies in general in the afternoon.", "keep": ["utterly", "movies in general in the afternoon"]}
+{"sid": "dev-u012-t14", "sentence": "My father is definitely into dates in the open air on vacation.", "keep": ["my father", "definitely", "dates in the open air"]}
+{"sid": "dev-u012-t15", "sentence": "I gave vino among friends a go the other week and utterly disliked it.", "keep": ["utterly", "vino"]}
+{"sid": "dev-u012-t16", "sentence": "For the record, my father sort of detests dating in general.", "keep": ["my father", "sort of", "dating in general"]}
+{"sid": "dev-u012-t17", "sentence": "A while back my pal experienced omakase experiences on the road and truly regretted it.", "keep": ["my pal", "truly", "omakase experiences"]}
+{"sid": "dev-u012-t18", "sentence": "I'm truly into family parties.", "keep": ["truly", "family parties"]}
+{"sid": "dev-u012-t19", "sentence": "I'm mildly into festive family gatherings.", "keep": ["mildly", "festive family gatherings"]}
+{"sid": "dev-u012-t20", "sentence": "I sort of intend to take up spaced repetition around the house.", "keep": ["sort of", "spaced repetition"]}
+{"sid": "dev-u012-t21", "sentence": "Going forward my father mildly means to seek out meeting people to date.", "keep": ["my father", "mildly", "meeting people to date"]}
+{"sid": "dev-u013-t00", "sentence": "My teammate is truly put off by going to the movies.", "keep": ["my teammate", "truly", "going to the movies"]}
+{"sid": "dev-u013-t03", "sentence": "For the record, I sort of detest museums of all kinds at get-togethers.", "keep": ["sort of", "museums of all kinds"]}
+{"sid": "dev-u013-t05", "sentence": "My kid gave dating in general a go the other week and utterly enjoyed it.", "keep": ["my kid", "utterly", "dating in general"]}
+{"sid": "dev-u013-t06", "sentence": "For the record, I sort of detest taking trips on work days.", "keep": ["sort of", "taking trips"]}
+{"sid": "dev-u013-t07", "sentence": "I mildly go for city weekends at get-togethers, as a rule.", "keep": ["mildly", "city weekends"]}
+{"sid": "dev-u013-t08", "sentence": "For the record, I truly detest museums of all kinds among friends.", "keep": ["truly", "museums of all kinds"]}
+{"sid": "dev-u013-t09", "sentence": "For the record, I definitely appreciate spaced repetition.", "keep": ["definitely", "spaced repetition"]}
+{"sid": "dev-u013-t10", "sentence": "I'm sort of put off by revision.", "keep": ["sort of", "revision"]}
+{"sid": "dev-u013-t11", "sentence": "For the record, I sort of appreciate galleries at get-togethers.", "keep": ["sort of", "galleries"]}
+{"sid": "dev-u013-t12", "sentence": "My kid's last go at meeting people to date left them sort of happy.", "keep": ["my kid", "sort of", "meeting people to date"]}
+{"sid": "dev-u013-t13", "sentence": "A while back I experienced going travelling on work days and utterly regretted it.", "keep": ["utterly", "going travelling"]}
+{"sid": "dev-u013-t14", "sentence": "My kid gave meeting people to date a go the other week and utterly disliked it.", "keep": ["my kid", "utterly", "meeting people to date"]}
+{"sid": "dev-u013-t15", "sentence": "For the record, I definitely appreciate set textbooks.", "keep": ["definitely", "set textbooks"]}
+{"sid": "dev-u013-t16", "sentence": "Going forward my close friend truly means to seek out set textbooks among friends.", "keep": ["my close friend", "truly", "set textbooks"]}
+{"sid": "dev-u014-t00", "sentence": "My pal is truly put off by outings to the movies at get-togethers.", "keep": ["my pal", "truly", "outings to the movies"]}
+{"sid": "dev-u014-t01", "sentence": "I'm definitely put off by cooked chicken on the road.", "keep": ["definitely", "cooked chicken"]}
+{"sid": "dev-u014-t03", "sentence": "I sort of go for keeping in contact on vacation, as a rule.", "keep": ["sort of", "keeping in contact"]}
+{"sid": "dev-u014-t04", "sentence": "I mildly go for prices for nights out at the cinema, as a rule.", "keep": ["mildly", "prices for nights out at the cinema"]}
+{"sid": "dev-u014-t05", "sentence": "For the record, I utterly detest spending money on nights out at the cinema.", "keep": ["utterly", "spending money on nights out at the cinema"]}
+{"sid": "dev-u014-t07", "sentence": "I'm completely put off by scary movies.", "keep": ["completely", "scary movies"]}
+{"sid": "dev-u014-t08", "sentence": "I'm sort of hoping to try more watching movies in the coming months.", "keep": ["sort of", "watching movies"]}
+{"sid": "dev-u014-t09", "sentence": "I'm sort of hoping to move away from romance reads in the coming months.", "keep": ["sort of", "romance reads"]}
+{"sid": "dev-u014-t10", "sentence": "I'm definitely hoping to try more biographical writing on vacation in the coming months.", "keep": ["definitely", "biographical writing"]}
+{"sid": "dev-u014-t12", "sentence": "I definitely intend to take up letting the chef choose the sushi.", "keep": ["definitely", "letting the chef choose the sushi"]}
+{"sid": "dev-u014-t13", "sentence": "I'm definitely put off by the fantasy genre.", "keep": ["definitely", "the fantasy genre"]}
+{"sid": "dev-u014-t14", "sentence": "For the record, I truly detest spicy cooking.", "keep": ["truly", "spicy cooking"]}
+{"sid": "dev-u014-t15", "sentence": "I definitely steer clear of spicy cooking around the house, as a rule.", "keep": ["definitely", "spicy cooking"]}
+{"sid": "dev-u014-t16", "sentence": "I gave chef's choice sushi a go the other week and sort of enjoyed it.", "keep": ["sort of", "chef's choice sushi"]}
+{"sid": "dev-u014-t18", "sentence": "For the record, I utterly detest relatives.", "keep": ["utterly", "relatives"]}
+{"sid": "dev-u014-t19", "sentence": "I'm mildly put off by romance books.", "keep": ["mildly", "romance books"]}
+{"sid": "dev-u014-t20", "sentence": "My pal is mildly into keeping in contact on the road.", "keep": ["my pal", "mildly", "keeping in contact"]}
+{"sid": "dev-u014-t21", "sentence": "I gave documentary movies a go the other week and mildly disliked it.", "keep": ["mildly", "documentary movies"]}
+{"sid": "dev-u014-t22", "sentence": "My last go at real-life films around the house left me sort of happy.", "keep": ["sort of", "real-life films"]}
+{"sid": "dev-u014-t23", "sentence": "Going forward I truly mean to drop the horror genre.", "keep": ["truly", "the horror genre"]}
+{"sid": "dev-u015-t00", "sentence": "A while back I experienced dating in general on vacation and completely liked it.", "keep": ["completely", "dating in general"]}
+{"sid": "dev-u015-t01", "sentence": "I'm sort of into fictional books on weekends.", "keep": ["sort of", "fictional books on weekends"]}
+{"sid": "dev-u015-t02", "sentence": "My close friend is utterly put off by fish and seafood.", "keep": ["my close friend", "utterly", "fish and seafood"]}
+{"sid": "dev-u015-t04", "sentence": "My last go at meeting people to date on the road left me truly happy.", "keep": ["truly", "meeting people to date"]}
+{"sid": "dev-u015-t05", "sentence": "I mildly go for nonfiction reads, as a rule.", "keep": ["mildly", "nonfiction reads"]}
+{"sid": "dev-u015-t06", "sentence": "I truly steer clear of improve-your-life books, as a rule.", "keep": ["truly", "improve-your-life books"]}
+{"sid": "dev-u015-t07", "sentence": "My father mildly goes for dating sites, as a rule.", "keep": ["my father", "mildly", "dating sites"]}
+{"sid": "dev-u015-t08", "sentence": "I completely intend to quit bottles of wine.", "keep": ["completely", "bottles of wine"]}
+{"sid": "dev-u015-t09", "sentence": "For the record, my father mildly appreciates internet dating.", "keep": ["my father", "mildly", "internet dating"]}
+{"sid": "dev-u015-t10", "sentence": "I completely intend to quit wine bar dates.", "keep": ["completely", "wine bar dates"]}
+{"sid": "dev-u015-t11", "sentence": "I'm utterly hoping to move away from sushi in general in the coming months.", "keep": ["utterly", "sushi in general"]}
+{"sid": "dev-u015-t12", "sentence": "I'm mildly put off by food from italy.", "keep": ["mildly", "food from italy"]}
+{"sid": "dev-u015-t14", "sentence": "A while back I experienced self-improvement reading and truly liked it.", "keep": ["truly", "self-improvement reading"]}
+{"sid": "dev-u015-t15", "sentence": "I'm utterly into novels around the house.", "keep": ["utterly", "novels"]}
+{"sid": "dev-u015-t16", "sentence": "For the record, I truly appreciate nonfiction reads at get-togethers.", "keep": ["truly", "nonfiction reads"]}
+{"sid": "dev-u015-t17", "sentence": "I'm mildly put off by sushi in general.", "keep": ["mildly", "sushi in general"]}
+{"sid": "dev-u015-t18", "sentence": "My close friend is definitely into omakase tastings.", "keep": ["my close friend", "definitely", "omakase tastings"]}
+{"sid": "dev-u016-t00", "sentence": "I truly intend to take up interior lighting.", "keep": ["truly", "interior lighting"]}
+{"sid": "dev-u016-t01", "sentence": "My close friend is sort of into good hikes.", "keep": ["my close friend", "sort of", "good hikes"]}
+{"sid": "dev-u016-t02", "sentence": "A while back I experienced candlelight and utterly liked it.", "keep": ["utterly", "candlelight"]}
+{"sid": "dev-u016-t03", "sentence": "My last go at meals with the family left me definitely unhappy.", "keep": ["definitely", "meals with the family"]}
+{"sid": "dev-u016-t04", "sentence": "For the record, my teammate truly appreciates checking in on people.", "keep": ["my teammate", "truly", "checking in on people"]}
+{"sid": "dev-u016-t05", "sentence": "My close friend is truly put off by walking trails.", "keep": ["my close friend", "truly", "walking trails"]}
+{"sid": "dev-u016-t06", "sentence": "A while back I experienced dates in the open air and mildly regretted it.", "keep": ["mildly", "dates in the open air"]}
+{"sid": "dev-u016-t07", "sentence": "I definitely intend to quit keeping in contact.", "keep": ["definitely", "keeping in contact"]}
+{"sid": "dev-u016-t08", "sentence": "For the record, I mildly detest festive get-togethers with relatives.", "keep": ["mildly", "festive get-togethers with relatives"]}
+{"sid": "dev-u016-t09", "sentence": "I'm mildly put off by dates in the open air.", "keep": ["mildly", "dates in the open air"]}
+{"sid": "dev-u016-t10", "sentence": "I'm sort of into boho during the workday.", "keep": ["sort of", "boho"]}
+{"sid": "dev-u016-t11", "sentence": "My last go at meals with the family left me definitely happy.", "keep": ["definitely", "meals with the family"]}
+{"sid": "dev-u016-t12", "sentence": "My close friend completely intends to take up beaches.", "keep": ["my close friend", "completely", "beaches"]}
+{"sid": "dev-u016-t13", "sentence": "My teammate is truly put off by visiting relatives.", "keep": ["my teammate", "truly", "visiting relatives"]}
+{"sid": "dev-u016-t14", "sentence": "For the record, I definitely detest food from japan.", "keep": ["definitely", "food from japan"]}
+{"sid": "dev-u016-t17", "sentence": "A while back I experienced candlelight dinners and truly liked it.", "keep": ["truly", "candlelight dinners"]}
+{"sid": "dev-u016-t18", "sentence": "For the record, I sort of appreciate refreshments.", "keep": ["sort of", "refreshments"]}
+{"sid": "dev-u017-t01", "sentence": "For the record, my pal sort of appreciates the horror genre.", "keep": ["my pal", "sort of", "the horror genre"]}
+{"sid": "dev-u017-t02", "sentence": "A while back I experienced budgets and utterly liked it.", "keep": ["utterly", "budgets"]}
+{"sid": "dev-u017-t03", "sentence": "I sort of steer clear of household budgets, as a rule.", "keep": ["sort of", "household budgets"]}
+{"sid": "dev-u017-t04", "sentence": "My pal mildly goes for horror series, as a rule.", "keep": ["my pal", "mildly", "horror series"]}
+{"sid": "dev-u017-t05", "sentence": "I completely intend to quit passive funds.", "keep": ["completely", "passive funds"]}
+{"sid": "dev-u017-t06", "sentence": "Going forward I definitely mean to seek out spicy dishes.", "keep": ["definitely", "spicy dishes"]}
+{"sid": "dev-u017-t07", "sentence": "My pal is definitely hoping to move away from passive funds in the coming months.", "keep": ["my pal", "definitely", "passive funds"]}
+{"sid": "dev-u017-t08", "sentence": "For the record, my boyfriend mildly detests thriller novels at get-togethers.", "keep": ["my boyfriend", "mildly", "thriller novels"]}
+{"sid": "dev-u017-t09", "sentence": "My last go at cooked beef during the workday left me completely unhappy.", "keep": ["completely", "cooked beef"]}
+{"sid": "dev-u017-t11", "sentence": "Going forward I definitely mean to drop passive funds.", "keep": ["definitely", "passive funds"]}
+{"sid": "dev-u017-t12", "sentence": "Going forward I utterly mean to seek out spicy romance novels.", "keep": ["utterly", "spicy romance novels"]}
+{"sid": "dev-u017-t13", "sentence": "I gave beef in general on the road a go the other week and truly enjoyed it.", "keep": ["truly", "beef in general"]}
+{"sid": "dev-u017-t14", "sentence": "For the record, I utterly appreciate handling money.", "keep": ["utterly", "handling money"]}
+{"sid": "dev-u017-t15", "sentence": "My pal is definitely into handling money.", "keep": ["my pal", "definitely", "handling money"]}
+{"sid": "dev-u017-t17", "sentence": "Going forward my pal sort of means to seek out emergency funds.", "keep": ["my pal", "sort of", "emergency funds"]}
+{"sid": "dev-u017-t18", "sentence": "My teammate utterly goes for horror, as a rule.", "keep": ["my teammate", "utterly", "horror"]}
+{"sid": "dev-u017-t19", "sentence": "I'm sort of into sf novels.", "keep": ["sort of", "sf novels"]}
+{"sid": "dev-u017-t20", "sentence": "For the record, my teammate truly detests broad index funds.", "keep": ["my teammate", "truly", "broad index funds"]}
+{"sid": "dev-u017-t21", "sentence": "My boyfriend is utterly put off by sci-fi novels.", "keep": ["my boyfriend", "utterly", "sci-fi novels"]}
+{"sid": "dev-u017-t22", "sentence": "I'm mildly into sci-fi reads on weekends.", "keep": ["mildly", "sci-fi reads on weekends"]}
+{"sid": "dev-u018-t00", "sentence": "For the record, I sort of appreciate non-fiction books in the afternoon.", "keep": ["sort of", "non-fiction books in the afternoon"]}
+{"sid": "dev-u018-t01", "sentence": "I'm sort of put off by therapy in a group.", "keep": ["sort of", "therapy in a group"]}
+{"sid": "dev-u018-t03", "sentence": "For the record, I sort of detest cbt techniques in the home.", "keep": ["sort of", "cbt techniques"]}
+{"sid": "dev-u018-t04", "sentence": "I'm truly hoping to try more budgeting money in the coming months.", "keep": ["truly", "budgeting money"]}
+{"sid": "dev-u018-t06", "sentence": "My kid definitely steers clear of the craft behind virtual classes, as a rule.", "keep": ["my kid", "definitely", "the craft behind virtual classes"]}
+{"sid": "dev-u018-t07", "sentence": "Going forward I truly mean to drop rap songs around the house.", "keep": ["truly", "rap songs"]}
+{"sid": "dev-u018-t09", "sentence": "Going forward I definitely mean to seek out making a budget.", "keep": ["definitely", "making a budget"]}
+{"sid": "dev-u018-t10", "sentence": "A while back I experienced jazz music around the house and completely liked it.", "keep": ["completely", "jazz music"]}
+{"sid": "dev-u018-t11", "sentence": "My colleague sort of steers clear of stories that aren't true in the afternoon, as a rule.", "keep": ["my colleague", "sort of", "stories that aren't true in the afternoon"]}
+{"sid": "dev-u018-t13", "sentence": "I'm mildly put off by cognitive-behavioural treatment around the house.", "keep": ["mildly", "cognitive-behavioural treatment"]}
+{"sid": "dev-u018-t14", "sentence": "I definitely intend to quit rap music around the house.", "keep": ["definitely", "rap music"]}
+{"sid": "dev-u018-t15", "sentence": "For the record, my kid sort of appreciates top-notch virtual classes.", "keep": ["my kid", "sort of", "top-notch virtual classes"]}
+{"sid": "dev-u018-t16", "sentence": "I'm completely into cognitive behavioral therapy around the house.", "keep": ["completely", "cognitive behavioral therapy"]}
+{"sid": "dev-u019-t00", "sentence": "For the record, I completely detest staying connected with family.", "keep": ["completely", "staying connected with family"]}
+{"sid": "dev-u019-t02", "sentence": "A while back I experienced the horror genre and completely liked it.", "keep": ["completely", "the horror genre"]}
+{"sid": "dev-u019-t03", "sentence": "Going forward I mildly mean to drop internet dating.", "keep": ["mildly", "internet dating"]}
+{"sid": "dev-u019-t04", "sentence": "I gave visiting relatives around the house a go the other week and truly enjoyed it.", "keep": ["truly", "visiting relatives"]}
+{"sid": "dev-u019-t05", "sentence": "For the record, I truly appreciate visiting relatives.", "keep": ["truly", "visiting relatives"]}
+{"sid": "dev-u019-t06", "sentence": "I'm mildly hoping to try more stock picking in the coming months.", "keep": ["mildly", "stock picking"]}
+{"sid": "dev-u019-t07", "sentence": "I sort of steer clear of calling in the home, as a rule.", "keep": ["sort of", "calling"]}
+{"sid": "dev-u019-t08", "sentence": "My last go at dates in nature on vacation left me definitely happy.", "keep": ["definitely", "dates in nature"]}
+{"sid": "dev-u019-t09", "sentence": "A while back I experienced horror series and sort of regretted it.", "keep": ["sort of", "horror series"]}
+{"sid": "dev-u019-t11", "sentence": "My last go at dates in nature on vacation left me completely unhappy.", "keep": ["completely", "dates in nature"]}
+{"sid": "dev-u019-t13", "sentence": "A while back I experienced visiting relatives in the home and mildly regretted it.", "keep": ["mildly", "visiting relatives"]}
+{"sid": "dev-u019-t14", "sentence": "I definitely go for calling people on vacation, as a rule.", "keep": ["definitely", "calling people"]}
+{"sid": "dev-u020-t00", "sentence": "I sort of steer clear of life histories among friends, as a rule.", "keep": ["sort of", "life histories"]}
+{"sid": "dev-u020-t01", "sentence": "My colleague definitely steers clear of listening to music at get-togethers, as a rule.", "keep": ["my colleague", "definitely", "listening to music"]}
+{"sid": "dev-u020-t02", "sentence": "My kid definitely steers clear of funny movies, as a rule.", "keep": ["my kid", "definitely", "funny movies"]}
+{"sid": "dev-u020-t03", "sentence": "Going forward I sort of mean to seek out legal problems.", "keep": ["sort of", "legal problems"]}
+{"sid": "dev-u020-t04", "sentence": "My colleague definitely goes for local places that do nights out at the cinema, as a rule.", "keep": ["my colleague", "definitely", "local places that do nights out at the cinema"]}
+{"sid": "dev-u020-t06", "sentence": "My kid mildly goes for comedy movies, as a rule.", "keep": ["my kid", "mildly", "comedy movies"]}
+{"sid": "dev-u020-t07", "sentence": "For the record, I utterly detest fantasy fiction.", "keep": ["utterly", "fantasy fiction"]}
+{"sid": "dev-u020-t08", "sentence": "I gave biographical writing at get-togethers a go the other week and completely disliked it.", "keep": ["completely", "biographical writing"]}
+{"sid": "dev-u020-t09", "sentence": "My colleague completely goes for local places that do nights out at the cinema, as a rule.", "keep": ["my colleague", "completely", "local places that do nights out at the cinema"]}
+{"sid": "dev-u020-t10", "sentence": "I sort of intend to take up legal issues.", "keep": ["sort of", "legal issues"]}
+{"sid": "dev-u020-t11", "sentence": "For the record, my boyfriend sort of detests dispute mediation.", "keep": ["my boyfriend", "sort of", "dispute mediation"]}
+{"sid": "dev-u020-t13", "sentence": "For the record, my colleague completely appreciates the spots for seeing films at the cinema.", "keep": ["my colleague", "completely", "the spots for seeing films at the cinema"]}
+{"sid": "dev-u020-t14", "sentence": "For the record, my colleague utterly appreciates listening to music.", "keep": ["my colleague", "utterly", "listening to music"]}
+{"sid": "dev-u020-t15", "sentence": "My boyfriend's last go at dispute mediation left them completely happy.", "keep": ["my boyfriend", "completely", "dispute mediation"]}
+{"sid": "dev-u020-t16", "sentence": "I'm utterly into legal problems.", "keep": ["utterly", "legal problems"]}
+{"sid": "dev-u020-t17", "sentence": "I definitely steer clear of television shows, as a rule.", "keep": ["definitely", "television shows"]}
+{"sid": "dev-u021-t01", "sentence": "Going forward I utterly mean to seek out index-tracking funds during the workday.", "keep": ["utterly", "index-tracking funds"]}
+{"sid": "dev-u021-t02", "sentence": "I'm completely put off by japanese fare during the workday.", "keep": ["completely", "japanese fare"]}
+{"sid": "dev-u021-t03", "sentence": "My little one is mildly into eclectic boho rooms.", "keep": ["my little one", "mildly", "eclectic boho rooms"]}
+{"sid": "dev-u021-t04", "sentence": "I sort of go for home styling, as a rule.", "keep": ["sort of", "home styling"]}
+{"sid": "dev-u021-t05", "sentence": "My last go at food from japan in the home left me sort of unhappy.", "keep": ["sort of", "food from japan"]}
+{"sid": "dev-u021-t06", "sentence": "I definitely steer clear of hip hop on the road, as a rule.", "keep": ["definitely", "hip hop"]}
+{"sid": "dev-u021-t07", "sentence": "I sort of steer clear of making investments, as a rule.", "keep": ["sort of", "making investments"]}
+{"sid": "dev-u021-t10", "sentence": "I'm utterly into coffee of all sorts at get-togethers.", "keep": ["utterly", "coffee of all sorts"]}
+{"sid": "dev-u021-t11", "sentence": "Going forward my little one truly means to seek out italian restaurants.", "keep": ["my little one", "truly", "italian restaurants"]}
+{"sid": "dev-u021-t12", "sentence": "I mildly steer clear of home styling, as a rule.", "keep": ["mildly", "home styling"]}
+{"sid": "dev-u021-t13", "sentence": "For the record, I definitely appreciate coffee dates at get-togethers.", "keep": ["definitely", "coffee dates"]}
+{"sid": "dev-u021-t14", "sentence": "My boyfriend is mildly into outside dates.", "keep": ["my boyfriend", "mildly", "outside dates"]}
+{"sid": "dev-u021-t15", "sentence": "A while back my little one experienced eclectic boho rooms and mildly regretted it.", "keep": ["my little one", "mildly", "eclectic boho rooms"]}
+{"sid": "dev-u021-t16", "sentence": "I'm truly hoping to try more japanese restaurants in the home in the coming months.", "keep": ["truly", "japanese restaurants"]}
+{"sid": "dev-u021-t17", "sentence": "I'm completely hoping to try more passive funds on work days in the coming months.", "keep": ["completely", "passive funds"]}
+{"sid": "dev-u021-t18", "sentence": "A while back I experienced investment opportunities and definitely liked it.", "keep": ["definitely", "investment opportunities"]}
+{"sid": "dev-u021-t19", "sentence": "Going forward I mildly mean to seek out passive funds on work days.", "keep": ["mildly", "passive funds"]}
+{"sid": "dev-u021-t20", "sentence": "For the record, I completely appreciate food from japan on the road.", "keep": ["completely", "food from japan"]}
+{"sid": "dev-u022-t00", "sentence": "I mildly steer clear of eating sushi, as a rule.", "keep": ["mildly", "eating sushi"]}
+{"sid": "dev-u022-t01", "sentence": "For the record, I completely detest coffee of all sorts.", "keep": ["completely", "coffee of all sorts"]}
+{"sid": "dev-u022-t02", "sentence": "For the record, I mildly detest fantasy fiction.", "keep": ["mildly", "fantasy fiction"]}
+{"sid": "dev-u022-t03", "sentence": "My girlfriend is mildly into fact-based books.", "keep": ["my girlfriend", "mildly", "fact-based books"]}
+{"sid": "dev-u022-t04", "sentence": "My father sort of intends to quit books in general in the home.", "keep": ["my father", "sort of", "books in general"]}
+{"sid": "dev-u022-t05", "sentence": "Going forward my father sort of means to drop literature around the house.", "keep": ["my father", "sort of", "literature"]}
+{"sid": "dev-u022-t06", "sentence": "I'm definitely put off by eating pizza on weekends.", "keep": ["definitely", "eating pizza on weekends"]}
+{"sid": "dev-u022-t07", "sentence": "I mildly go for sushi picnic dates, as a rule.", "keep": ["mildly", "sushi picnic dates"]}
+{"sid": "dev-u022-t08", "sentence": "For the record, I truly detest personal development books.", "keep": ["truly", "personal development books"]}
+{"sid": "dev-u022-t09", "sentence": "For the record, I truly detest fantasy movies.", "keep": ["truly", "fantasy movies"]}
+{"sid": "dev-u022-t10", "sentence": "I'm mildly into good reads in the afternoon.", "keep": ["mildly", "good reads in the afternoon"]}
+{"sid": "dev-u022-t11", "sentence": "I definitely steer clear of pizza of any kind in the afternoon, as a rule.", "keep": ["definitely", "pizza of any kind in the afternoon"]}
+{"sid": "dev-u022-t12", "sentence": "For the record, my girlfriend completely appreciates factual writing.", "keep": ["my girlfriend", "completely", "factual writing"]}
+{"sid": "dev-u022-t15", "sentence": "I'm completely into fictional books in the afternoon.", "keep": ["completely", "fictional books in the afternoon"]}
+{"sid": "dev-u022-t16", "sentence": "I'm mildly hoping to try more going to the movies on vacation in the coming months.", "keep": ["mildly", "going to the movies"]}
+{"sid": "dev-u022-t17", "sentence": "I truly intend to quit going to the movies on the road.", "keep": ["truly", "going to the movies"]}
+{"sid": "dev-u022-t18", "sentence": "My father mildly goes for movies in general, as a rule.", "keep": ["my father", "mildly", "movies in general"]}
+{"sid": "dev-u022-t19", "sentence": "I'm truly hoping to move away from nights out at the cinema on the road in the coming months.", "keep": ["truly", "nights out at the cinema"]}
+{"sid": "dev-u022-t20", "sentence": "I completely go for evening dinner dates, as a rule.", "keep": ["completely", "evening dinner dates"]}
+{"sid": "dev-u023-t00", "sentence": "For the record, I truly detest getting away in the afternoon.", "keep": ["truly", "getting away in the afternoon"]}
+{"sid": "dev-u023-t01", "sentence": "For the record, I sort of detest spicy dishes on work days.", "keep": ["sort of", "spicy dishes"]}
+{"sid": "dev-u023-t02", "sentence": "My kid truly steers clear of the dating scene, as a rule.", "keep": ["my kid", "truly", "the dating scene"]}
+{"sid": "dev-u023-t03", "sentence": "I'm definitely hoping to try more japanese fare in the coming months.", "keep": ["definitely", "japanese fare"]}
+{"sid": "dev-u023-t05", "sentence": "My girlfriend gave food from japan on vacation a go the other week and completely disliked it.", "keep": ["my girlfriend", "completely", "food from japan"]}
+{"sid": "dev-u023-t06", "sentence": "I sort of steer clear of the spots for galleries, as a rule.", "keep": ["sort of", "the spots for galleries"]}
+{"sid": "dev-u023-t07", "sentence": "I'm utterly into mountain breaks.", "keep": ["utterly", "mountain breaks"]}
+{"sid": "dev-u023-t08", "sentence": "I'm truly put off by going to museums.", "keep": ["truly", "going to museums"]}
+{"sid": "dev-u023-t10", "sentence": "For the record, I completely appreciate getting away.", "keep": ["completely", "getting away"]}
+{"sid": "dev-u023-t11", "sentence": "I mildly go for taking trips on weekends, as a rule.", "keep": ["mildly", "taking trips on weekends"]}
+{"sid": "dev-u023-t12", "sentence": "I'm mildly put off by mountain picnic dates.", "keep": ["mildly", "mountain picnic dates"]}
+{"sid": "dev-u023-t14", "sentence": "I truly go for galleries, as a rule.", "keep": ["truly", "galleries"]}
+{"sid": "dev-u023-t15", "sentence": "For the record, I definitely appreciate getting away.", "keep": ["definitely", "getting away"]}
+{"sid": "dev-u023-t16", "sentence": "I'm truly hoping to move away from japanese fare in the coming months.", "keep": ["truly", "japanese fare"]}
+{"sid": "dev-u023-t18", "sentence": "My kid is truly hoping to move away from eating sushi in the coming months.", "keep": ["my kid", "truly", "eating sushi"]}
+{"sid": "dev-u023-t19", "sentence": "My kid is completely hoping to move away from sushi picnic dates in the coming months.", "keep": ["my kid", "completely", "sushi picnic dates"]}
+{"sid": "dev-u023-t20", "sentence": "A while back my girlfriend experienced eating sushi on the road and definitely liked it.", "keep": ["my girlfriend", "definitely", "eating sushi"]}
+{"sid": "dev-u024-t00", "sentence": "I truly steer clear of taking trips, as a rule.", "keep": ["truly", "taking trips"]}
+{"sid": "dev-u024-t01", "sentence": "My close friend is truly hoping to try more time with the family in the coming months.", "keep": ["my close friend", "truly", "time with the family"]}
+{"sid": "dev-u024-t05", "sentence": "For the record, I sort of detest real-life films around the house.", "keep": ["sort of", "real-life films"]}
+{"sid": "dev-u024-t06", "sentence": "My last go at investment opportunities left me sort of unhappy.", "keep": ["sort of", "investment opportunities"]}
+{"sid": "dev-u024-t07", "sentence": "I truly go for real-life films in the home, as a rule.", "keep": ["truly", "real-life films"]}
+{"sid": "dev-u024-t08", "sentence": "For the record, I sort of detest documentary movies in the home.", "keep": ["sort of", "documentary movies"]}
+{"sid": "dev-u024-t09", "sentence": "My close friend utterly steers clear of live performances on weekends, as a rule.", "keep": ["my close friend", "utterly", "live performances on weekends"]}
+{"sid": "dev-u024-t10", "sentence": "I gave rental property a go the other week and truly enjoyed it.", "keep": ["truly", "rental property"]}
+{"sid": "dev-u024-t11", "sentence": "A while back I experienced family trips home and mildly liked it.", "keep": ["mildly", "family trips home"]}
+{"sid": "dev-u024-t12", "sentence": "My little one truly goes for shows to binge, as a rule.", "keep": ["my little one", "truly", "shows to binge"]}
+{"sid": "dev-u024-t13", "sentence": "I mildly go for financial matters on work days, as a rule.", "keep": ["mildly", "financial matters"]}
+{"sid": "dev-u024-t14", "sentence": "For the record, my little one truly appreciates television shows.", "keep": ["my little one", "truly", "television shows"]}
+{"sid": "dev-u024-t15", "sentence": "I gave family trips home a go the other week and utterly disliked it.", "keep": ["utterly", "family trips home"]}
+{"sid": "dev-u024-t16", "sentence": "My close friend is sort of into concert nights on weekends.", "keep": ["my close friend", "sort of", "concert nights on weekends"]}
+{"sid": "dev-u024-t17", "sentence": "For the record, I completely appreciate handling money during the workday.", "keep": ["completely", "handling money"]}
+{"sid": "dev-u025-t00", "sentence": "For the record, I truly detest fantasy fiction.", "keep": ["truly", "fantasy fiction"]}
+{"sid": "dev-u025-t01", "sentence": "I'm completely put off by high-octane films.", "keep": ["completely", "high-octane films"]}
+{"sid": "dev-u025-t02", "sentence": "Going forward I truly mean to drop interior design during the workday.", "keep": ["truly", "interior design"]}
+{"sid": "dev-u025-t03", "sentence": "I completely intend to take up real-estate investing.", "keep": ["completely", "real-estate investing"]}
+{"sid": "dev-u025-t04", "sentence": "For the record, I sort of detest fantasy movies.", "keep": ["sort of", "fantasy movies"]}
+{"sid": "dev-u025-t05", "sentence": "I completely steer clear of handling money, as a rule.", "keep": ["completely", "handling money"]}
+{"sid": "dev-u025-t06", "sentence": "I'm completely hoping to try more investment property in the coming months.", "keep": ["completely", "investment property"]}
+{"sid": "dev-u025-t08", "sentence": "I utterly steer clear of plants, as a rule.", "keep": ["utterly", "plants"]}
+{"sid": "dev-u025-t09", "sentence": "A while back I experienced the sci-fi genre and utterly liked it.", "keep": ["utterly", "the sci-fi genre"]}
+{"sid": "dev-u025-t10", "sentence": "I'm sort of put off by books full of magic in the home.", "keep": ["sort of", "books full of magic"]}
+{"sid": "dev-u025-t11", "sentence": "My teammate truly goes for shows to binge, as a rule.", "keep": ["my teammate", "truly", "shows to binge"]}
+{"sid": "dev-u025-t12", "sentence": "My last go at sf novels left me utterly happy.", "keep": ["utterly", "sf novels"]}
+{"sid": "dev-u025-t13", "sentence": "I'm utterly put off by fantasy fiction around the house.", "keep": ["utterly", "fantasy fiction"]}
+{"sid": "dev-u025-t14", "sentence": "Going forward I truly mean to drop property investing.", "keep": ["truly", "property investing"]}
+{"sid": "dev-u025-t15", "sentence": "A while back I experienced handling money and utterly regretted it.", "keep": ["utterly", "handling money"]}
+{"sid": "dev-u025-t17", "sentence": "For the record, my close friend mildly appreciates stories that aren't true.", "keep": ["my close friend", "mildly", "stories that aren't true"]}
+{"sid": "dev-u025-t18", "sentence": "I'm completely into digital coins.", "keep": ["completely", "digital coins"]}
+{"sid": "dev-u025-t19", "sentence": "I truly go for high-octane films, as a rule.", "keep": ["truly", "high-octane films"]}
+{"sid": "dev-u025-t20", "sentence": "My close friend definitely intends to quit stories that aren't true.", "keep": ["my close friend", "definitely", "stories that aren't true"]}
+{"sid": "dev-u025-t21", "sentence": "I'm mildly hoping to move away from home styling during the workday in the coming months.", "keep": ["mildly", "home styling"]}
+{"sid": "dev-u026-t00", "sentence": "For the record, I mildly detest beverages on weekends.", "keep": ["mildly", "beverages on weekends"]}
+{"sid": "dev-u026-t01", "sentence": "I'm sort of into having drinks on weekends.", "keep": ["sort of", "having drinks on weekends"]}
+{"sid": "dev-u026-t03", "sentence": "For the record, my girlfriend truly appreciates booking hotels.", "keep": ["my girlfriend", "truly", "booking hotels"]}
+{"sid": "dev-u026-t04", "sentence": "My last go at plants in the house on work days left me definitely unhappy.", "keep": ["definitely", "plants in the house"]}
+{"sid": "dev-u026-t05", "sentence": "I'm mildly put off by urban travel.", "keep": ["mildly", "urban travel"]}
+{"sid": "dev-u026-t06", "sentence": "For the record, my close friend definitely detests italian restaurants at get-togethers.", "keep": ["my close friend", "definitely", "italian restaurants"]}
+{"sid": "dev-u026-t07", "sentence": "For the record, I truly appreciate urban getaways.", "keep": ["truly", "urban getaways"]}
+{"sid": "dev-u026-t08", "sentence": "For the record, I sort of appreciate refreshments on weekends.", "keep": ["sort of", "refreshments on weekends"]}
+{"sid": "dev-u026-t09", "sentence": "I'm truly hoping to try more carnivorous meals on vacation in the coming months.", "keep": ["truly", "carnivorous meals"]}
+{"sid": "dev-u026-t10", "sentence": "For the record, I utterly appreciate eclectic boho rooms.", "keep": ["utterly", "eclectic boho rooms"]}
+{"sid": "dev-u026-t12", "sentence": "I'm definitely into home styling.", "keep": ["definitely", "home styling"]}
+{"sid": "dev-u026-t13", "sentence": "For the record, I truly detest urban getaways.", "keep": ["truly", "urban getaways"]}
+{"sid": "dev-u026-t14", "sentence": "I'm utterly hoping to move away from meat-heavy dinners on the road in the coming months.", "keep": ["utterly", "meat-heavy dinners"]}
+{"sid": "dev-u026-t15", "sentence": "A while back my close friend experienced shrimp dishes and completely regretted it.", "keep": ["my close friend", "completely", "shrimp dishes"]}
+{"sid": "dev-u026-t16", "sentence": "My girlfriend utterly goes for booking hotels, as a rule.", "keep": ["my girlfriend", "utterly", "booking hotels"]}
+{"sid": "dev-u026-t17", "sentence": "I truly go for sushi in general, as a rule.", "keep": ["truly", "sushi in general"]}
+{"sid": "dev-u026-t18", "sentence": "For the record, I utterly appreciate furniture.", "keep": ["utterly", "furniture"]}
+{"sid": "dev-u026-t20", "sentence": "I'm sort of into sushi in general.", "keep": ["sort of", "sushi in general"]}
+{"sid": "dev-u026-t21", "sentence": "I utterly intend to take up meat-heavy dinners on the road.", "keep": ["utterly", "meat-heavy dinners"]}
+{"sid": "dev-u026-t22", "sentence": "My last go at pot plants around the house left me utterly unhappy.", "keep": ["utterly", "pot plants"]}
+{"sid": "dev-u027-t00", "sentence": "I'm definitely into my family.", "keep": ["definitely", "my family"]}
+{"sid": "dev-u027-t01", "sentence": "For the record, I sort of appreciate shows to binge.", "keep": ["sort of", "shows to binge"]}
+{"sid": "dev-u027-t03", "sentence": "A while back my boyfriend experienced the jazz genre and utterly regretted it.", "keep": ["my boyfriend", "utterly", "the jazz genre"]}
+{"sid": "dev-u027-t04", "sentence": "My kid mildly steers clear of top-notch live performances, as a rule.", "keep": ["my kid", "mildly", "top-notch live performances"]}
+{"sid": "dev-u027-t05", "sentence": "I'm definitely into interior design.", "keep": ["definitely", "interior design"]}
+{"sid": "dev-u027-t06", "sentence": "My kid is truly hoping to try more family bonds in the home in the coming months.", "keep": ["my kid", "truly", "family bonds"]}
+{"sid": "dev-u027-t07", "sentence": "I gave comedy flicks a go the other week and mildly enjoyed it.", "keep": ["mildly", "comedy flicks"]}
+{"sid": "dev-u027-t08", "sentence": "For the record, I utterly detest movies that make me laugh on weekends.", "keep": ["utterly", "movies that make me laugh on weekends"]}
+{"sid": "dev-u027-t09", "sentence": "I utterly intend to take up funny movies.", "keep": ["utterly", "funny movies"]}
+{"sid": "dev-u027-t11", "sentence": "My kid is mildly put off by my family.", "keep": ["my kid", "mildly", "my family"]}
+{"sid": "dev-u027-t13", "sentence": "My pal truly steers clear of horror cinema, as a rule.", "keep": ["my pal", "truly", "horror cinema"]}
+{"sid": "dev-u027-t14", "sentence": "I mildly steer clear of comedy movies on weekends, as a rule.", "keep": ["mildly", "comedy movies on weekends"]}
+{"sid": "dev-u027-t15", "sentence": "My kid is definitely hoping to move away from staying connected with family in the home in the coming months.", "keep": ["my kid", "definitely", "staying connected with family"]}
+{"sid": "dev-u027-t16", "sentence": "I'm mildly into tv shows.", "keep": ["mildly", "tv shows"]}
+{"sid": "dev-u028-t00", "sentence": "My close friend utterly goes for the dating scene, as a rule.", "keep": ["my close friend", "utterly", "the dating scene"]}
+{"sid": "dev-u028-t01", "sentence": "Going forward I mildly mean to drop outdoor date ideas.", "keep": ["mildly", "outdoor date ideas"]}
+{"sid": "dev-u028-t02", "sentence": "I utterly steer clear of the dating scene, as a rule.", "keep": ["utterly", "the dating scene"]}
+{"sid": "dev-u028-t03", "sentence": "For the record, my boyfriend utterly detests big family events.", "keep": ["my boyfriend", "utterly", "big family events"]}
+{"sid": "dev-u028-t04", "sentence": "For the record, I mildly appreciate holiday homes to rent.", "keep": ["mildly", "holiday homes to rent"]}
+{"sid": "dev-u028-t05", "sentence": "For the record, my mother sort of detests family meals.", "keep": ["my mother", "sort of", "family meals"]}
+{"sid": "dev-u028-t06", "sentence": "I'm sort of put off by phone chats around the house.", "keep": ["sort of", "phone chats"]}
+{"sid": "dev-u028-t07", "sentence": "Going forward I definitely mean to seek out internet dating.", "keep": ["definitely", "internet dating"]}
+{"sid": "dev-u028-t08", "sentence": "I definitely intend to quit internet dating.", "keep": ["definitely", "internet dating"]}
+{"sid": "dev-u028-t09", "sentence": "I utterly go for rental homes on holiday, as a rule.", "keep": ["utterly", "rental homes on holiday"]}
+{"sid": "dev-u028-t10", "sentence": "For the record, I truly appreciate family bonds.", "keep": ["truly", "family bonds"]}
+{"sid": "dev-u028-t13", "sentence": "I sort of go for vacations in the afternoon, as a rule.", "keep": ["sort of", "vacations in the afternoon"]}
+{"sid": "dev-u028-t15", "sentence": "I'm definitely put off by rental homes on holiday in the afternoon.", "keep": ["definitely", "rental homes on holiday in the afternoon"]}
+{"sid": "dev-u028-t16", "sentence": "I'm definitely hoping to move away from dating sites in the coming months.", "keep": ["definitely", "dating sites"]}
+{"sid": "dev-u028-t17", "sentence": "My mother is sort of put off by meals with the family.", "keep": ["my mother", "sort of", "meals with the family"]}
+{"sid": "dev-u028-t18", "sentence": "For the record, my boyfriend utterly appreciates festive get-togethers with relatives around the house.", "keep": ["my boyfriend", "utterly", "festive get-togethers with relatives"]}
+{"sid": "dev-u028-t19", "sentence": "I mildly steer clear of relatives, as a rule.", "keep": ["mildly", "relatives"]}
+{"sid": "dev-u028-t20", "sentence": "I'm sort of into the craft behind booking hotels.", "keep": ["sort of", "the craft behind booking hotels"]}
+{"sid": "dev-u028-t21", "sentence": "Going forward my mother mildly means to seek out outside dates.", "keep": ["my mother", "mildly", "outside dates"]}
+{"sid": "dev-u028-t22", "sentence": "I'm definitely put off by relatives.", "keep": ["definitely", "relatives"]}
+{"sid": "dev-u029-t00", "sentence": "My teammate is completely hoping to try more seafood dinners in the coming months.", "keep": ["my teammate", "completely", "seafood dinners"]}
+{"sid": "dev-u029-t01", "sentence": "I'm sort of hoping to move away from comedy flicks in the coming months.", "keep": ["sort of", "comedy flicks"]}
+{"sid": "dev-u029-t02", "sentence": "I definitely go for scary movies on vacation, as a rule.", "keep": ["definitely", "scary movies"]}
+{"sid": "dev-u029-t04", "sentence": "I'm completely put off by virtual classes.", "keep": ["completely", "virtual classes"]}
+{"sid": "dev-u029-t06", "sentence": "I utterly go for music listening, as a rule.", "keep": ["utterly", "music listening"]}
+{"sid": "dev-u029-t07", "sentence": "Going forward I mildly mean to seek out comedy movies on the road.", "keep": ["mildly", "comedy movies"]}
+{"sid": "dev-u029-t08", "sentence": "My little one is sort of hoping to move away from fiery dishes in the coming months.", "keep": ["my little one", "sort of", "fiery dishes"]}
+{"sid": "dev-u029-t09", "sentence": "I definitely steer clear of concert nights, as a rule.", "keep": ["definitely", "concert nights"]}
+{"sid": "dev-u029-t10", "sentence": "I truly go for fantasy fiction, as a rule.", "keep": ["truly", "fantasy fiction"]}
+{"sid": "dev-u029-t12", "sentence": "For the record, my mother sort of appreciates going to gigs during the workday.", "keep": ["my mother", "sort of", "going to gigs"]}
+{"sid": "dev-u029-t13", "sentence": "My mother completely intends to take up gigs during the workday.", "keep": ["my mother", "completely", "gigs"]}
+{"sid": "dev-u029-t14", "sentence": "For the record, I truly appreciate the horror genre on the road.", "keep": ["truly", "the horror genre"]}
+{"sid": "dev-u029-t15", "sentence": "My teammate is truly hoping to try more seafood dinners in the coming months.", "keep": ["my teammate", "truly", "seafood dinners"]}
+{"sid": "dev-u029-t16", "sentence": "My little one is definitely hoping to move away from fiery dishes in the coming months.", "keep": ["my little one", "definitely", "fiery dishes"]}
+{"sid": "dev-u030-t00", "sentence": "For the record, I truly detest revision cards.", "keep": ["truly", "revision cards"]}
+{"sid": "dev-u030-t01", "sentence": "My little one completely steers clear of study textbooks in the home, as a rule.", "keep": ["my little one", "completely", "study textbooks"]}
+{"sid": "dev-u030-t02", "sentence": "I completely steer clear of relatives, as a rule.", "keep": ["completely", "relatives"]}
+{"sid": "dev-u030-t03", "sentence": "I gave flashcard decks a go the other week and definitely enjoyed it.", "keep": ["definitely", "flashcard decks"]}
+{"sid": "dev-u030-t04", "sentence": "For the record, I truly appreciate interior design around the house.", "keep": ["truly", "interior design"]}
+{"sid": "dev-u030-t06", "sentence": "My pal sort of intends to quit festive family gatherings.", "keep": ["my pal", "sort of", "festive family gatherings"]}
+{"sid": "dev-u030-t07", "sentence": "I'm definitely put off by checking in on people.", "keep": ["definitely", "checking in on people"]}
+{"sid": "dev-u030-t09", "sentence": "My pal is utterly hoping to try more festive family gatherings in the coming months.", "keep": ["my pal", "utterly", "festive family gatherings"]}
+{"sid": "dev-u030-t10", "sentence": "My pal definitely steers clear of time with the family, as a rule.", "keep": ["my pal", "definitely", "time with the family"]}
+{"sid": "dev-u030-t11", "sentence": "For the record, I completely detest family bonds.", "keep": ["completely", "family bonds"]}
+{"sid": "dev-u030-t12", "sentence": "For the record, my pal mildly detests virtual classes.", "keep": ["my pal", "mildly", "virtual classes"]}
+{"sid": "dev-u030-t13", "sentence": "For the record, my boyfriend truly appreciates interior design.", "keep": ["my boyfriend", "truly", "interior design"]}
+{"sid": "dev-u030-t14", "sentence": "My pal is truly put off by activities with the family.", "keep": ["my pal", "truly", "activities with the family"]}
+{"sid": "dev-u030-t15", "sentence": "My last go at revision cards during the workday left me truly happy.", "keep": ["truly", "revision cards"]}
+{"sid": "dev-u030-t16", "sentence": "My last go at set textbooks among friends left me completely unhappy.", "keep": ["completely", "set textbooks"]}
+{"sid": "dev-u030-t17", "sentence": "I'm truly put off by interior decorating in the home.", "keep": ["truly", "interior decorating"]}
+{"sid": "dev-u030-t18", "sentence": "Going forward I truly mean to seek out eclectic boho rooms.", "keep": ["truly", "eclectic boho rooms"]}
+{"sid": "dev-u030-t19", "sentence": "I gave flashcard study on work days a go the other week and truly enjoyed it.", "keep": ["truly", "flashcard study"]}
+{"sid": "dev-u030-t20", "sentence": "For the record, my mother utterly detests studying for exams on work days.", "keep": ["my mother", "utterly", "studying for exams"]}
+{"sid": "dev-u030-t21", "sentence": "My pal is mildly put off by internet courses.", "keep": ["my pal", "mildly", "internet courses"]}
+{"sid": "dev-u031-t00", "sentence": "For the record, I sort of detest attorneys at law.", "keep": ["sort of", "attorneys at law"]}
+{"sid": "dev-u031-t01", "sentence": "My little one is sort of put off by minimalist design.", "keep": ["my little one", "sort of", "minimalist design"]}
+{"sid": "dev-u031-t03", "sentence": "For the record, my little one truly appreciates minimalism.", "keep": ["my little one", "truly", "minimalism"]}
+{"sid": "dev-u031-t04", "sentence": "I'm truly put off by outdoor date ideas on vacation.", "keep": ["truly", "outdoor date ideas"]}
+{"sid": "dev-u031-t05", "sentence": "For the record, I completely detest attorneys at law.", "keep": ["completely", "attorneys at law"]}
+{"sid": "dev-u031-t06", "sentence": "For the record, I mildly detest boho decor.", "keep": ["mildly", "boho decor"]}
+{"sid": "dev-u031-t07", "sentence": "My girlfriend utterly goes for bohemian design, as a rule.", "keep": ["my girlfriend", "utterly", "bohemian design"]}
+{"sid": "dev-u031-t08", "sentence": "For the record, I definitely detest outside dates.", "keep": ["definitely", "outside dates"]}
+{"sid": "dev-u031-t09", "sentence": "For the record, I utterly appreciate assigned textbooks around the house.", "keep": ["utterly", "assigned textbooks"]}
+{"sid": "dev-u031-t10", "sentence": "I utterly intend to quit internet dating at get-togethers.", "keep": ["utterly", "internet dating"]}
+{"sid": "dev-u031-t11", "sentence": "I'm sort of hoping to move away from assigned textbooks in the home in the coming months.", "keep": ["sort of", "assigned textbooks"]}
+{"sid": "dev-u031-t12", "sentence": "I'm utterly into beaches.", "keep": ["utterly", "beaches"]}
+{"sid": "dev-u031-t13", "sentence": "I mildly steer clear of prices for legal aid, as a rule.", "keep": ["mildly", "prices for legal aid"]}
+{"sid": "dev-u031-t14", "sentence": "For the record, I mildly appreciate outside dates among friends.", "keep": ["mildly", "outside dates"]}
+{"sid": "dev-u031-t15", "sentence": "Going forward I truly mean to seek out bohemian design.", "keep": ["truly", "bohemian design"]}
+{"sid": "dev-u031-t17", "sentence": "Going forward I utterly mean to drop bohemian design on work days.", "keep": ["utterly", "bohemian design"]}
+{"sid": "dev-u032-t00", "sentence": "For the record, I sort of detest activities with the family on the road.", "keep": ["sort of", "activities with the family"]}
+{"sid": "dev-u032-t01", "sentence": "For the record, I definitely detest dates in nature.", "keep": ["definitely", "dates in nature"]}
+{"sid": "dev-u032-t03", "sentence": "For the record, I utterly appreciate calling people.", "keep": ["utterly", "calling people"]}
+{"sid": "dev-u032-t04", "sentence": "For the record, I truly appreciate staying connected with family on the road.", "keep": ["truly", "staying connected with family"]}
+{"sid": "dev-u032-t05", "sentence": "My little one is completely into evening dinner dates.", "keep": ["my little one", "completely", "evening dinner dates"]}
+{"sid": "dev-u032-t06", "sentence": "My boyfriend is completely put off by japanese restaurants in the home.", "keep": ["my boyfriend", "completely", "japanese restaurants"]}
+{"sid": "dev-u032-t07", "sentence": "My boyfriend completely goes for ramen dishes around the house, as a rule.", "keep": ["my boyfriend", "completely", "ramen dishes"]}
+{"sid": "dev-u032-t08", "sentence": "I utterly go for phone chats, as a rule.", "keep": ["utterly", "phone chats"]}
+{"sid": "dev-u032-t09", "sentence": "I completely go for activities with the family on the road, as a rule.", "keep": ["completely", "activities with the family"]}
+{"sid": "dev-u032-t10", "sentence": "For the record, I sort of detest food from japan during the workday.", "keep": ["sort of", "food from japan"]}
+{"sid": "dev-u032-t11", "sentence": "I completely go for chef's choice sushi on work days, as a rule.", "keep": ["completely", "chef's choice sushi"]}
+{"sid": "dev-u032-t12", "sentence": "I'm completely into share investing.", "keep": ["completely", "share investing"]}
+{"sid": "dev-u032-t13", "sentence": "I'm completely into non-fiction books.", "keep": ["completely", "non-fiction books"]}
+{"sid": "dev-u032-t15", "sentence": "I completely steer clear of outdoor date ideas, as a rule.", "keep": ["completely", "outdoor date ideas"]}
+{"sid": "dev-u032-t16", "sentence": "My last go at individual stocks left me truly unhappy.", "keep": ["truly", "individual stocks"]}
+{"sid": "dev-u032-t18", "sentence": "I completely steer clear of staying connected with family around the house, as a rule.", "keep": ["completely", "staying connected with family"]}
+{"sid": "dev-u033-t00", "sentence": "My colleague is mildly put off by horror in the afternoon.", "keep": ["my colleague", "mildly", "horror in the afternoon"]}
+{"sid": "dev-u033-t01", "sentence": "My colleague truly steers clear of the horror genre in the afternoon, as a rule.", "keep": ["my colleague", "truly", "the horror genre in the afternoon"]}
+{"sid": "dev-u033-t02", "sentence": "I mildly go for making investments, as a rule.", "keep": ["mildly", "making investments"]}
+{"sid": "dev-u033-t03", "sentence": "Going forward I definitely mean to seek out crime novels.", "keep": ["definitely", "crime novels"]}
+{"sid": "dev-u033-t05", "sentence": "Going forward I mildly mean to drop novels.", "keep": ["mildly", "novels"]}
+{"sid": "dev-u033-t06", "sentence": "For the record, I sort of detest stock picking during the workday.", "keep": ["sort of", "stock picking"]}
+{"sid": "dev-u033-t07", "sentence": "My colleague truly intends to quit mystery books in the home.", "keep": ["my colleague", "truly", "mystery books"]}
+{"sid": "dev-u033-t08", "sentence": "A while back I experienced dating sites and mildly liked it.", "keep": ["mildly", "dating sites"]}
+{"sid": "dev-u033-t09", "sentence": "I definitely go for documentary movies, as a rule.", "keep": ["definitely", "documentary movies"]}
+{"sid": "dev-u033-t10", "sentence": "I gave movies in general a go the other week and utterly disliked it.", "keep": ["utterly", "movies in general"]}
+{"sid": "dev-u033-t11", "sentence": "I'm truly into real-life films.", "keep": ["truly", "real-life films"]}
+{"sid": "dev-u033-t12", "sentence": "I definitely steer clear of investment opportunities, as a rule.", "keep": ["definitely", "investment opportunities"]}
+{"sid": "dev-u033-t13", "sentence": "I'm truly put off by motion pictures.", "keep": ["truly", "motion pictures"]}
+{"sid": "dev-u033-t14", "sentence": "I truly steer clear of watching movies, as a rule.", "keep": ["truly", "watching movies"]}
+{"sid": "dev-u033-t15", "sentence": "I mildly intend to quit fictional books.", "keep": ["mildly", "fictional books"]}
+{"sid": "dev-u033-t17", "sentence": "For the record, I definitely detest investing money.", "keep": ["definitely", "investing money"]}
+{"sid": "dev-u033-t19", "sentence": "My pal is mildly put off by date nights at restaurants.", "keep": ["my pal", "mildly", "date nights at restaurants"]}
+{"sid": "dev-u033-t20", "sentence": "I completely intend to take up movies in general.", "keep": ["completely", "movies in general"]}
+{"sid": "dev-u033-t21", "sentence": "My kid's last go at meeting people to date left them mildly unhappy.", "keep": ["my kid", "mildly", "meeting people to date"]}
+{"sid": "dev-u034-t00", "sentence": "For the record, my close friend completely appreciates meeting people to date on the road.", "keep": ["my close friend", "completely", "meeting people to date"]}
+{"sid": "dev-u034-t01", "sentence": "For the record, I utterly detest dating sites.", "keep": ["utterly", "dating sites"]}
+{"sid": "dev-u034-t02", "sentence": "My last go at time with the family in the home left me truly unhappy.", "keep": ["truly", "time with the family"]}
+{"sid": "dev-u034-t03", "sentence": "I gave time with the family in the home a go the other week and mildly enjoyed it.", "keep": ["mildly", "time with the family"]}
+{"sid": "dev-u034-t04", "sentence": "For the record, I definitely appreciate listening to classical.", "keep": ["definitely", "listening to classical"]}
+{"sid": "dev-u034-t05", "sentence": "I'm sort of into dating sites.", "keep": ["sort of", "dating sites"]}
+{"sid": "dev-u034-t07", "sentence": "My mother's last go at my family left them utterly unhappy.", "keep": ["my mother", "utterly", "my family"]}
+{"sid": "dev-u034-t09", "sentence": "I'm completely put off by listening to classical on work days.", "keep": ["completely", "listening to classical"]}
+{"sid": "dev-u034-t10", "sentence": "I definitely steer clear of jazz albums on weekends, as a rule.", "keep": ["definitely", "jazz albums on weekends"]}
+{"sid": "dev-u034-t11", "sentence": "I mildly steer clear of app-based dating, as a rule.", "keep": ["mildly", "app-based dating"]}
+{"sid": "dev-u034-t12", "sentence": "My colleague gave family a go the other week and truly enjoyed it.", "keep": ["my colleague", "truly", "family"]}
+{"sid": "dev-u034-t13", "sentence": "My last go at activities with the family around the house left me sort of happy.", "keep": ["sort of", "activities with the family"]}
+{"sid": "dev-u035-t01", "sentence": "I'm truly into pizza of any kind.", "keep": ["truly", "pizza of any kind"]}
+{"sid": "dev-u035-t02", "sentence": "I'm sort of into self-help reads.", "keep": ["sort of", "self-help reads"]}
+{"sid": "dev-u035-t03", "sentence": "I'm completely put off by fictional books.", "keep": ["completely", "fictional books"]}
+{"sid": "dev-u035-t04", "sentence": "Going forward I definitely mean to drop fictional books.", "keep": ["definitely", "fictional books"]}
+{"sid": "dev-u035-t05", "sentence": "Going forward I definitely mean to drop eating pasta.", "keep": ["definitely", "eating pasta"]}
+{"sid": "dev-u035-t06", "sentence": "Going forward I utterly mean to drop internet therapy.", "keep": ["utterly", "internet therapy"]}
+{"sid": "dev-u035-t07", "sentence": "For the record, I completely detest online therapy sessions.", "keep": ["completely", "online therapy sessions"]}
+{"sid": "dev-u035-t08", "sentence": "I'm mildly into cooked prawns.", "keep": ["mildly", "cooked prawns"]}
+{"sid": "dev-u035-t09", "sentence": "I truly steer clear of online therapy sessions, as a rule.", "keep": ["truly", "online therapy sessions"]}
+{"sid": "dev-u035-t10", "sentence": "I'm truly hoping to move away from pasta in general in the coming months.", "keep": ["truly", "pasta in general"]}
+{"sid": "dev-u035-t11", "sentence": "Going forward I truly mean to seek out eating pasta.", "keep": ["truly", "eating pasta"]}
+{"sid": "dev-u035-t12", "sentence": "I completely steer clear of internet therapy, as a rule.", "keep": ["completely", "internet therapy"]}
+{"sid": "dev-u035-t14", "sentence": "My last go at italian restaurants left me completely happy.", "keep": ["completely", "italian restaurants"]}
+{"sid": "dev-u035-t15", "sentence": "A while back I experienced pizza of any kind and completely regretted it.", "keep": ["completely", "pizza of any kind"]}
+{"sid": "dev-u035-t17", "sentence": "I definitely go for self-help groups, as a rule.", "keep": ["definitely", "self-help groups"]}
+{"sid": "dev-u035-t18", "sentence": "My kid is definitely put off by virtual therapy.", "keep": ["my kid", "definitely", "virtual therapy"]}
+{"sid": "dev-u035-t20", "sentence": "My kid is truly hoping to try more improve-your-life books in the coming months.", "keep": ["my kid", "truly", "improve-your-life books"]}
+{"sid": "dev-u035-t21", "sentence": "I'm truly put off by novels on the road.", "keep": ["truly", "novels"]}
+{"sid": "dev-u035-t22", "sentence": "I'm mildly put off by pizza of any kind among friends.", "keep": ["mildly", "pizza of any kind"]}
+{"sid": "dev-u035-t23", "sentence": "I'm completely hoping to move away from online therapy sessions in the coming months.", "keep": ["completely", "online therapy sessions"]}
+{"sid": "dev-u036-t00", "sentence": "For the record, I definitely detest nonfiction reads on the road.", "keep": ["definitely", "nonfiction reads"]}
+{"sid": "dev-u036-t01", "sentence": "For the record, I sort of appreciate crypto assets.", "keep": ["sort of", "crypto assets"]}
+{"sid": "dev-u036-t02", "sentence": "For the record, I mildly detest booking hotels.", "keep": ["mildly", "booking hotels"]}
+{"sid": "dev-u036-t04", "sentence": "I'm utterly into investment opportunities.", "keep": ["utterly", "investment opportunities"]}
+{"sid": "dev-u036-t05", "sentence": "I'm utterly put off by listening to music on weekends.", "keep": ["utterly", "listening to music on weekends"]}
+{"sid": "dev-u036-t07", "sentence": "Going forward I mildly mean to drop romance reads.", "keep": ["mildly", "romance reads"]}
+{"sid": "dev-u036-t09", "sentence": "I'm definitely into crypto assets.", "keep": ["definitely", "crypto assets"]}
+{"sid": "dev-u036-t10", "sentence": "For the record, I definitely appreciate making a budget.", "keep": ["definitely", "making a budget"]}
+{"sid": "dev-u036-t11", "sentence": "I truly go for vacations, as a rule.", "keep": ["truly", "vacations"]}
+{"sid": "dev-u036-t12", "sentence": "For the record, I completely detest household budgets.", "keep": ["completely", "household budgets"]}
+{"sid": "dev-u036-t14", "sentence": "For the record, I truly detest museums of all kinds.", "keep": ["truly", "museums of all kinds"]}
+{"sid": "dev-u036-t15", "sentence": "I truly go for the jazz genre in the afternoon, as a rule.", "keep": ["truly", "the jazz genre in the afternoon"]}
+{"sid": "dev-u036-t16", "sentence": "For the record, my pal utterly appreciates making a budget on work days.", "keep": ["my pal", "utterly", "making a budget"]}
+{"sid": "dev-u036-t17", "sentence": "For the record, I mildly detest individual stocks.", "keep": ["mildly", "individual stocks"]}
+{"sid": "dev-u036-t18", "sentence": "For the record, my girlfriend utterly detests the rock genre.", "keep": ["my girlfriend", "utterly", "the rock genre"]}
+{"sid": "dev-u036-t19", "sentence": "For the record, I truly appreciate digital coins.", "keep": ["truly", "digital coins"]}
+{"sid": "dev-u036-t20", "sentence": "I truly steer clear of fact-based books on the road, as a rule.", "keep": ["truly", "fact-based books"]}
+{"sid": "dev-u036-t21", "sentence": "I'm truly put off by factual writing on the road.", "keep": ["truly", "factual writing"]}
+{"sid": "dev-u037-t00", "sentence": "I'm truly into eating pizza during the workday.", "keep": ["truly", "eating pizza"]}
+{"sid": "dev-u037-t01", "sentence": "I'm utterly put off by dating in general.", "keep": ["utterly", "dating in general"]}
+{"sid": "dev-u037-t02", "sentence": "For the record, I truly appreciate equities.", "keep": ["truly", "equities"]}
+{"sid": "dev-u037-t04", "sentence": "My mother gave food from italy a go the other week and mildly enjoyed it.", "keep": ["my mother", "mildly", "food from italy"]}
+{"sid": "dev-u037-t06", "sentence": "For the record, my girlfriend utterly detests eating pizza on work days.", "keep": ["my girlfriend", "utterly", "eating pizza"]}
+{"sid": "dev-u037-t07", "sentence": "My little one mildly intends to take up rented holiday places.", "keep": ["my little one", "mildly", "rented holiday places"]}
+{"sid": "dev-u037-t08", "sentence": "I definitely steer clear of trips to big cities, as a rule.", "keep": ["definitely", "trips to big cities"]}
+{"sid": "dev-u037-t09", "sentence": "I'm utterly into good food.", "keep": ["utterly", "good food"]}
+{"sid": "dev-u037-t10", "sentence": "My little one gave financial matters a go the other week and mildly enjoyed it.", "keep": ["my little one", "mildly", "financial matters"]}
+{"sid": "dev-u037-t11", "sentence": "For the record, I completely appreciate meeting people to date on the road.", "keep": ["completely", "meeting people to date"]}
+{"sid": "dev-u037-t12", "sentence": "My teammate's last go at handling money left them utterly unhappy.", "keep": ["my teammate", "utterly", "handling money"]}
+{"sid": "dev-u037-t13", "sentence": "My little one completely goes for the dating scene, as a rule.", "keep": ["my little one", "completely", "the dating scene"]}
+{"sid": "dev-u037-t15", "sentence": "I truly steer clear of getting away, as a rule.", "keep": ["truly", "getting away"]}
+{"sid": "dev-u037-t16", "sentence": "I truly steer clear of rock albums on the road, as a rule.", "keep": ["truly", "rock albums"]}
+{"sid": "dev-u037-t17", "sentence": "Going forward my little one sort of means to seek out holiday homes to rent.", "keep": ["my little one", "sort of", "holiday homes to rent"]}
+{"sid": "dev-u037-t18", "sentence": "My mother is truly into food from italy.", "keep": ["my mother", "truly", "food from italy"]}
+{"sid": "dev-u037-t19", "sentence": "A while back I experienced cups of joe during the workday and definitely liked it.", "keep": ["definitely", "cups of joe"]}
+{"sid": "dev-u037-t21", "sentence": "I'm completely into beach breaks.", "keep": ["completely", "beach breaks"]}
+{"sid": "dev-u037-t22", "sentence": "Going forward I sort of mean to seek out equities.", "keep": ["sort of", "equities"]}
+{"sid": "dev-u038-t00", "sentence": "My kid is mildly hoping to move away from furniture in the coming months.", "keep": ["my kid", "mildly", "furniture"]}
+{"sid": "dev-u038-t01", "sentence": "My mother is utterly put off by eating pizza in the afternoon.", "keep": ["my mother", "utterly", "eating pizza in the afternoon"]}
+{"sid": "dev-u038-t02", "sentence": "I utterly steer clear of pot plants, as a rule.", "keep": ["utterly", "pot plants"]}
+{"sid": "dev-u038-t04", "sentence": "A while back I experienced plants and utterly regretted it.", "keep": ["utterly", "plants"]}
+{"sid": "dev-u038-t05", "sentence": "My last go at lights in the house left me completely unhappy.", "keep": ["completely", "lights in the house"]}
+{"sid": "dev-u038-t06", "sentence": "I'm definitely into prices for fresh prawns.", "keep": ["definitely", "prices for fresh prawns"]}
+{"sid": "dev-u038-t07", "sentence": "A while back I experienced the lighting and completely regretted it.", "keep": ["completely", "the lighting"]}
+{"sid": "dev-u038-t08", "sentence": "For the record, my mother sort of detests pizza of any kind on weekends.", "keep": ["my mother", "sort of", "pizza of any kind on weekends"]}
+{"sid": "dev-u038-t09", "sentence": "I'm completely put off by spending money on e-learning.", "keep": ["completely", "spending money on e-learning"]}
+{"sid": "dev-u038-t10", "sentence": "For the record, I definitely appreciate flashcard decks.", "keep": ["definitely", "flashcard decks"]}
+{"sid": "dev-u038-t11", "sentence": "My kid is completely hoping to try more home lighting in the coming months.", "keep": ["my kid", "completely", "home lighting"]}
+{"sid": "dev-u038-t13", "sentence": "I definitely steer clear of decorating the home, as a rule.", "keep": ["definitely", "decorating the home"]}
+{"sid": "dev-u038-t14", "sentence": "For the record, my boyfriend mildly detests the craft behind good food.", "keep": ["my boyfriend", "mildly", "the craft behind good food"]}
+{"sid": "dev-u038-t16", "sentence": "I'm definitely put off by flashcard decks.", "keep": ["definitely", "flashcard decks"]}
+{"sid": "dev-u038-t17", "sentence": "I utterly go for eating pizza, as a rule.", "keep": ["utterly", "eating pizza"]}
+{"sid": "dev-u039-t01", "sentence": "A while back I experienced evening dinner dates and definitely regretted it.", "keep": ["definitely", "evening dinner dates"]}
+{"sid": "dev-u039-t02", "sentence": "For the record, I sort of detest italian food around the house.", "keep": ["sort of", "italian food"]}
+{"sid": "dev-u039-t03", "sentence": "For the record, I sort of detest urban getaways.", "keep": ["sort of", "urban getaways"]}
+{"sid": "dev-u039-t04", "sentence": "For the record, I definitely detest trips to big cities during the workday.", "keep": ["definitely", "trips to big cities"]}
+{"sid": "dev-u039-t05", "sentence": "My kid mildly steers clear of meat in general, as a rule.", "keep": ["my kid", "mildly", "meat in general"]}
+{"sid": "dev-u039-t06", "sentence": "My kid is utterly put off by meat in general.", "keep": ["my kid", "utterly", "meat in general"]}
+{"sid": "dev-u039-t08", "sentence": "I'm mildly put off by action at get-togethers.", "keep": ["mildly", "action"]}
+{"sid": "dev-u039-t09", "sentence": "I gave seaside holidays a go the other week and mildly enjoyed it.", "keep": ["mildly", "seaside holidays"]}
+{"sid": "dev-u039-t10", "sentence": "I gave time at the beach a go the other week and utterly enjoyed it.", "keep": ["utterly", "time at the beach"]}
+{"sid": "dev-u039-t11", "sentence": "I gave short-term holiday rentals a go the other week and sort of disliked it.", "keep": ["sort of", "short-term holiday rentals"]}
+{"sid": "dev-u039-t12", "sentence": "I mildly steer clear of short-term holiday rentals, as a rule.", "keep": ["mildly", "short-term holiday rentals"]}
+{"sid": "dev-u039-t13", "sentence": "I'm utterly put off by italian food around the house.", "keep": ["utterly", "italian food"]}
+{"sid": "dev-u039-t15", "sentence": "I gave date nights at restaurants a go the other week and utterly enjoyed it.", "keep": ["utterly", "date nights at restaurants"]}
+{"sid": "dev-u039-t16", "sentence": "For the record, I utterly detest bottles of wine.", "keep": ["utterly", "bottles of wine"]}
+{"sid": "dev-u039-t17", "sentence": "For the record, I truly appreciate mountain breaks.", "keep": ["truly", "mountain breaks"]}
+{"sid": "dev-u039-t18", "sentence": "I truly steer clear of wine bar dates, as a rule.", "keep": ["truly", "wine bar dates"]}
+{"sid": "dev-u040-t00", "sentence": "My father's last go at mystery books at get-togethers left them truly happy.", "keep": ["my father", "truly", "mystery books"]}
+{"sid": "dev-u040-t01", "sentence": "My girlfriend is truly into relatives.", "keep": ["my girlfriend", "truly", "relatives"]}
+{"sid": "dev-u040-t02", "sentence": "I'm mildly into investment opportunities.", "keep": ["mildly", "investment opportunities"]}
+{"sid": "dev-u040-t03", "sentence": "I sort of go for passive funds, as a rule.", "keep": ["sort of", "passive funds"]}
+{"sid": "dev-u040-t06", "sentence": "I utterly steer clear of phone conversations, as a rule.", "keep": ["utterly", "phone conversations"]}
+{"sid": "dev-u040-t07", "sentence": "A while back my kid experienced money and sort of regretted it.", "keep": ["my kid", "sort of", "money"]}
+{"sid": "dev-u040-t08", "sentence": "For the record, my girlfriend sort of detests activities with the family.", "keep": ["my girlfriend", "sort of", "activities with the family"]}
+{"sid": "dev-u040-t10", "sentence": "For the record, I sort of appreciate real-estate investing.", "keep": ["sort of", "real-estate investing"]}
+{"sid": "dev-u040-t12", "sentence": "My father is utterly into family mealtimes in the home.", "keep": ["my father", "utterly", "family mealtimes"]}
+{"sid": "dev-u040-t13", "sentence": "My girlfriend is truly put off by individual stocks.", "keep": ["my girlfriend", "truly", "individual stocks"]}
+{"sid": "dev-u040-t14", "sentence": "I'm definitely put off by real-estate investing during the workday.", "keep": ["definitely", "real-estate investing"]}
+{"sid": "dev-u040-t15", "sentence": "I utterly steer clear of individual stocks, as a rule.", "keep": ["utterly", "individual stocks"]}
+{"sid": "dev-u040-t16", "sentence": "My father is completely put off by family mealtimes in the home.", "keep": ["my father", "completely", "family mealtimes"]}
+{"sid": "dev-u040-t17", "sentence": "Going forward I completely mean to seek out self-improvement reading.", "keep": ["completely", "self-improvement reading"]}
+{"sid": "dev-u040-t18", "sentence": "I'm completely into calling people on vacation.", "keep": ["completely", "calling people"]}
+{"sid": "dev-u040-t19", "sentence": "I sort of intend to take up improve-your-life books.", "keep": ["sort of", "improve-your-life books"]}
+{"sid": "dev-u040-t20", "sentence": "A while back I experienced accounts of famous lives and truly regretted it.", "keep": ["truly", "accounts of famous lives"]}
+{"sid": "dev-u040-t21", "sentence": "My girlfriend is truly into stock picking during the workday.", "keep": ["my girlfriend", "truly", "stock picking"]}
+{"sid": "dev-u041-t00", "sentence": "My little one mildly goes for investment opportunities, as a rule.", "keep": ["my little one", "mildly", "investment opportunities"]}
+{"sid": "dev-u041-t01", "sentence": "For the record, my boyfriend completely detests decorating the home.", "keep": ["my boyfriend", "completely", "decorating the home"]}
+{"sid": "dev-u041-t02", "sentence": "My teammate completely goes for pared-back interiors, as a rule.", "keep": ["my teammate", "completely", "pared-back interiors"]}
+{"sid": "dev-u041-t04", "sentence": "I'm utterly into furniture.", "keep": ["utterly", "furniture"]}
+{"sid": "dev-u041-t05", "sentence": "I completely go for home furniture, as a rule.", "keep": ["completely", "home furniture"]}
+{"sid": "dev-u041-t06", "sentence": "I truly steer clear of broad index funds, as a rule.", "keep": ["truly", "broad index funds"]}
+{"sid": "dev-u041-t08", "sentence": "I truly steer clear of documentary movies, as a rule.", "keep": ["truly", "documentary movies"]}
+{"sid": "dev-u041-t09", "sentence": "My little one utterly steers clear of stock picking, as a rule.", "keep": ["my little one", "utterly", "stock picking"]}
+{"sid": "dev-u041-t10", "sentence": "A while back I experienced broad index funds and sort of regretted it.", "keep": ["sort of", "broad index funds"]}
+{"sid": "dev-u041-t11", "sentence": "For the record, I completely appreciate interior decorating.", "keep": ["completely", "interior decorating"]}
+{"sid": "dev-u041-t12", "sentence": "I completely steer clear of minimalism, as a rule.", "keep": ["completely", "minimalism"]}
+{"sid": "dev-u041-t13", "sentence": "I gave action a go the other week and mildly enjoyed it.", "keep": ["mildly", "action"]}
+{"sid": "dev-u041-t14", "sentence": "My boyfriend is utterly put off by interior design.", "keep": ["my boyfriend", "utterly", "interior design"]}
+{"sid": "dev-u041-t15", "sentence": "A while back I experienced boho and truly regretted it.", "keep": ["truly", "boho"]}
+{"sid": "dev-u041-t16", "sentence": "I sort of intend to take up time with a book.", "keep": ["sort of", "time with a book"]}
+{"sid": "dev-u041-t17", "sentence": "My father truly goes for fantasy fiction, as a rule.", "keep": ["my father", "truly", "fantasy fiction"]}
+{"sid": "dev-u041-t18", "sentence": "I truly go for comedy flicks in the afternoon, as a rule.", "keep": ["truly", "comedy flicks in the afternoon"]}
+{"sid": "dev-u041-t19", "sentence": "For the record, my father mildly detests fantasy movies.", "keep": ["my father", "mildly", "fantasy movies"]}
+{"sid": "dev-u042-t01", "sentence": "My close friend is utterly put off by budgeting money.", "keep": ["my close friend", "utterly", "budgeting money"]}
+{"sid": "dev-u042-t02", "sentence": "For the record, I mildly detest resorts in the afternoon.", "keep": ["mildly", "resorts in the afternoon"]}
+{"sid": "dev-u042-t03", "sentence": "For the record, I truly detest fact-based books.", "keep": ["truly", "fact-based books"]}
+{"sid": "dev-u042-t04", "sentence": "My close friend is definitely put off by budgets.", "keep": ["my close friend", "definitely", "budgets"]}
+{"sid": "dev-u042-t05", "sentence": "I'm truly put off by romance reads on vacation.", "keep": ["truly", "romance reads"]}
+{"sid": "dev-u042-t06", "sentence": "My teammate truly goes for crypto assets, as a rule.", "keep": ["my teammate", "truly", "crypto assets"]}
+{"sid": "dev-u042-t07", "sentence": "I gave walking trails a go the other week and truly enjoyed it.", "keep": ["truly", "walking trails"]}
+{"sid": "dev-u042-t08", "sentence": "I utterly steer clear of fact-based books, as a rule.", "keep": ["utterly", "fact-based books"]}
+{"sid": "dev-u042-t10", "sentence": "For the record, I truly appreciate prices for furnishing the house.", "keep": ["truly", "prices for furnishing the house"]}
+{"sid": "dev-u042-t11", "sentence": "I'm completely hoping to try more passive funds in the coming months.", "keep": ["completely", "passive funds"]}
+{"sid": "dev-u042-t12", "sentence": "I mildly steer clear of booking hotels on weekends, as a rule.", "keep": ["mildly", "booking hotels on weekends"]}
+{"sid": "dev-u042-t13", "sentence": "I definitely go for spending money on furniture, as a rule.", "keep": ["definitely", "spending money on furniture"]}
+{"sid": "dev-u042-t15", "sentence": "My teammate sort of steers clear of crypto assets, as a rule.", "keep": ["my teammate", "sort of", "crypto assets"]}
+{"sid": "dev-u042-t16", "sentence": "I'm utterly put off by crypto investing.", "keep": ["utterly", "crypto investing"]}
+{"sid": "dev-u042-t17", "sentence": "For the record, my father definitely appreciates minimal decor in the home.", "keep": ["my father", "definitely", "minimal decor"]}
+{"sid": "dev-u042-t18", "sentence": "My boyfriend is completely into fact-based books.", "keep": ["my boyfriend", "completely", "fact-based books"]}
+{"sid": "dev-u042-t19", "sentence": "I'm completely into good reads.", "keep": ["completely", "good reads"]}
+{"sid": "dev-u042-t20", "sentence": "My boyfriend utterly steers clear of self-improvement reading, as a rule.", "keep": ["my boyfriend", "utterly", "self-improvement reading"]}
+{"sid": "dev-u042-t21", "sentence": "I'm sort of hoping to try more emergency funds in the coming months.", "keep": ["sort of", "emergency funds"]}
+{"sid": "dev-u042-t22", "sentence": "I truly steer clear of digital coins, as a rule.", "keep": ["truly", "digital coins"]}
+{"sid": "dev-u043-t00", "sentence": "I'm sort of put off by holidays in the mountains.", "keep": ["sort of", "holidays in the mountains"]}
+{"sid": "dev-u043-t01", "sentence": "I truly steer clear of holidays in the mountains, as a rule.", "keep": ["truly", "holidays in the mountains"]}
+{"sid": "dev-u043-t02", "sentence": "For the record, I definitely appreciate calling people on the road.", "keep": ["definitely", "calling people"]}
+{"sid": "dev-u043-t03", "sentence": "For the record, I sort of appreciate home styling.", "keep": ["sort of", "home styling"]}
+{"sid": "dev-u043-t05", "sentence": "I'm mildly into spending money on furniture in general.", "keep": ["mildly", "spending money on furniture in general"]}
+{"sid": "dev-u043-t06", "sentence": "I truly go for phone conversations on vacation, as a rule.", "keep": ["truly", "phone conversations"]}
+{"sid": "dev-u043-t07", "sentence": "I'm truly put off by home styling.", "keep": ["truly", "home styling"]}
+{"sid": "dev-u043-t08", "sentence": "I'm truly hoping to move away from mindful living in the coming months.", "keep": ["truly", "mindful living"]}
+{"sid": "dev-u043-t09", "sentence": "For the record, I utterly appreciate prices for furnishing the house.", "keep": ["utterly", "prices for furnishing the house"]}
+{"sid": "dev-u043-t10", "sentence": "I mildly go for alpine holidays, as a rule.", "keep": ["mildly", "alpine holidays"]}
+{"sid": "dev-u043-t11", "sentence": "My colleague utterly intends to quit festive family gatherings.", "keep": ["my colleague", "utterly", "festive family gatherings"]}
+{"sid": "dev-u043-t12", "sentence": "I completely go for phone conversations on the road, as a rule.", "keep": ["completely", "phone conversations"]}
+{"sid": "dev-u043-t14", "sentence": "I'm completely into novels.", "keep": ["completely", "novels"]}
+{"sid": "dev-u043-t15", "sentence": "My colleague is definitely hoping to move away from festive get-togethers with relatives in the coming months.", "keep": ["my colleague", "definitely", "festive get-togethers with relatives"]}
+{"sid": "dev-u044-t00", "sentence": "Going forward my colleague definitely means to drop trips to the hills.", "keep": ["my colleague", "definitely", "trips to the hills"]}
+{"sid": "dev-u044-t02", "sentence": "I completely steer clear of meals with the family, as a rule.", "keep": ["completely", "meals with the family"]}
+{"sid": "dev-u044-t03", "sentence": "I completely intend to take up eating ramen.", "keep": ["completely", "eating ramen"]}
+{"sid": "dev-u044-t04", "sentence": "I definitely steer clear of beef dinners, as a rule.", "keep": ["definitely", "beef dinners"]}
+{"sid": "dev-u044-t05", "sentence": "For the record, I truly detest taking trips.", "keep": ["truly", "taking trips"]}
+{"sid": "dev-u044-t06", "sentence": "My kid is definitely hoping to move away from meals with the family on the road in the coming months.", "keep": ["my kid", "definitely", "meals with the family"]}
+{"sid": "dev-u044-t07", "sentence": "I'm definitely into activities with the family.", "keep": ["definitely", "activities with the family"]}
+{"sid": "dev-u044-t08", "sentence": "I definitely go for visiting relatives, as a rule.", "keep": ["definitely", "visiting relatives"]}
+{"sid": "dev-u044-t09", "sentence": "I definitely intend to quit getting away.", "keep": ["definitely", "getting away"]}
+{"sid": "dev-u044-t10", "sentence": "For the record, I definitely detest cooked beef in the home.", "keep": ["definitely", "cooked beef"]}
+{"sid": "dev-u044-t11", "sentence": "For the record, I sort of appreciate family days out around the house.", "keep": ["sort of", "family days out"]}
+{"sid": "dev-u044-t12", "sentence": "My kid completely intends to quit meals with the family in the home.", "keep": ["my kid", "completely", "meals with the family"]}
+{"sid": "dev-u044-t13", "sentence": "I'm completely into beef dinners on the road.", "keep": ["completely", "beef dinners"]}
+{"sid": "dev-u044-t14", "sentence": "I'm completely hoping to try more resorts in the coming months.", "keep": ["completely", "resorts"]}
+{"sid": "dev-u044-t16", "sentence": "I mildly steer clear of meals with the family, as a rule.", "keep": ["mildly", "meals with the family"]}
+{"sid": "dev-u045-t00", "sentence": "I'm sort of into dating in general.", "keep": ["sort of", "dating in general"]}
+{"sid": "dev-u045-t01", "sentence": "I'm mildly hoping to try more family on vacation in the coming months.", "keep": ["mildly", "family"]}
+{"sid": "dev-u045-t02", "sentence": "I'm mildly put off by family meals.", "keep": ["mildly", "family meals"]}
+{"sid": "dev-u045-t03", "sentence": "A while back I experienced candlelight and definitely liked it.", "keep": ["definitely", "candlelight"]}
+{"sid": "dev-u045-t04", "sentence": "I'm truly hoping to try more family mealtimes in the coming months.", "keep": ["truly", "family mealtimes"]}
+{"sid": "dev-u045-t07", "sentence": "For the record, my little one sort of appreciates dinners for two.", "keep": ["my little one", "sort of", "dinners for two"]}
+{"sid": "dev-u045-t08", "sentence": "For the record, my little one definitely detests date nights at restaurants.", "keep": ["my little one", "definitely", "date nights at restaurants"]}
+{"sid": "dev-u045-t09", "sentence": "For the record, my close friend sort of detests furniture in general.", "keep": ["my close friend", "sort of", "furniture in general"]}
+{"sid": "dev-u045-t10", "sentence": "For the record, I sort of appreciate family parties in the home.", "keep": ["sort of", "family parties"]}
+{"sid": "dev-u045-t11", "sentence": "My close friend truly goes for furniture in general in the home, as a rule.", "keep": ["my close friend", "truly", "furniture in general"]}
+{"sid": "dev-u045-t12", "sentence": "A while back my close friend experienced minimal decor during the workday and completely regretted it.", "keep": ["my close friend", "completely", "minimal decor"]}
+{"sid": "dev-u045-t13", "sentence": "My little one is definitely put off by meeting people to date.", "keep": ["my little one", "definitely", "meeting people to date"]}
+{"sid": "dev-u045-t15", "sentence": "I utterly steer clear of minimalist design, as a rule.", "keep": ["utterly", "minimalist design"]}
+{"sid": "dev-u045-t16", "sentence": "My last go at candlelight dinners left me truly happy.", "keep": ["truly", "candlelight dinners"]}
+{"sid": "dev-u045-t18", "sentence": "Going forward I completely mean to drop family on vacation.", "keep": ["completely", "family"]}
+{"sid": "dev-u046-t00", "sentence": "I'm mildly put off by studying together.", "keep": ["mildly", "studying together"]}
+{"sid": "dev-u046-t02", "sentence": "I'm definitely hoping to try more studying together in the coming months.", "keep": ["definitely", "studying together"]}
+{"sid": "dev-u046-t03", "sentence": "For the record, I utterly detest self-help reads.", "keep": ["utterly", "self-help reads"]}
+{"sid": "dev-u046-t04", "sentence": "I sort of intend to quit home furniture.", "keep": ["sort of", "home furniture"]}
+{"sid": "dev-u046-t06", "sentence": "I utterly go for factual writing, as a rule.", "keep": ["utterly", "factual writing"]}
+{"sid": "dev-u046-t07", "sentence": "My colleague is mildly into factual writing among friends.", "keep": ["my colleague", "mildly", "factual writing"]}
+{"sid": "dev-u046-t08", "sentence": "I sort of intend to take up non-fiction books.", "keep": ["sort of", "non-fiction books"]}
+{"sid": "dev-u046-t09", "sentence": "I mildly go for crime novels, as a rule.", "keep": ["mildly", "crime novels"]}
+{"sid": "dev-u046-t10", "sentence": "I'm mildly hoping to try more personal development books in the coming months.", "keep": ["mildly", "personal development books"]}
+{"sid": "dev-u046-t12", "sentence": "I'm sort of put off by revision.", "keep": ["sort of", "revision"]}
+{"sid": "dev-u046-t13", "sentence": "For the record, I utterly appreciate fantasy fiction.", "keep": ["utterly", "fantasy fiction"]}
+{"sid": "dev-u046-t14", "sentence": "A while back my close friend experienced e-learning and definitely regretted it.", "keep": ["my close friend", "definitely", "e-learning"]}
+{"sid": "dev-u046-t15", "sentence": "I utterly steer clear of fantasy movies, as a rule.", "keep": ["utterly", "fantasy movies"]}
+{"sid": "dev-u046-t16", "sentence": "I truly go for study time, as a rule.", "keep": ["truly", "study time"]}
+{"sid": "dev-u046-t17", "sentence": "My colleague utterly goes for factual writing at get-togethers, as a rule.", "keep": ["my colleague", "utterly", "factual writing"]}
+{"sid": "dev-u046-t18", "sentence": "For the record, I truly appreciate action.", "keep": ["truly", "action"]}
+{"sid": "dev-u046-t19", "sentence": "I completely intend to take up horror cinema at get-togethers.", "keep": ["completely", "horror cinema"]}
+{"sid": "dev-u046-t20", "sentence": "I truly intend to take up lights in the house.", "keep": ["truly", "lights in the house"]}
+{"sid": "dev-u047-t00", "sentence": "I'm sort of hoping to try more financial matters in the coming months.", "keep": ["sort of", "financial matters"]}
+{"sid": "dev-u047-t01", "sentence": "Going forward my pal truly means to seek out bohemian design.", "keep": ["my pal", "truly", "bohemian design"]}
+{"sid": "dev-u047-t02", "sentence": "I'm definitely put off by food from japan.", "keep": ["definitely", "food from japan"]}
+{"sid": "dev-u047-t04", "sentence": "I truly steer clear of pasta dishes, as a rule.", "keep": ["truly", "pasta dishes"]}
+{"sid": "dev-u047-t05", "sentence": "I completely steer clear of the lighting during the workday, as a rule.", "keep": ["completely", "the lighting"]}
+{"sid": "dev-u047-t06", "sentence": "I mildly intend to take up handling money.", "keep": ["mildly", "handling money"]}
+{"sid": "dev-u047-t07", "sentence": "My mother sort of steers clear of assigned textbooks, as a rule.", "keep": ["my mother", "sort of", "assigned textbooks"]}
+{"sid": "dev-u047-t08", "sentence": "For the record, I definitely appreciate online pasta-making classes.", "keep": ["definitely", "online pasta-making classes"]}
+{"sid": "dev-u047-t10", "sentence": "For the record, I mildly appreciate letting the chef choose the sushi.", "keep": ["mildly", "letting the chef choose the sushi"]}
+{"sid": "dev-u047-t11", "sentence": "My mother truly steers clear of set textbooks, as a rule.", "keep": ["my mother", "truly", "set textbooks"]}
+{"sid": "dev-u047-t12", "sentence": "For the record, I utterly detest cooked prawns.", "keep": ["utterly", "cooked prawns"]}
+{"sid": "dev-u047-t13", "sentence": "I'm utterly hoping to try more handling money in the coming months.", "keep": ["utterly", "handling money"]}
+{"sid": "dev-u047-t15", "sentence": "I truly go for crypto investing on work days, as a rule.", "keep": ["truly", "crypto investing"]}
+{"sid": "dev-u047-t16", "sentence": "My mother sort of goes for set textbooks, as a rule.", "keep": ["my mother", "sort of", "set textbooks"]}
+{"sid": "dev-u048-t00", "sentence": "My colleague is truly put off by beach breaks.", "keep": ["my colleague", "truly", "beach breaks"]}
+{"sid": "dev-u048-t01", "sentence": "I'm sort of put off by money management.", "keep": ["sort of", "money management"]}
+{"sid": "dev-u048-t03", "sentence": "I'm mildly hoping to move away from jazz music in the coming months.", "keep": ["mildly", "jazz music"]}
+{"sid": "dev-u048-t04", "sentence": "I'm truly hoping to move away from accounts of famous lives in the coming months.", "keep": ["truly", "accounts of famous lives"]}
+{"sid": "dev-u048-t06", "sentence": "I'm truly into meals with the family.", "keep": ["truly", "meals with the family"]}
+{"sid": "dev-u048-t07", "sentence": "For the record, I sort of appreciate meals with the family.", "keep": ["sort of", "meals with the family"]}
+{"sid": "dev-u048-t08", "sentence": "Going forward I truly mean to drop memoirs.", "keep": ["truly", "memoirs"]}
+{"sid": "dev-u048-t09", "sentence": "I definitely go for activities with the family, as a rule.", "keep": ["definitely", "activities with the family"]}
+{"sid": "dev-u048-t11", "sentence": "For the record, I truly appreciate property investing.", "keep": ["truly", "property investing"]}
+{"sid": "dev-u048-t12", "sentence": "For the record, I truly appreciate holidays in the mountains.", "keep": ["truly", "holidays in the mountains"]}
+{"sid": "dev-u048-t13", "sentence": "For the record, my colleague truly detests time at the beach.", "keep": ["my colleague", "truly", "time at the beach"]}
+{"sid": "dev-u048-t14", "sentence": "My colleague completely intends to quit individual stocks during the workday.", "keep": ["my colleague", "completely", "individual stocks"]}
+{"sid": "dev-u048-t15", "sentence": "I mildly steer clear of activities with the family, as a rule.", "keep": ["mildly", "activities with the family"]}
+{"sid": "dev-u048-t16", "sentence": "I utterly steer clear of alpine holidays, as a rule.", "keep": ["utterly", "alpine holidays"]}
+{"sid": "dev-u049-t00", "sentence": "My girlfriend gave rock albums on the road a go the other week and sort of enjoyed it.", "keep": ["my girlfriend", "sort of", "rock albums"]}
+{"sid": "dev-u049-t01", "sentence": "For the record, I sort of detest the classical repertoire on weekends.", "keep": ["sort of", "the classical repertoire on weekends"]}
+{"sid": "dev-u049-t02", "sentence": "I truly intend to take up big family events.", "keep": ["truly", "big family events"]}
+{"sid": "dev-u049-t03", "sentence": "I completely steer clear of medicine, as a rule.", "keep": ["completely", "medicine"]}
+{"sid": "dev-u049-t04", "sentence": "My girlfriend's last go at guitar rock on the road left them completely happy.", "keep": ["my girlfriend", "completely", "guitar rock"]}
+{"sid": "dev-u049-t05", "sentence": "I'm utterly hoping to move away from mountain breaks at get-togethers in the coming months.", "keep": ["utterly", "mountain breaks"]}
+{"sid": "dev-u049-t06", "sentence": "I utterly steer clear of calling people, as a rule.", "keep": ["utterly", "calling people"]}
+{"sid": "dev-u049-t08", "sentence": "I'm mildly hoping to move away from medicine in the coming months.", "keep": ["mildly", "medicine"]}
+{"sid": "dev-u049-t10", "sentence": "For the record, I sort of detest calling people around the house.", "keep": ["sort of", "calling people"]}
+{"sid": "dev-u049-t11", "sentence": "My girlfriend's last go at video doctor appointments left them mildly happy.", "keep": ["my girlfriend", "mildly", "video doctor appointments"]}
+{"sid": "dev-u049-t12", "sentence": "I'm sort of into festive get-togethers with relatives.", "keep": ["sort of", "festive get-togethers with relatives"]}
+{"sid": "dev-u049-t13", "sentence": "My girlfriend is completely hoping to try more video doctor appointments in the coming months.", "keep": ["my girlfriend", "completely", "video doctor appointments"]}
+{"sid": "dev-u049-t14", "sentence": "My teammate gave calling around the house a go the other week and completely enjoyed it.", "keep": ["my teammate", "completely", "calling"]}
+{"sid": "dev-u049-t15", "sentence": "My pal completely goes for listening to classical in the afternoon, as a rule.", "keep": ["my pal", "completely", "listening to classical in the afternoon"]}
+{"sid": "dev-u049-t16", "sentence": "My girlfriend gave guitar rock on vacation a go the other week and utterly disliked it.", "keep": ["my girlfriend", "utterly", "guitar rock"]}
+{"sid": "dev-u049-t17", "sentence": "A while back I experienced checking in on people and mildly regretted it.", "keep": ["mildly", "checking in on people"]}
