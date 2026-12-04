@@ -93,7 +93,12 @@ Description only, not a test: S1 answered UPDATE 296 times, and 268 of these ret
 
 ## H3: robustness (secondary)
 
-**Template test, qwen2.5:7b: pending** (run not given).
+**Template test, qwen2.5:7b:** clean S4 − X
+
+| X | S4 − X | 95% CI |
+| --- | --- | --- |
+| S1 | +0.234 | [+0.162, +0.305] |
+| S2-eager-storekeys | +0.164 | [+0.096, +0.233] |
 
 **Reworded test, llama3.2:3b: pending** (run not given).
 

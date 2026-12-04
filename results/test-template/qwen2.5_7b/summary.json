@@ -1,0 +1,291 @@
+{
+  "model": [
+    {
+      "role": "fields",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 96,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s1_extract",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 256,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s1_update",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 512,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s2",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 48,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "s4_choose",
+      "backend": "ollama",
+      "tag": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantisation": "Q4_K_M",
+      "parameter_size": "7.6B",
+      "family": "qwen2",
+      "options": {
+        "num_predict": 16,
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 4096
+      }
+    },
+    {
+      "role": "embed",
+      "backend": "ollama",
+      "tag": "nomic-embed-text:latest",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "quantisation": "F16",
+      "parameter_size": "137M",
+      "family": "nomic-bert",
+      "options": {
+        "temperature": 0,
+        "seed": 7,
+        "num_ctx": 2048
+      }
+    }
+  ],
+  "git": {
+    "commit": "cd1be97074d4a3df77b20f94685b7d59ba7c856a",
+    "dirty": true
+  },
+  "seed": 7,
+  "started_at": "2026-12-04T01:46:14+00:00",
+  "finished_at": "2026-12-04T01:47:28+00:00",
+  "complete": true,
+  "calls": {
+    "asked": 10329,
+    "answered": 10329,
+    "failed": 0,
+    "retried": 0,
+    "transport_errors": 0,
+    "invalid_replies": 0,
+    "complete": true,
+    "failures": []
+  },
+  "split": "test",
+  "users": [
+    "test-u000",
+    "test-u001",
+    "test-u002",
+    "test-u003",
+    "test-u004",
+    "test-u005",
+    "test-u006",
+    "test-u007",
+    "test-u008",
+    "test-u009",
+    "test-u010",
+    "test-u011",
+    "test-u012",
+    "test-u013",
+    "test-u014",
+    "test-u015",
+    "test-u016",
+    "test-u017",
+    "test-u018",
+    "test-u019",
+    "test-u020",
+    "test-u021",
+    "test-u022",
+    "test-u023",
+    "test-u024",
+    "test-u025",
+    "test-u026",
+    "test-u027",
+    "test-u028",
+    "test-u029",
+    "test-u030",
+    "test-u031",
+    "test-u032",
+    "test-u033",
+    "test-u034",
+    "test-u035",
+    "test-u036",
+    "test-u037",
+    "test-u038",
+    "test-u039",
+    "test-u040",
+    "test-u041",
+    "test-u042",
+    "test-u043",
+    "test-u044",
+    "test-u045",
+    "test-u046",
+    "test-u047",
+    "test-u048",
+    "test-u049"
+  ],
+  "gold_fields": false,
+  "sims": [
+    [
+      0.1,
+      0.0
+    ],
+    [
+      0.0,
+      0.1
+    ],
+    [
+      0.05,
+      0.05
+    ]
+  ],
+  "calls_by_pass": [
+    {
+      "pass": "fields (shared: S3, S4, S4-lookup)",
+      "asked": 968,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 0,
+      "cache_hits": 968,
+      "seconds_per_reply": 4.19,
+      "wall_seconds": 0.0
+    },
+    {
+      "pass": "S1",
+      "asked": 1801,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 0,
+      "cache_hits": 1801,
+      "seconds_per_reply": 7.31,
+      "wall_seconds": 0.2
+    },
+    {
+      "pass": "S1-rules",
+      "asked": 1801,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 0,
+      "cache_hits": 1801,
+      "seconds_per_reply": 6.33,
+      "wall_seconds": 0.2
+    },
+    {
+      "pass": "S2-strict-stateless",
+      "asked": 968,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 0,
+      "cache_hits": 968,
+      "seconds_per_reply": 0.319,
+      "wall_seconds": 0.1
+    },
+    {
+      "pass": "S2-strict-storekeys",
+      "asked": 968,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 0,
+      "cache_hits": 968,
+      "seconds_per_reply": 0.233,
+      "wall_seconds": 0.0
+    },
+    {
+      "pass": "S2-eager-stateless",
+      "asked": 968,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 0,
+      "cache_hits": 968,
+      "seconds_per_reply": 0.967,
+      "wall_seconds": 0.0
+    },
+    {
+      "pass": "S2-eager-storekeys",
+      "asked": 968,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 0,
+      "cache_hits": 968,
+      "seconds_per_reply": 0.862,
+      "wall_seconds": 0.0
+    },
+    {
+      "pass": "S4 embed (nomic)",
+      "asked": 1070,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 0,
+      "cache_hits": 1070,
+      "seconds_per_reply": 0.078,
+      "wall_seconds": 0.4
+    },
+    {
+      "pass": "S4 choose",
+      "asked": 817,
+      "retried": 0,
+      "failures": 0,
+      "invalid": 0,
+      "transport_errors": 0,
+      "model_calls": 0,
+      "cache_hits": 817,
+      "seconds_per_reply": 0.814,
+      "wall_seconds": 0.1
+    }
+  ],
+  "data_root": "results/prefrev",
+  "skipped": []
+}
