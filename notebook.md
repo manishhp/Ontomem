@@ -922,3 +922,15 @@ F6 change.
 - **Deviation, test report output only** (`scripts/test_report.py`): writes `tables/h3.tex` (H1's clean
   comparison per secondary run, "pending" until its run is given) and `HThree*` macros. No test, margin or
   JSON number changes; `test_report.md` and `.json` regenerate byte-identical.
+
+## 2026-12-04 (cont.): llama run done; post-hoc S1 extraction check; H3 in the paper
+
+- **Llama run** (`results/test-reworded/llama3.2_3b/`): complete, 0 failures, 3 invalid replies counted.
+  Dirty only from this run's own embeddings in the nomic cassette. H3 llama filled in `test_report`.
+- **Post-hoc, exploratory** (`scripts/posthoc_s1_extraction.py`, `results/posthoc-s1-extraction/`):
+  - S1's Mem0 extraction returned no facts for most preference statements with llama3.2:3b, few with qwen2.5:7b
+    (counts in the report). This makes the pre-registered S4 − S1 comparison on llama uninformative.
+  - Truncation check: every llama S1 extraction prompt counted with the model's own tokenizer (GGUF, stdlib
+    BPE, checked against known llama-3 ids) under its Ollama chat template; none exceeds num_ctx.
+- **Deviation, test report output only:** `macros.tex` gains S4 chooser accuracy per run given
+  (`\ChooserAcc*`, from each run's metrics.json). No test or JSON number changes.

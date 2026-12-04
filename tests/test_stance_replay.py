@@ -165,3 +165,35 @@ def test_test_report_h3_tex_marks_pending(tmp_path):
     assert "llama3.2:3b & pending & pending" in tex
     assert mac == {"HThreeTemplateDiffSOne": "$+0.200$", "HThreeTemplateCISOne": "[$+0.100$, $+0.300$]",
                    "HThreeTemplateCleanSFour": "0.700"}
+
+
+def _load_posthoc_s1():
+    import importlib.util
+    p = Path(__file__).resolve().parents[1] / "scripts" / "posthoc_s1_extraction.py"
+    spec = importlib.util.spec_from_file_location("posthoc_s1_extraction", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_posthoc_s1_llama_template_render():
+    ph = _load_posthoc_s1()
+    tpl = "<|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\n\n{{ .System }}"
+    r = ph.render_llama32("SYS", "hi", tpl)
+    assert r.endswith("SYS<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nhi<|eot_id|>"
+                      "<|start_header_id|>assistant<|end_header_id|>\n\n")
+    assert ph.LLAMA3_PRE.findall("Hello, world! It's 2026.") == ["Hello", ",", " world", "!", " It", "'s", " ", "202", "6", "."]
+
+
+def test_posthoc_s1_tokenizer_matches_known_llama3_ids():
+    import pytest
+    ph = _load_posthoc_s1()
+    man = ph.OLLAMA / "manifests/registry.ollama.ai/library/llama3.2/3b"
+    if not man.exists():
+        pytest.skip("llama3.2:3b not installed")
+    import hashlib
+    gguf, _ = ph.ollama_blobs("llama3.2:3b", hashlib.sha256(man.read_bytes()).hexdigest())
+    tok = ph.Llama3Tokenizer(gguf)
+    for s, ids in ph.SELF_CHECK.items():
+        assert tok.encode(s) == ids
+    assert tok.encode("<|eot_id|>") == [tok.vocab["<|eot_id|>"]]

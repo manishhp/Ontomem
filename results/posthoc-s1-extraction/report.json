@@ -1,0 +1,38 @@
+{
+ "empty_extractions": {
+  "qwen2.5:7b": {
+   "run": "results/test-reworded/qwen2.5_7b",
+   "commit": "0ad86df",
+   "preference_statements": 818,
+   "preference_empty": 13,
+   "preference_empty_rate": 0.01589242053789731,
+   "small_talk": 150,
+   "small_talk_empty": 124
+  },
+  "llama3.2:3b": {
+   "run": "results/test-reworded/llama3.2_3b",
+   "commit": "b4002b7",
+   "preference_statements": 818,
+   "preference_empty": 781,
+   "preference_empty_rate": 0.9547677261613692,
+   "small_talk": 150,
+   "small_talk_empty": 150
+  }
+ },
+ "truncation": {
+  "model": "llama3.2:3b",
+  "digest": "a80c4f17acd5",
+  "cassette": "results/cassettes/llama3.2_3b-a80c4f17acd5.jsonl",
+  "extraction_prompts": 965,
+  "min_tokens": 912,
+  "max_tokens": 929,
+  "num_ctx": [
+   4096
+  ],
+  "num_predict": [
+   256
+  ],
+  "truncated": 0,
+  "over_with_reply": 0
+ }
+}
