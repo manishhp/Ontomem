@@ -100,7 +100,12 @@ Description only, not a test: S1 answered UPDATE 296 times, and 268 of these ret
 | S1 | +0.234 | [+0.162, +0.305] |
 | S2-eager-storekeys | +0.164 | [+0.096, +0.233] |
 
-**Reworded test, llama3.2:3b: pending** (run not given).
+**Reworded test, llama3.2:3b:** clean S4 − X
+
+| X | S4 − X | 95% CI |
+| --- | --- | --- |
+| S1 | +0.600 | [+0.535, +0.667] |
+| S2-eager-storekeys | +0.068 | [-0.012, +0.150] |
 
 **PersonaMem (exploratory): pending** (run not given).
 
