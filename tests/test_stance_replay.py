@@ -153,3 +153,15 @@ def test_test_report_quotes_prereg_rule_and_words_verdicts():
     bad = {**ok, "false_below_0": False}
     assert tr.h1_verdict("S1", {"holds": False, "tests": bad}) == \
         "H1 is not supported against S1 (failed: false-merge test)."
+
+
+def test_test_report_h3_tex_marks_pending(tmp_path):
+    tr = _load_test_report()
+    v = {"point": {"clean": 0.2}, "ci": {"clean": [0.1, 0.3]}, "a": {"clean": 0.7}}
+    res = {"H3": {"template": {"S1": v, "S2-eager-storekeys": None}, "llama": None}}
+    mac = tr.h3_tex(tmp_path, "", res)
+    tex = (tmp_path / "h3.tex").read_text()
+    assert "$+0.200$ [$+0.100$, $+0.300$] & not in run" in tex
+    assert "llama3.2:3b & pending & pending" in tex
+    assert mac == {"HThreeTemplateDiffSOne": "$+0.200$", "HThreeTemplateCISOne": "[$+0.100$, $+0.300$]",
+                   "HThreeTemplateCleanSFour": "0.700"}

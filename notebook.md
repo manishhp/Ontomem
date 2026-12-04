@@ -914,3 +914,11 @@ F6 change.
   - Unchanged: every pre-existing key in `test_report.json` is identical (checked against the committed file).
 - **Post-hoc, exploratory** (`scripts/posthoc_sibling_noanswer.py`, `<run>/posthoc/`): why S4 gave no answer
   on 4 of 13 unstated-sibling stance probes. Not pre-registered; descriptive only.
+
+## 2026-12-04: template run done; H3 table for the paper
+
+- **Template run** (`results/test-template/qwen2.5_7b/`): complete, 0 failures; dirty only from its own
+  cassettes. H3 template filled in `test_report` (H1/H2 numbers unchanged).
+- **Deviation, test report output only** (`scripts/test_report.py`): writes `tables/h3.tex` (H1's clean
+  comparison per secondary run, "pending" until its run is given) and `HThree*` macros. No test, margin or
+  JSON number changes; `test_report.md` and `.json` regenerate byte-identical.

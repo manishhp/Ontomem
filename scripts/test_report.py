@@ -236,7 +236,35 @@ def write_tex(d: Path, res: dict, R: dict) -> None:
     if "S1" in res["mem0_description"]:
         d1 = res["mem0_description"]["S1"]
         mac.update(SOneUpdates=str(d1["updates"]), SOneNoopUpdates=str(d1["noop_updates"]), SOneLost=_n(d1["lost"]))
+    mac.update(h3_tex(d, head, res))
     (d / "macros.tex").write_text(head + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in mac.items()))
+
+
+H3_SETTINGS = (("template", "Template wording, qwen2.5:7b", "Template"), ("llama", "Reworded, llama3.2:3b", "Llama"))
+
+
+def h3_tex(d: Path, head: str, res: dict) -> dict:
+    """h3.tex: H1's clean comparison per secondary run ("pending" until its run is given); returns its macros."""
+    mac, rows = {}, []
+    for key, label, tag in H3_SETTINGS:
+        r = res["H3"][key]
+        cells = []
+        for x, xt in zip(COMPARATORS, ("SOne", "STwo")):
+            v = r.get(x) if r else None
+            if r is None:
+                cells.append("pending")
+            elif v is None:
+                cells.append("not in run")
+            else:
+                cells.append(f"{_n(v['point']['clean'], True)} {_ci(v['ci']['clean'])}")
+                mac[f"HThree{tag}Diff{xt}"] = _n(v["point"]["clean"], True)
+                mac[f"HThree{tag}CI{xt}"] = _ci(v["ci"]["clean"])
+                mac[f"HThree{tag}CleanSFour"] = _n(v["a"]["clean"])
+        rows.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    (d / "h3.tex").write_text(head + "\\begin{tabular}{@{}l" + "c" * len(COMPARATORS) + "@{}}\n\\toprule\n"
+        "Setting & " + " & ".join(f"S4 $-$ {x}" for x in COMPARATORS) + " \\\\\n\\midrule\n"
+        + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+    return mac
 
 
 def main() -> int:
