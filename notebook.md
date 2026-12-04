@@ -934,3 +934,12 @@ F6 change.
     BPE, checked against known llama-3 ids) under its Ollama chat template; none exceeds num_ctx.
 - **Deviation, test report output only:** `macros.tex` gains S4 chooser accuracy per run given
   (`\ChooserAcc*`, from each run's metrics.json). No test or JSON number changes.
+
+## 2026-12-04 (cont.): PersonaMem run done; all pre-registered runs complete
+
+- **PersonaMem run** (`results/personamem-all-b6000/qwen2.5_7b/`, exploratory): complete, 0 failures, 220 invalid
+  S2-eager-storekeys replies counted. Resumed after a reboot; `NOTE.md` there says `summary.json` timings cover
+  only the resumed part. Dirty only from its own cassettes.
+- **Deviation, test report output only:** `macros.tex` gains PersonaMem macros (`\PM*`: S4 accuracy and the
+  S4 − X range on the two update types, how many intervals include zero, invalid S2 replies). No JSON change.
+- **Paper:** H3 PersonaMem sentence from those macros; Section 4 states that a NONE choice falls back to the S3 key.

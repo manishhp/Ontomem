@@ -242,7 +242,26 @@ def write_tex(d: Path, res: dict, R: dict, h3_runs: dict | None = None) -> None:
         acc = run["metrics"]["diagnostics"]["S4"]["chooser_accuracy"] if run else None
         if acc is not None:
             mac[f"ChooserAcc{tag or 'Primary'}"] = _n(acc)
+    pm_dir = (h3_runs or {}).get("personamem")
+    if res["H3"]["personamem"] and pm_dir:
+        mac.update(pm_macros(res["H3"]["personamem"], pm_dir))
     (d / "macros.tex").write_text(head + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in mac.items()))
+
+
+def pm_macros(pmr: dict, pm_dir: Path) -> dict:
+    """PersonaMem (exploratory) macros: S4 accuracy and S4 − X range on the two update types, invalid S2 replies."""
+    pairs = [v for by in pmr["paired"].values() for t, v in by.items() if t in PM_TYPES and v]
+    diffs = [v["point"]["accuracy"] for v in pairs]
+    summ = json.loads((pm_dir / "summary.json").read_text())
+    s2 = [json.loads(l) for l in (pm_dir / "decisions" / "S2-eager-storekeys.jsonl").open()]
+    return {"PMIntervals": str(len(pairs)),
+            "PMIntervalsWithZero": str(sum(v["ci"]["accuracy"][0] <= 0 <= v["ci"]["accuracy"][1] for v in pairs)),
+            "PMDiffMin": _n(min(diffs), True), "PMDiffMax": _n(max(diffs), True),
+            "PMSFourEvolution": _n(pmr["accuracy"]["S4"]["track_full_preference_evolution"]["accuracy"]),
+            "PMSFourReasons": _n(pmr["accuracy"]["S4"]["recalling_the_reasons_behind_previous_updates"]["accuracy"]),
+            "PMPersonas": str(len(summ["personas"])), "PMQuestions": str(summ["questions"]),
+            "PMTurns": str(len(s2)), "PMSTwoInvalid": str(sum(d.get("status") == "invalid" for d in s2)),
+            "PMInvalidTotal": str(summ["calls"]["invalid_replies"])}
 
 
 H3_SETTINGS = (("template", "Template wording, qwen2.5:7b", "Template"), ("llama", "Reworded, llama3.2:3b", "Llama"))
@@ -299,7 +318,8 @@ def main() -> int:
                                    "lost": R["systems"][x]["families"]["paper_mix"]["lost"]}
                                for x in COMPARATORS if x in res["failure_modes"].get("mem0", {})}
     h3_runs = {"template": load_run(args.template_run) if args.template_run else None,
-               "llama": load_run(args.llama_run) if args.llama_run else None}
+               "llama": load_run(args.llama_run) if args.llama_run else None,
+               "personamem": args.personamem_run.resolve() if args.personamem_run else None}
     res["H3"] = {"template": h3_run(h3_runs["template"], args.n_boot) if h3_runs["template"] else None,
                  "llama": h3_run(h3_runs["llama"], args.n_boot) if h3_runs["llama"] else None,
                  "personamem": personamem(args.personamem_run.resolve(), args.n_boot) if args.personamem_run else None}

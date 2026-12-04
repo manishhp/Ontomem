@@ -266,8 +266,8 @@ quality under a closed-world reading.
 returns, for each preference stated, the holder, aspect, intent, context, polarity, strength and the phrase naming
 its object; small talk returns nothing. (2)~\emph{Shortlist:} the phrase is matched against concept labels with
 an embedding model \cite{nussbaum2024nomic} and BM25, and the ten best concepts are kept. (3)~\emph{Choice:} the
-model picks the most specific fitting concept from the shortlist, or abstains, in which case the statement is
-keyed by its typed fields and phrase alone. (4)~\emph{Store:} the key is assembled, validated and passed to the
+model picks the most specific fitting concept from the shortlist, or answers NONE, in which case the statement
+falls back to the S3 key (Section~\ref{sec:setup}): its typed fields and phrase, without a concept. (4)~\emph{Store:} the key is assembled, validated and passed to the
 supersession rule.
 % source: NONE -> s3_key fallback (src/prefrev/harness/systems/s4.py); invalid/failed replies are stored keyless.
 
@@ -552,7 +552,12 @@ S1's extraction step, Mem0's published prompt, returned no facts for \SOneEmptyL
 preference statements with llama3.2:3b (\SOneEmptyQwen{} with qwen2.5:7b), so S1 stored almost nothing to revise.
 In a post-hoc check, no extraction prompt exceeded the context window (at most \SOneExtractMaxTokens{} tokens of
 \SOneExtractNumCtx{}), so the empty extractions are the model's replies, not truncated input.
-\RESULT{exploratory PersonaMem accuracy on the two update question types, and how often S4 abstained.}
+On PersonaMem (exploratory; \PMPersonas{} personas, \PMQuestions{} questions, user turns only) there was no
+detectable S4 difference on either update question type: S4 answered \PMSFourEvolution{} of the questions on
+tracking a preference's evolution and \PMSFourReasons{} of those on the reasons for an update, and its differences
+from S0, S2-eager-storekeys and S3 ranged from \PMDiffMin{} to \PMDiffMax{}, with all \PMIntervals{} intervals
+including zero. S2-eager-storekeys returned \PMSTwoInvalid{} invalid replies over \PMTurns{} user turns; they are
+counted, and those turns were stored without a key.
 
 \begin{table}[t]
 \centering

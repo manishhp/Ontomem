@@ -197,3 +197,21 @@ def test_posthoc_s1_tokenizer_matches_known_llama3_ids():
     for s, ids in ph.SELF_CHECK.items():
         assert tok.encode(s) == ids
     assert tok.encode("<|eot_id|>") == [tok.vocab["<|eot_id|>"]]
+
+
+def test_test_report_pm_macros(tmp_path):
+    tr = _load_test_report()
+    (tmp_path / "decisions").mkdir()
+    (tmp_path / "decisions" / "S2-eager-storekeys.jsonl").write_text(
+        "\n".join(json.dumps({"status": s}) for s in ("key", "invalid", "null")) + "\n")
+    (tmp_path / "summary.json").write_text(json.dumps({"personas": ["0", "1"], "questions": 9,
+                                                       "calls": {"invalid_replies": 1}}))
+    v = lambda p, lo, hi: {"point": {"accuracy": p}, "ci": {"accuracy": [lo, hi]}}
+    pmr = {"paired": {"S0": {"track_full_preference_evolution": v(0.02, -0.1, 0.1),
+                             "recalling_the_reasons_behind_previous_updates": v(-0.01, 0.01, 0.2),
+                             "suggest_new_ideas": v(0.5, 0.4, 0.6)}},
+           "accuracy": {"S4": {"track_full_preference_evolution": {"accuracy": 0.5},
+                               "recalling_the_reasons_behind_previous_updates": {"accuracy": 0.7}}}}
+    m = tr.pm_macros(pmr, tmp_path)
+    assert (m["PMIntervals"], m["PMIntervalsWithZero"]) == ("2", "1")  # non-update types are ignored
+    assert (m["PMDiffMin"], m["PMDiffMax"], m["PMSTwoInvalid"], m["PMTurns"]) == ("$-0.010$", "$+0.020$", "1", "3")
