@@ -832,6 +832,415 @@
     "users": 50
    }
   },
-  "personamem": null
+  "personamem": {
+   "accuracy": {
+    "S0": {
+     "generalizing_to_new_scenarios": {
+      "n": 57,
+      "answered": 57,
+      "personas": 17,
+      "accuracy": 0.47368421052631576,
+      "ci": [
+       0.3442622950819672,
+       0.625
+      ]
+     },
+     "provide_preference_aligned_recommendations": {
+      "n": 55,
+      "answered": 55,
+      "personas": 19,
+      "accuracy": 0.509090909090909,
+      "ci": [
+       0.37037037037037035,
+       0.6346153846153846
+      ]
+     },
+     "recall_user_shared_facts": {
+      "n": 129,
+      "answered": 129,
+      "personas": 20,
+      "accuracy": 0.4496124031007752,
+      "ci": [
+       0.34375,
+       0.5433070866141733
+      ]
+     },
+     "recalling_facts_mentioned_by_the_user": {
+      "n": 17,
+      "answered": 17,
+      "personas": 10,
+      "accuracy": 0.5882352941176471,
+      "ci": [
+       0.25,
+       0.8888888888888888
+      ]
+     },
+     "recalling_the_reasons_behind_previous_updates": {
+      "n": 99,
+      "answered": 99,
+      "personas": 20,
+      "accuracy": 0.7676767676767676,
+      "ci": [
+       0.6590909090909091,
+       0.8712871287128713
+      ]
+     },
+     "suggest_new_ideas": {
+      "n": 93,
+      "answered": 93,
+      "personas": 20,
+      "accuracy": 0.3333333333333333,
+      "ci": [
+       0.2235294117647059,
+       0.4329896907216495
+      ]
+     },
+     "track_full_preference_evolution": {
+      "n": 139,
+      "answered": 139,
+      "personas": 20,
+      "accuracy": 0.5467625899280576,
+      "ci": [
+       0.4857142857142857,
+       0.6148648648648649
+      ]
+     }
+    },
+    "S2-eager-storekeys": {
+     "generalizing_to_new_scenarios": {
+      "n": 57,
+      "answered": 57,
+      "personas": 17,
+      "accuracy": 0.49122807017543857,
+      "ci": [
+       0.3392857142857143,
+       0.6440677966101694
+      ]
+     },
+     "provide_preference_aligned_recommendations": {
+      "n": 55,
+      "answered": 55,
+      "personas": 19,
+      "accuracy": 0.4909090909090909,
+      "ci": [
+       0.3333333333333333,
+       0.625
+      ]
+     },
+     "recall_user_shared_facts": {
+      "n": 129,
+      "answered": 129,
+      "personas": 20,
+      "accuracy": 0.3798449612403101,
+      "ci": [
+       0.3017241379310345,
+       0.4574468085106383
+      ]
+     },
+     "recalling_facts_mentioned_by_the_user": {
+      "n": 17,
+      "answered": 17,
+      "personas": 10,
+      "accuracy": 0.5294117647058824,
+      "ci": [
+       0.2777777777777778,
+       0.7777777777777778
+      ]
+     },
+     "recalling_the_reasons_behind_previous_updates": {
+      "n": 99,
+      "answered": 99,
+      "personas": 20,
+      "accuracy": 0.7878787878787878,
+      "ci": [
+       0.6702127659574468,
+       0.8869565217391304
+      ]
+     },
+     "suggest_new_ideas": {
+      "n": 93,
+      "answered": 93,
+      "personas": 20,
+      "accuracy": 0.1935483870967742,
+      "ci": [
+       0.12359550561797752,
+       0.2627118644067797
+      ]
+     },
+     "track_full_preference_evolution": {
+      "n": 139,
+      "answered": 139,
+      "personas": 20,
+      "accuracy": 0.539568345323741,
+      "ci": [
+       0.4632352941176471,
+       0.6111111111111112
+      ]
+     }
+    },
+    "S3": {
+     "generalizing_to_new_scenarios": {
+      "n": 57,
+      "answered": 57,
+      "personas": 17,
+      "accuracy": 0.47368421052631576,
+      "ci": [
+       0.34,
+       0.6382978723404256
+      ]
+     },
+     "provide_preference_aligned_recommendations": {
+      "n": 55,
+      "answered": 55,
+      "personas": 19,
+      "accuracy": 0.4909090909090909,
+      "ci": [
+       0.35185185185185186,
+       0.6296296296296297
+      ]
+     },
+     "recall_user_shared_facts": {
+      "n": 129,
+      "answered": 129,
+      "personas": 20,
+      "accuracy": 0.4728682170542636,
+      "ci": [
+       0.35658914728682173,
+       0.5819672131147541
+      ]
+     },
+     "recalling_facts_mentioned_by_the_user": {
+      "n": 17,
+      "answered": 17,
+      "personas": 10,
+      "accuracy": 0.5294117647058824,
+      "ci": [
+       0.2222222222222222,
+       0.8125
+      ]
+     },
+     "recalling_the_reasons_behind_previous_updates": {
+      "n": 99,
+      "answered": 99,
+      "personas": 20,
+      "accuracy": 0.7676767676767676,
+      "ci": [
+       0.6666666666666666,
+       0.8585858585858586
+      ]
+     },
+     "suggest_new_ideas": {
+      "n": 93,
+      "answered": 93,
+      "personas": 20,
+      "accuracy": 0.3225806451612903,
+      "ci": [
+       0.21311475409836064,
+       0.42105263157894735
+      ]
+     },
+     "track_full_preference_evolution": {
+      "n": 139,
+      "answered": 139,
+      "personas": 20,
+      "accuracy": 0.5683453237410072,
+      "ci": [
+       0.5073529411764706,
+       0.6329113924050633
+      ]
+     }
+    },
+    "S4": {
+     "generalizing_to_new_scenarios": {
+      "n": 57,
+      "answered": 57,
+      "personas": 17,
+      "accuracy": 0.38596491228070173,
+      "ci": [
+       0.2653061224489796,
+       0.5111111111111111
+      ]
+     },
+     "provide_preference_aligned_recommendations": {
+      "n": 55,
+      "answered": 55,
+      "personas": 19,
+      "accuracy": 0.509090909090909,
+      "ci": [
+       0.3617021276595745,
+       0.6415094339622641
+      ]
+     },
+     "recall_user_shared_facts": {
+      "n": 129,
+      "answered": 129,
+      "personas": 20,
+      "accuracy": 0.43410852713178294,
+      "ci": [
+       0.36065573770491804,
+       0.5106382978723404
+      ]
+     },
+     "recalling_facts_mentioned_by_the_user": {
+      "n": 17,
+      "answered": 17,
+      "personas": 10,
+      "accuracy": 0.5294117647058824,
+      "ci": [
+       0.25,
+       0.8125
+      ]
+     },
+     "recalling_the_reasons_behind_previous_updates": {
+      "n": 99,
+      "answered": 99,
+      "personas": 20,
+      "accuracy": 0.7777777777777778,
+      "ci": [
+       0.6808510638297872,
+       0.8787878787878788
+      ]
+     },
+     "suggest_new_ideas": {
+      "n": 93,
+      "answered": 93,
+      "personas": 20,
+      "accuracy": 0.21505376344086022,
+      "ci": [
+       0.12087912087912088,
+       0.30851063829787234
+      ]
+     },
+     "track_full_preference_evolution": {
+      "n": 139,
+      "answered": 139,
+      "personas": 20,
+      "accuracy": 0.5683453237410072,
+      "ci": [
+       0.496,
+       0.64
+      ]
+     }
+    }
+   },
+   "paired": {
+    "S0": {
+     "track_full_preference_evolution": {
+      "point": {
+       "accuracy": 0.021582733812949617
+      },
+      "ci": {
+       "accuracy": [
+        -0.03816793893129766,
+        0.07317073170731714
+       ]
+      },
+      "a": {
+       "accuracy": 0.5683453237410072
+      },
+      "b": {
+       "accuracy": 0.5467625899280576
+      },
+      "users": 20
+     },
+     "recalling_the_reasons_behind_previous_updates": {
+      "point": {
+       "accuracy": 0.010101010101010166
+      },
+      "ci": {
+       "accuracy": [
+        -0.05319148936170215,
+        0.09523809523809534
+       ]
+      },
+      "a": {
+       "accuracy": 0.7777777777777778
+      },
+      "b": {
+       "accuracy": 0.7676767676767676
+      },
+      "users": 20
+     }
+    },
+    "S2-eager-storekeys": {
+     "track_full_preference_evolution": {
+      "point": {
+       "accuracy": 0.02877697841726623
+      },
+      "ci": {
+       "accuracy": [
+        -0.045454545454545525,
+        0.10000000000000003
+       ]
+      },
+      "a": {
+       "accuracy": 0.5683453237410072
+      },
+      "b": {
+       "accuracy": 0.539568345323741
+      },
+      "users": 20
+     },
+     "recalling_the_reasons_behind_previous_updates": {
+      "point": {
+       "accuracy": -0.010101010101010055
+      },
+      "ci": {
+       "accuracy": [
+        -0.07999999999999996,
+        0.0561797752808989
+       ]
+      },
+      "a": {
+       "accuracy": 0.7777777777777778
+      },
+      "b": {
+       "accuracy": 0.7878787878787878
+      },
+      "users": 20
+     }
+    },
+    "S3": {
+     "track_full_preference_evolution": {
+      "point": {
+       "accuracy": 0.0
+      },
+      "ci": {
+       "accuracy": [
+        -0.06611570247933884,
+        0.05555555555555547
+       ]
+      },
+      "a": {
+       "accuracy": 0.5683453237410072
+      },
+      "b": {
+       "accuracy": 0.5683453237410072
+      },
+      "users": 20
+     },
+     "recalling_the_reasons_behind_previous_updates": {
+      "point": {
+       "accuracy": 0.010101010101010166
+      },
+      "ci": {
+       "accuracy": [
+        -0.043010752688172005,
+        0.08000000000000007
+       ]
+      },
+      "a": {
+       "accuracy": 0.7777777777777778
+      },
+      "b": {
+       "accuracy": 0.7676767676767676
+      },
+      "users": 20
+     }
+    }
+   },
+   "k": 6,
+   "budget": 6000
+  }
  }
 }

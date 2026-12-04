@@ -107,7 +107,47 @@ Description only, not a test: S1 answered UPDATE 296 times, and 268 of these ret
 | S1 | +0.600 | [+0.535, +0.667] |
 | S2-eager-storekeys | +0.068 | [-0.012, +0.150] |
 
-**PersonaMem (exploratory): pending** (run not given).
+**PersonaMem (exploratory), memory block k = 6, B = 6000.** Accuracy by question type:
+
+| system | type | n | accuracy | 95% CI (personas) |
+| --- | --- | --- | --- | --- |
+| S0 | generalizing_to_new_scenarios | 57 | 0.474 | [0.344, 0.625] |
+| S0 | provide_preference_aligned_recommendations | 55 | 0.509 | [0.370, 0.635] |
+| S0 | recall_user_shared_facts | 129 | 0.450 | [0.344, 0.543] |
+| S0 | recalling_facts_mentioned_by_the_user | 17 | 0.588 | [0.250, 0.889] |
+| S0 | recalling_the_reasons_behind_previous_updates | 99 | 0.768 | [0.659, 0.871] |
+| S0 | suggest_new_ideas | 93 | 0.333 | [0.224, 0.433] |
+| S0 | track_full_preference_evolution | 139 | 0.547 | [0.486, 0.615] |
+| S2-eager-storekeys | generalizing_to_new_scenarios | 57 | 0.491 | [0.339, 0.644] |
+| S2-eager-storekeys | provide_preference_aligned_recommendations | 55 | 0.491 | [0.333, 0.625] |
+| S2-eager-storekeys | recall_user_shared_facts | 129 | 0.380 | [0.302, 0.457] |
+| S2-eager-storekeys | recalling_facts_mentioned_by_the_user | 17 | 0.529 | [0.278, 0.778] |
+| S2-eager-storekeys | recalling_the_reasons_behind_previous_updates | 99 | 0.788 | [0.670, 0.887] |
+| S2-eager-storekeys | suggest_new_ideas | 93 | 0.194 | [0.124, 0.263] |
+| S2-eager-storekeys | track_full_preference_evolution | 139 | 0.540 | [0.463, 0.611] |
+| S3 | generalizing_to_new_scenarios | 57 | 0.474 | [0.340, 0.638] |
+| S3 | provide_preference_aligned_recommendations | 55 | 0.491 | [0.352, 0.630] |
+| S3 | recall_user_shared_facts | 129 | 0.473 | [0.357, 0.582] |
+| S3 | recalling_facts_mentioned_by_the_user | 17 | 0.529 | [0.222, 0.812] |
+| S3 | recalling_the_reasons_behind_previous_updates | 99 | 0.768 | [0.667, 0.859] |
+| S3 | suggest_new_ideas | 93 | 0.323 | [0.213, 0.421] |
+| S3 | track_full_preference_evolution | 139 | 0.568 | [0.507, 0.633] |
+| S4 | generalizing_to_new_scenarios | 57 | 0.386 | [0.265, 0.511] |
+| S4 | provide_preference_aligned_recommendations | 55 | 0.509 | [0.362, 0.642] |
+| S4 | recall_user_shared_facts | 129 | 0.434 | [0.361, 0.511] |
+| S4 | recalling_facts_mentioned_by_the_user | 17 | 0.529 | [0.250, 0.812] |
+| S4 | recalling_the_reasons_behind_previous_updates | 99 | 0.778 | [0.681, 0.879] |
+| S4 | suggest_new_ideas | 93 | 0.215 | [0.121, 0.309] |
+| S4 | track_full_preference_evolution | 139 | 0.568 | [0.496, 0.640] |
+
+| S4 − X | type | diff | 95% CI |
+| --- | --- | --- | --- |
+| S0 | track_full_preference_evolution | +0.022 | [-0.038, +0.073] |
+| S0 | recalling_the_reasons_behind_previous_updates | +0.010 | [-0.053, +0.095] |
+| S2-eager-storekeys | track_full_preference_evolution | +0.029 | [-0.045, +0.100] |
+| S2-eager-storekeys | recalling_the_reasons_behind_previous_updates | -0.010 | [-0.080, +0.056] |
+| S3 | track_full_preference_evolution | +0.000 | [-0.066, +0.056] |
+| S3 | recalling_the_reasons_behind_previous_updates | +0.010 | [-0.043, +0.080] |
 
 ## Failure modes named in advance (pre-registration §6)
 
