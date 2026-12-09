@@ -215,3 +215,25 @@ def test_test_report_pm_macros(tmp_path):
     m = tr.pm_macros(pmr, tmp_path)
     assert (m["PMIntervals"], m["PMIntervalsWithZero"]) == ("2", "1")  # non-update types are ignored
     assert (m["PMDiffMin"], m["PMDiffMax"], m["PMSTwoInvalid"], m["PMTurns"]) == ("$-0.010$", "$+0.020$", "1", "3")
+
+
+def test_test_report_closure_precision_counts():
+    tr = _load_test_report()
+    md = {"u1": {"expected": [1, 2, 3, 4], "missed": [1], "x_closed_earlier": [2], "false": [9]},
+          "u2": {"expected": [5, 6], "missed": [], "x_closed_earlier": [], "false": [7, 8]}}
+    c = tr._closure_counts(md, ["u1", "u2"])
+    assert (c["correct"], c["false"]) == (4, 3) and abs(c["precision"] - 4 / 7) < 1e-12
+    assert tr._closure_counts({"u": {"expected": [], "missed": [], "x_closed_earlier": [], "false": []}}, ["u"])["precision"] is None
+
+
+def test_test_report_cost_per_turn():
+    tr = _load_test_report()
+    calls = [{"pass": "fields (shared: S3, S4, S4-lookup)", "asked": 4, "seconds_per_reply": 2.0},
+             {"pass": "S1", "asked": 8, "seconds_per_reply": 1.0}, {"pass": "S1-rules", "asked": 8, "seconds_per_reply": 9.0},
+             {"pass": "S4 embed (nomic)", "asked": 4, "seconds_per_reply": 0.5}, {"pass": "S4 choose", "asked": 2, "seconds_per_reply": 1.0}]
+    R = {"metrics": {"calls": calls}, "stmts": {i: {} for i in range(4)},
+         "systems": {k: {} for k in ("S1", "S1-rules", "S3", "S4")}}
+    c = tr.cost(R)["systems"]
+    assert c["S1"] == {"passes": ["S1"], "calls_per_turn": 2.0, "seconds_per_turn": 2.0}
+    assert c["S4"]["calls_per_turn"] == 2.5 and c["S4"]["seconds_per_turn"] == (8 + 2 + 2) / 4
+    assert c["S3"]["seconds_per_turn"] == 2.0 and "S2-eager-storekeys" not in c

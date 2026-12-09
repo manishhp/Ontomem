@@ -215,3 +215,46 @@ Shortlist recall 0.994, chooser accuracy 0.861, NONE rate 0.0037.
 | Sim(p=0.1,q=0.0) | 0.023 |
 | Sim(p=0.0,q=0.1) | 0.024 |
 | Sim(p=0.05,q=0.05) | 0.023 |
+
+
+## Cost: model calls and recorded model-seconds per turn (from §1 of the run's table.md)
+
+Turns: 968. Model-seconds = calls asked × recorded seconds per reply, summed over the system's passes.
+
+| system | passes | calls per turn | model-seconds per turn |
+| --- | --- | --- | --- |
+| S1 | S1 | 1.86 | 12.71 |
+| S1-rules | S1-rules | 1.86 | 11.11 |
+| S2-strict-stateless | S2-strict-stateless | 1.00 | 0.29 |
+| S2-strict-storekeys | S2-strict-storekeys | 1.00 | 0.24 |
+| S2-eager-stateless | S2-eager-stateless | 1.00 | 1.01 |
+| S2-eager-storekeys | S2-eager-storekeys | 1.00 | 0.84 |
+| S3 | fields (shared: S3, S4, S4-lookup) | 1.00 | 3.80 |
+| S4-lookup | fields (shared: S3, S4, S4-lookup) | 1.00 | 3.80 |
+| S4 | fields (shared: S3, S4, S4-lookup) + S4 embed (nomic) + S4 choose | 2.95 | 4.58 |
+
+## Post-hoc (exploratory, not pre-registered): closure precision
+
+Closure precision = correct merges / (correct merges + false merges), where correct merges = expected − missed − x closed earlier. User-level percentile 95% CIs.
+
+| system | correct | false | closure precision | 95% CI |
+| --- | --- | --- | --- | --- |
+| S0 | 0 | 0 | – | – |
+| S1 | 15 | 17 | 0.469 | [0.258, 0.667] |
+| S1-rules | 22 | 29 | 0.431 | [0.300, 0.558] |
+| S2-strict-stateless | 0 | 0 | – | – |
+| S2-strict-storekeys | 0 | 1 | 0.000 | [0.000, 0.000] |
+| S2-eager-stateless | 7 | 7 | 0.500 | [0.222, 0.800] |
+| S2-eager-storekeys | 66 | 146 | 0.311 | [0.241, 0.388] |
+| S3 | 53 | 5 | 0.914 | [0.827, 0.983] |
+| S4-lookup | 54 | 5 | 0.915 | [0.829, 0.983] |
+| S4 | 136 | 13 | 0.913 | [0.859, 0.960] |
+| Oracle | 188 | 0 | 1.000 | [1.000, 1.000] |
+| Sim(p=0.1,q=0.0) | 163 | 0 | 1.000 | [1.000, 1.000] |
+| Sim(p=0.0,q=0.1) | 145 | 84 | 0.633 | [0.562, 0.703] |
+| Sim(p=0.05,q=0.05) | 159 | 43 | 0.787 | [0.705, 0.861] |
+
+| S4 − X | diff | 95% CI |
+| --- | --- | --- |
+| S1 | +0.444 | [+0.231, +0.662] |
+| S2-eager-storekeys | +0.601 | [+0.518, +0.680] |

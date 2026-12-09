@@ -943,3 +943,22 @@ F6 change.
 - **Deviation, test report output only:** `macros.tex` gains PersonaMem macros (`\PM*`: S4 accuracy and the
   S4 − X range on the two update types, how many intervals include zero, invalid S2 replies). No JSON change.
 - **Paper:** H3 PersonaMem sentence from those macros; Section 4 states that a NONE choice falls back to the S3 key.
+
+## 2026-12-04 (cont.): abstract, discussion, conclusion; post-hoc closure precision
+
+- **Post-hoc, exploratory** (`scripts/test_report.py`, new section at the end of `test_report.md` and key
+  `closure_precision` in the JSON): closure precision = correct / (correct + false merges), correct = expected −
+  missed − x closed earlier, per system, user-level percentile CIs, plus paired S4 − X for the H1 comparators. Not
+  pre-registered; it changes no pre-registered number.
+- **Deviation, output only:** `macros.tex` gains the macros the abstract, discussion, conclusion and the new
+  Sim-grid subsection use. Every number in those sections is a macro; each was checked against `test_report.md`
+  and the run tables.
+
+## 2026-12-04 (cont.): last paper placeholders; error and cost tables
+
+- **Deviation, output only** (`scripts/test_report.py`): writes `tables/s4_errors.tex` (S4 merge errors by cause;
+  wrong concept choices by relation to gold, both from the pre-registered failure modes) and `tables/cost.tex`
+  (model calls and recorded model-seconds per turn per system, from the run's per-pass call table, table.md §1),
+  a "Cost" section in `test_report.md`, a `cost` key in the JSON, and their macros. No pre-registered number changes.
+- **Paper:** introduction main-finding sentence; §6.6 error analysis and cost, all numbers via macros, checked
+  against `test_report.md` and `table.md`.

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import subprocess
 from pathlib import Path
 
@@ -242,10 +243,117 @@ def write_tex(d: Path, res: dict, R: dict, h3_runs: dict | None = None) -> None:
         acc = run["metrics"]["diagnostics"]["S4"]["chooser_accuracy"] if run else None
         if acc is not None:
             mac[f"ChooserAcc{tag or 'Primary'}"] = _n(acc)
+    mac.update(paper_macros(res, R, h3_runs or {}))
+    mac.update(errors_tex(d, head, res, R))
     pm_dir = (h3_runs or {}).get("personamem")
     if res["H3"]["personamem"] and pm_dir:
         mac.update(pm_macros(res["H3"]["personamem"], pm_dir))
     (d / "macros.tex").write_text(head + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in mac.items()))
+
+
+def _pct(v: float) -> str:
+    return f"{round(100 * v)}\\%"
+
+
+COST_PASSES = {"S1": ("S1",), "S1-rules": ("S1-rules",), "S2-strict-stateless": ("S2-strict-stateless",),
+               "S2-strict-storekeys": ("S2-strict-storekeys",), "S2-eager-stateless": ("S2-eager-stateless",),
+               "S2-eager-storekeys": ("S2-eager-storekeys",), "S3": ("fields",), "S4-lookup": ("fields",),
+               "S4": ("fields", "S4 embed", "S4 choose")}
+
+
+def cost(R: dict) -> dict:
+    """Model calls and recorded model-seconds per turn, per system, from the run's per-pass call table (table.md §1:
+    calls asked × seconds per reply). S4 = fields + embedding + chooser; S3, S4-lookup = fields; S1 = its pass."""
+    passes = R["metrics"]["calls"]
+    turns = len(R["stmts"])
+    out = {"turns": turns, "systems": {}}
+    for name, prefixes in COST_PASSES.items():
+        ps = [p for p in passes if any(p["pass"].startswith(x) and (x != "S1" or p["pass"] == "S1") for x in prefixes)]
+        if name not in R["systems"] or len(ps) != len(prefixes):
+            continue
+        out["systems"][name] = {"passes": [p["pass"] for p in ps],
+                                "calls_per_turn": sum(p["asked"] for p in ps) / turns,
+                                "seconds_per_turn": sum(p["asked"] * p["seconds_per_reply"] for p in ps) / turns}
+    return out
+
+
+def errors_tex(d: Path, head: str, res: dict, R: dict) -> dict:
+    """s4_errors.tex (merge errors by cause; wrong concept choices by relation to gold) and cost.tex; their macros."""
+    fmr = res["failure_modes"]
+    ca, rel, fe = fmr["s4_error_causes"], fmr["chooser_wrong_concept"], fmr["field_error_rate"]
+    cols = ("field", "concept_shortlist", "concept_chooser", "other")
+    rows = [f"{k.capitalize()} & " + " & ".join(str(ca[k][c]) for c in cols) + f" & {sum(ca[k].values())} \\\\"
+            for k in ("missed", "false")]
+    rel_rows = [f"{k.capitalize()} & {v} \\\\" for k, v in rel.items()]
+    (d / "s4_errors.tex").write_text(head + "\\begin{tabular}{@{}lccccc@{}}\n\\toprule\n"
+        "Merge error & Field & Shortlist & Chooser & Other & Total \\\\\n\\midrule\n" + "\n".join(rows)
+        + "\n\\bottomrule\n\\end{tabular}\n\n\\vspace{4pt}\n\n\\begin{tabular}{@{}lc@{}}\n\\toprule\n"
+        f"Wrong concept choice ({sum(rel.values())}), relation to gold & Count \\\\\n\\midrule\n" + "\n".join(rel_rows)
+        + "\n\\bottomrule\n\\end{tabular}\n")
+    c = res["cost"]
+    crow = [f"{k} & {v['calls_per_turn']:.2f} & {v['seconds_per_turn']:.2f} \\\\" for k, v in c["systems"].items()]
+    (d / "cost.tex").write_text(head + "\\begin{tabular}{@{}lcc@{}}\n\\toprule\n"
+        "System & Model calls per turn & Model-seconds per turn \\\\\n\\midrule\n" + "\n".join(crow)
+        + "\n\\bottomrule\n\\end{tabular}\n")
+    mac = {"SFourMissedTotal": str(sum(ca["missed"].values())), "SFourFalseTotal": str(sum(ca["false"].values())),
+           "ChooserDescendant": str(rel.get("descendant of gold (more specific)", 0)),
+           "ChooserOtherDomain": str(rel.get("other top-level domain", 0)),
+           "ChooserOtherBranch": str(rel.get("same top-level domain, other branch", 0)), "CostTurns": str(c["turns"])}
+    for f in ("context", "holder", "aspect", "intent"):
+        mac[f"FieldErrPct{f.capitalize()}"] = f"{100 * fe[f]:.1f}\\%"
+    for name, tag in (("S4", "SFour"), ("S1", "SOne"), ("S2-eager-storekeys", "STwo")):
+        if name in c["systems"]:
+            mac[f"CostSec{tag}"] = f"{c['systems'][name]['seconds_per_turn']:.2f}"
+            mac[f"CostCalls{tag}"] = f"{c['systems'][name]['calls_per_turn']:.2f}"
+    return mac
+
+
+def paper_macros(res: dict, R: dict, h3_runs: dict) -> dict:
+    """Macros for the abstract, discussion and conclusion (all from this report's results or the runs given)."""
+    sy, fmr, H2 = R["systems"], res["failure_modes"], res["H2"]
+    mac = {"NUsers": str(len(R["users"]))}
+    for name, tag in (("S4", "SFour"), ("S1", "SOne"), ("S2-eager-storekeys", "STwo"), ("S3", "SThree")):
+        if name in sy:
+            mac[f"Missed{tag}"] = _n(sy[name]["merges"]["missed_rate"])
+            mac[f"FalseRate{tag}"] = _n(sy[name]["merges"]["false_per_pref_statement"])
+    reph = H2["missed_by_type"]["S3"]["rephrasing"]
+    mac.update(RephMissedPctSFour=_pct(reph["a"]["missed_rate"]), RephMissedPctSThree=_pct(reph["b"]["missed_rate"]))
+    ca = fmr["s4_error_causes"]
+    mac.update(SFourMissedField=str(ca["missed"]["field"]), SFourFalseField=str(ca["false"]["field"]),
+               SFourMissedChooser=str(ca["missed"]["concept_chooser"]), SFourFalseChooser=str(ca["false"]["concept_chooser"]),
+               ShortlistRecall=_n(fmr["s4_shortlist"]["shortlist_recall"]),
+               ChooserAncestor=str(fmr["chooser_wrong_concept"].get("ancestor of gold (more general)", 0)),
+               ChooserWrong=str(sum(fmr["chooser_wrong_concept"].values())),
+               ChooserPctPrimary=_pct(fmr["s4_shortlist"]["chooser_accuracy"]))
+    gaps = [-v["point"]["clean"] for v in H2["clean_by_probe_type"]["S3"].values()]
+    mac.update(KBGapMin=f"{min(gaps):.2f}", KBGapMax=f"{max(gaps):.2f}")
+    if H2["stance"]:
+        st = H2["stance"]
+        mac.update(StanceNarrowPctSFour=_pct(st["S4"]["narrower"]["accuracy"]),
+                   StanceNarrowPctSThree=_pct(st["S3"]["narrower"]["accuracy"]),
+                   StanceNarrowPctOracle=_pct(st["Oracle"]["narrower"]["accuracy"]),
+                   StanceSiblingSFour=f"{st['S4']['sibling']['accuracy']:.2f}", StanceSiblingN=str(st["S4"]["sibling"]["n"]))
+    for name, tag in (("Sim(p=0.1,q=0.0)", "P"), ("Sim(p=0.0,q=0.1)", "Q")):
+        if name in sy:
+            f = sy[name]["families"]["paper_mix"]
+            mac.update({f"Sim{tag}Stale": _n(f["stale"]), f"Sim{tag}Lost": _n(f["lost"]), f"Sim{tag}Clean": _n(f["clean"])})
+    for name, tag in (("S0", "SZero"), ("Oracle", "Oracle")):
+        if name in sy:
+            mac[f"Stale{tag}"] = _n(sy[name]["families"]["paper_mix"]["stale"])
+    cpr = res["closure_precision"]
+    for name, tag in (("S4", "SFour"), ("S1", "SOne"), ("S2-eager-storekeys", "STwo")):
+        v = cpr["systems"].get(name)
+        if v and v["precision"] is not None:
+            mac[f"ClosurePrec{tag}"] = _n(v["precision"])
+            mac[f"ClosurePrecCI{tag}"] = _ci(v["ci"]).replace("$+", "$")
+    llama = h3_runs.get("llama")
+    if llama:
+        mac["ChooserPctLlama"] = _pct(llama["metrics"]["diagnostics"]["S4"]["chooser_accuracy"])
+    pmr = res["H3"]["personamem"]
+    if pmr:
+        d = [abs(v["point"]["accuracy"]) for by in pmr["paired"].values() for t, v in by.items() if t in PM_TYPES and v]
+        mac["PMDiffMaxAbs"] = f"{max(d):.2f}"
+    return mac
 
 
 def pm_macros(pmr: dict, pm_dir: Path) -> dict:
@@ -262,6 +370,41 @@ def pm_macros(pmr: dict, pm_dir: Path) -> dict:
             "PMPersonas": str(len(summ["personas"])), "PMQuestions": str(summ["questions"]),
             "PMTurns": str(len(s2)), "PMSTwoInvalid": str(sum(d.get("status") == "invalid" for d in s2)),
             "PMInvalidTotal": str(summ["calls"]["invalid_replies"])}
+
+
+def _closure_counts(md: dict, uids: list[str]) -> dict:
+    """Closure precision = correct / (correct + false); correct = expected − missed − x closed earlier."""
+    exp = sum(len(md[u]["expected"]) for u in uids)
+    correct = exp - sum(len(md[u]["missed"]) + len(md[u]["x_closed_earlier"]) for u in uids)
+    false = sum(len(md[u]["false"]) for u in uids)
+    return {"correct": correct, "false": false,
+            "precision": correct / (correct + false) if correct + false else None}
+
+
+def closure_precision(R: dict, n: int) -> dict:
+    """Post-hoc, exploratory (not pre-registered): closure precision per system with a user-level percentile 95%
+    CI, and paired S4 − X for the H1 comparators."""
+    out = {"systems": {}, "paired": {}}
+    for name, e in R["systems"].items():
+        md = e["merge_detail"]
+        uids = sorted(md)
+        pt = _closure_counts(md, uids)
+        rng, reps = random.Random(mx.BOOT_SEED), []
+        for _ in range(n):
+            v = _closure_counts(md, [rng.choice(uids) for _ in uids])["precision"]
+            if v is not None:
+                reps.append(v)
+        reps.sort()
+        out["systems"][name] = {**pt, "ci": [reps[int(0.025 * (len(reps) - 1))], reps[int(0.975 * (len(reps) - 1))]]
+                                if reps else None}
+    s4 = R["systems"]["S4"]["merge_detail"]
+    for x in COMPARATORS:
+        if x in R["systems"]:
+            xm = R["systems"][x]["merge_detail"]
+            out["paired"][x] = mx.paired_bootstrap_stat(lambda u: {"precision": _closure_counts(s4, u)["precision"]},
+                                                        lambda u: {"precision": _closure_counts(xm, u)["precision"]},
+                                                        list(s4), n)
+    return out
 
 
 H3_SETTINGS = (("template", "Template wording, qwen2.5:7b", "Template"), ("llama", "Reworded, llama3.2:3b", "Llama"))
@@ -314,6 +457,8 @@ def main() -> int:
            "n_boot": args.n_boot, "H1": h1(R, args.n_boot), "H2": h2(R, args.n_boot, sp),
            "failure_modes": fm.count(R["dir"], R["metrics"], R["stmts"])}
     res["H1_verdict"] = {x: (h1_verdict(x, r) if r else None) for x, r in res["H1"].items()}
+    res["closure_precision"] = closure_precision(R, args.n_boot)
+    res["cost"] = cost(R)
     res["mem0_description"] = {x: {**res["failure_modes"]["mem0"][x],
                                    "lost": R["systems"][x]["families"]["paper_mix"]["lost"]}
                                for x in COMPARATORS if x in res["failure_modes"].get("mem0", {})}
@@ -410,6 +555,21 @@ def main() -> int:
                    for t, v in by.items()]
         md.append("")
     md += ["## Failure modes named in advance (pre-registration §6)", "", *fm.markdown(res["failure_modes"])]
+    md += ["", "## Cost: model calls and recorded model-seconds per turn (from §1 of the run's table.md)", "",
+           f"Turns: {res['cost']['turns']}. Model-seconds = calls asked × recorded seconds per reply, summed over the "
+           "system's passes.", "", "| system | passes | calls per turn | model-seconds per turn |", "| --- | --- | --- | --- |",
+           *[f"| {k} | {' + '.join(v['passes'])} | {v['calls_per_turn']:.2f} | {v['seconds_per_turn']:.2f} |"
+             for k, v in res["cost"]["systems"].items()]]
+    cpr = res["closure_precision"]
+    md += ["", "## Post-hoc (exploratory, not pre-registered): closure precision", "",
+           "Closure precision = correct merges / (correct merges + false merges), where correct merges = expected − "
+           "missed − x closed earlier. User-level percentile 95% CIs.", "",
+           "| system | correct | false | closure precision | 95% CI |", "| --- | --- | --- | --- | --- |",
+           *[f"| {k} | {v['correct']} | {v['false']} | {v['precision']:.3f} | [{v['ci'][0]:.3f}, {v['ci'][1]:.3f}] |"
+             if v["precision"] is not None else f"| {k} | {v['correct']} | {v['false']} | – | – |"
+             for k, v in cpr["systems"].items()], "",
+           "| S4 − X | diff | 95% CI |", "| --- | --- | --- |",
+           *[f"| {x} | {v['point']['precision']:+.3f} | {ci_s(v['ci']['precision'])} |" for x, v in cpr["paired"].items()], ""]
     out = (args.out or R["dir"]).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "test_report.md").write_text("\n".join(md))

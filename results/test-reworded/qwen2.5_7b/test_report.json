@@ -691,6 +691,238 @@
   "S1": "H1 is not supported against S1 (failed: false-merge test).",
   "S2-eager-storekeys": "H1 holds against S2-eager-storekeys."
  },
+ "closure_precision": {
+  "systems": {
+   "S0": {
+    "correct": 0,
+    "false": 0,
+    "precision": null,
+    "ci": null
+   },
+   "S1": {
+    "correct": 15,
+    "false": 17,
+    "precision": 0.46875,
+    "ci": [
+     0.25806451612903225,
+     0.6666666666666666
+    ]
+   },
+   "S1-rules": {
+    "correct": 22,
+    "false": 29,
+    "precision": 0.43137254901960786,
+    "ci": [
+     0.3,
+     0.5576923076923077
+    ]
+   },
+   "S2-strict-stateless": {
+    "correct": 0,
+    "false": 0,
+    "precision": null,
+    "ci": null
+   },
+   "S2-strict-storekeys": {
+    "correct": 0,
+    "false": 1,
+    "precision": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "S2-eager-stateless": {
+    "correct": 7,
+    "false": 7,
+    "precision": 0.5,
+    "ci": [
+     0.2222222222222222,
+     0.8
+    ]
+   },
+   "S2-eager-storekeys": {
+    "correct": 66,
+    "false": 146,
+    "precision": 0.3113207547169811,
+    "ci": [
+     0.24050632911392406,
+     0.3880597014925373
+    ]
+   },
+   "S3": {
+    "correct": 53,
+    "false": 5,
+    "precision": 0.9137931034482759,
+    "ci": [
+     0.8269230769230769,
+     0.9830508474576272
+    ]
+   },
+   "S4-lookup": {
+    "correct": 54,
+    "false": 5,
+    "precision": 0.9152542372881356,
+    "ci": [
+     0.8285714285714286,
+     0.9833333333333333
+    ]
+   },
+   "S4": {
+    "correct": 136,
+    "false": 13,
+    "precision": 0.912751677852349,
+    "ci": [
+     0.8591549295774648,
+     0.959731543624161
+    ]
+   },
+   "Oracle": {
+    "correct": 188,
+    "false": 0,
+    "precision": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "Sim(p=0.1,q=0.0)": {
+    "correct": 163,
+    "false": 0,
+    "precision": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "Sim(p=0.0,q=0.1)": {
+    "correct": 145,
+    "false": 84,
+    "precision": 0.6331877729257642,
+    "ci": [
+     0.5622775800711743,
+     0.7027027027027027
+    ]
+   },
+   "Sim(p=0.05,q=0.05)": {
+    "correct": 159,
+    "false": 43,
+    "precision": 0.7871287128712872,
+    "ci": [
+     0.7050691244239631,
+     0.861244019138756
+    ]
+   }
+  },
+  "paired": {
+   "S1": {
+    "point": {
+     "precision": 0.444001677852349
+    },
+    "ci": {
+     "precision": [
+      0.23124999999999996,
+      0.6616541353383458
+     ]
+    },
+    "a": {
+     "precision": 0.912751677852349
+    },
+    "b": {
+     "precision": 0.46875
+    },
+    "users": 50
+   },
+   "S2-eager-storekeys": {
+    "point": {
+     "precision": 0.6014309231353678
+    },
+    "ci": {
+     "precision": [
+      0.5183333333333333,
+      0.6797419691144849
+     ]
+    },
+    "a": {
+     "precision": 0.912751677852349
+    },
+    "b": {
+     "precision": 0.3113207547169811
+    },
+    "users": 50
+   }
+  }
+ },
+ "cost": {
+  "turns": 968,
+  "systems": {
+   "S1": {
+    "passes": [
+     "S1"
+    ],
+    "calls_per_turn": 1.8584710743801653,
+    "seconds_per_turn": 12.71380061983471
+   },
+   "S1-rules": {
+    "passes": [
+     "S1-rules"
+    ],
+    "calls_per_turn": 1.8584710743801653,
+    "seconds_per_turn": 11.108081611570249
+   },
+   "S2-strict-stateless": {
+    "passes": [
+     "S2-strict-stateless"
+    ],
+    "calls_per_turn": 1.0,
+    "seconds_per_turn": 0.287
+   },
+   "S2-strict-storekeys": {
+    "passes": [
+     "S2-strict-storekeys"
+    ],
+    "calls_per_turn": 1.0,
+    "seconds_per_turn": 0.238
+   },
+   "S2-eager-stateless": {
+    "passes": [
+     "S2-eager-stateless"
+    ],
+    "calls_per_turn": 1.0,
+    "seconds_per_turn": 1.008
+   },
+   "S2-eager-storekeys": {
+    "passes": [
+     "S2-eager-storekeys"
+    ],
+    "calls_per_turn": 1.0,
+    "seconds_per_turn": 0.845
+   },
+   "S3": {
+    "passes": [
+     "fields (shared: S3, S4, S4-lookup)"
+    ],
+    "calls_per_turn": 1.0,
+    "seconds_per_turn": 3.802
+   },
+   "S4-lookup": {
+    "passes": [
+     "fields (shared: S3, S4, S4-lookup)"
+    ],
+    "calls_per_turn": 1.0,
+    "seconds_per_turn": 3.802
+   },
+   "S4": {
+    "passes": [
+     "fields (shared: S3, S4, S4-lookup)",
+     "S4 embed (nomic)",
+     "S4 choose"
+    ],
+    "calls_per_turn": 2.9452479338842976,
+    "seconds_per_turn": 4.5830072314049595
+   }
+  }
+ },
  "mem0_description": {
   "S1": {
    "updates": 296,

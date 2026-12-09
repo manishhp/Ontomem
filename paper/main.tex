@@ -40,19 +40,22 @@
 \maketitle
 
 \begin{abstract}
-An assistant with long-term memory must revise what it knows about a user as their tastes change. Keyed
-supersession, which retires a stored value when a new value arrives under the same key, is reliable once
-revisions share a key with what they replace; the open problem is deciding which statements share a key. Keys
-written freely by a language model rarely merge true revisions, and model-judged updates delete preferences that
-are still valid. Preferences make the problem harder still: ``I avoid seafood'' and ``I love sushi'' coexist by
-specificity, and ``I loved Paris'' and ``I want to go back to Paris'' differ in intent rather than in truth. We
-define a preference slot by five parts (holder, concept, aspect, intent and context), take concepts from a SKOS
-hierarchy, and validate stored facts with SHACL. The language model only chooses among ontology concepts and
-closed values; it never writes a key. In a pre-registered comparison that fixes the store, update rule, retrieval
-and memory format, we compare ontology-grounded keys with a keyless store, a Mem0-style updater, model-written
-keys and flat typed fields, on PrefRev, a new benchmark of preference revisions with gold keys, and on PersonaMem.
-\RESULT{headline comparison of false merges, missed merges and clean retrieval, with intervals.} All experiments
-run locally on a 6\,GB laptop GPU, and no model is trained.
+An assistant with long-term memory must decide which stored preference a new statement revises. A deterministic
+supersession rule retires outdated values reliably once a revision shares its predecessor's key, so the open
+problem is assigning keys. We define a preference slot by five parts (holder, concept, aspect, intent and
+context), take concepts from a small SKOS hierarchy, validate every write with SHACL and record provenance with
+PROV-O; a language model only fills typed fields and picks a concept from an ontology shortlist. In a
+pre-registered comparison that holds the store, update rule, retrieval and memory format fixed, on PrefRev, a new
+benchmark of preference revisions with gold keys (\NUsers{} test users, reworded sentences, qwen2.5:7b),
+ontology-grounded keys raised clean retrieval to \CleanSFour{}, against \CleanSTwo{} for model-written keys and
+\CleanSOne{} for a Mem0-style updater, and cut the missed-merge rate to \MissedSFour{}, against \MissedSTwo{} and
+\MissedSOne{}. Against model-written keys they also made far fewer false merges (\FalseRateSFour{} against
+\FalseRateSTwo{} per statement); against the Mem0-style updater the false-merge difference was not significant, so
+our primary hypothesis holds for one comparator only. The concept layer is what catches rephrasings:
+\RephMissedPctSFour{} missed, against \RephMissedPctSThree{} for flat typed fields. The advantage held on template
+wording, but not against model-written keys with a 3B model, whose concept choices were right only
+\ChooserPctLlama{} of the time, and it did not reach end-task accuracy on PersonaMem. We also reproduce the base
+study's LongMemEval finding. No model is trained.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -108,7 +111,10 @@ single-slot probes and phrase pools disjoint across splits.
 \item \textbf{A controlled, pre-registered comparison} of key-assignment strategies that share every other
 component, scored with judge-free metrics, together with a reproduction of the base study's LongMemEval result.
 \end{enumerate}
-\RESULT{one sentence stating the main finding, written after the test-set runs.}
+In a pre-registered study, ontology-grounded keys retrieved clean memory more often and missed far fewer revisions
+than both a Mem0-style updater and model-written keys, and made far fewer false merges than model-written keys.
+The concept layer accounts for the gain, which held across wordings but weakened with a 3B model and did not reach
+end-task accuracy on PersonaMem.
 
 %=====================================================================================================
 \section{Related Work}
@@ -569,13 +575,96 @@ counted, and those turns were stored without a key.
 
 \subsection{Error Analysis and Cost}
 
-\RESULT{sources of S4's errors (field extraction, concept choice, shortlist), the measured error rates placed on
-the Sim($p,q$) noise grid, and model calls per statement for each system.}
+Field extraction caused \SFourMissedField{} of S4's \SFourMissedTotal{} missed merges and \SFourFalseField{} of
+its \SFourFalseTotal{} false merges; concept choice caused the rest, and the shortlist none
+(Table~\ref{tab:errors}). Context was the least reliable field (error rate \FieldErrPctContext{}), then holder
+(\FieldErrPctHolder{}) and aspect (\FieldErrPctAspect{}); intent was almost always right (\FieldErrPctIntent{}). Of
+\ChooserWrong{} wrong concept choices, \ChooserAncestor{} were an ancestor of the gold concept,
+\ChooserDescendant{} a descendant, \ChooserOtherDomain{} in another domain and \ChooserOtherBranch{} in another
+branch of the same domain. S4 spent \CostSecSFour{} model-seconds per turn (\CostCallsSFour{} calls), about a third
+of the Mem0-style updater's \CostSecSOne{} but more than five times model-written keys' \CostSecSTwo{}; most of it
+is field extraction, which S3 shares (Table~\ref{tab:cost}).
+
+\begin{table}[t]
+\centering
+\caption{S4's merge errors by cause, and its wrong concept choices by relation to the gold concept
+(reworded test split, qwen2.5:7b).}
+\label{tab:errors}
+\footnotesize
+\input{\primary/s4_errors.tex}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Cost per user turn over the \CostTurns{} turns of the reworded test split: model calls and recorded
+model-seconds (calls $\times$ seconds per reply). S4 = field extraction + embedding + chooser; S3 and S4-lookup =
+field extraction; S1 = extraction + update.}
+\label{tab:cost}
+\footnotesize
+\input{\primary/cost.tex}
+\end{table}
+
+\subsection{Simulated Key Noise}
+
+The simulated keyer applies the shared supersession rule to gold keys with injected missed merges at rate $p$ or
+false merges at rate $q$. As in the base study's key-noise grid (its Table~16) \cite{deng2026stale}, the two error
+types do different harm. Missed merges raise stale exposure without losing values: at $p=0.1$, stale exposure rose
+to \SimPStale{} (gold keys: \StaleOracle{}; keyless store: \StaleSZero{}) while the lost-value rate stayed at \SimPLost{}.
+False merges lose current values: at $q=0.1$, \SimQLost{} of probes lost their current value, and stale exposure
+also rose to \SimQStale{}, because a revision that closes the wrong fact leaves its true predecessor active. The magnitudes differ
+from the base study's because the benchmarks differ in probe mix, revision rate and how the noise is injected,
+which the base study does not specify; the direction of each effect agrees.
 
 %=====================================================================================================
 \section{Discussion and Limitations}
 
-\RESULT{what the results mean, written after the test-set runs.}
+\paragraph{What the ontology buys.} Ontology-grounded keys turn slot identity from string matching into a choice
+among a small set of concepts, and nearly all of the gain comes from that step. Flat typed fields (S3) already
+avoid most false merges, but they file a rephrased statement under a new key and so miss almost every rephrasing;
+mapping both phrasings to one concept recovers three quarters of them. The same mechanism lowers missed merges on
+reversals and strength changes, where half of the later statements use a different phrase.
+
+\paragraph{Errors move from the key to the fields and the chooser.} S4's remaining merge errors split between
+field extraction (\SFourMissedField{} missed, \SFourFalseField{} false) and concept choice (\SFourMissedChooser{}
+missed, \SFourFalseChooser{} false); the shortlist itself almost never lacked the right concept (recall
+\ShortlistRecall{}). Most wrong concept choices were a broader concept (\ChooserAncestor{} of \ChooserWrong{}), the
+failure mode named in advance. A concept layer can add merges but never undo one, so on slots that should coexist
+it can only cost: on every keep-both probe type S4 scored \KBGapMin{} to \KBGapMax{} below S3, never above, and the
+non-inferiority test on narrower exceptions failed. Finer key parts carry a price of their own. Blanking holder,
+intent or context from the recorded keys raised false merges by about four per hundred statements, while blanking
+context or aspect lowered missed merges, because extraction errors in those fields split keys that should match.
+Key granularity is therefore a trade between false and missed merges, and its balance depends on extraction
+accuracy.
+
+\paragraph{Doing little is not doing well.} Against the Mem0-style updater, H1 failed on false merges alone. The
+updater made few false merges because it seldom changed memory: \SOneNoopUpdates{} of its \SOneUpdates{} update
+decisions returned the old memory unchanged, which left a third of probes without their current value and three
+quarters of revisions unmerged. In a post-hoc, exploratory measure, closure precision (correct merges over all
+merges a system made), S4's closures were right \ClosurePrecSFour{} \ClosurePrecCISFour{} of the time, against
+\ClosurePrecSOne{} \ClosurePrecCISOne{} for the Mem0-style updater and \ClosurePrecSTwo{} \ClosurePrecCISTwo{} for
+model-written keys: when the updater did merge, it was wrong about half the time. A system that rarely acts rarely
+errs in that direction, so false merges must be read beside missed merges and lost values, as the base study
+argues.
+
+\paragraph{Read-time rules.} With S4's keys, the specificity rule answered \StanceNarrowPctSFour{} of
+narrower-concept probes correctly, against \StanceNarrowPctSThree{} for exact matching and
+\StanceNarrowPctOracle{} with gold keys. Inheritance to an unstated sibling was unreliable (\StanceSiblingSFour{}
+on \StanceSiblingN{} probes), so we make no claim for it.
+
+\paragraph{The model still matters.} With llama3.2:3b, field extraction stayed close to qwen2.5:7b's, though it
+missed about one preference statement in ten, but the chooser picked the right concept for \ChooserPctLlama{} of
+statements against \ChooserPctPrimary{}, and S4's advantage over model-written keys was no longer significant. The
+Mem0-style updater failed outright with the smaller model: its extraction step, run with Mem0's published prompts,
+returned no facts for \SOneEmptyLlama{} of \SOneEmptyPrefN{} preference statements. An ontology narrows the
+decision a model must make; it does not remove the need for a model that can make it.
+
+\paragraph{Better memory is not yet better answers.} On PersonaMem's update questions, S4 matched every baseline
+within \PMDiffMaxAbs{}. Better-keyed memory changed what was retrieved but not multiple-choice accuracy on long
+user turns, where one memory line carries several preferences and the answering model can lean on its own
+knowledge. This agrees with MemConflict's finding that answer correctness and retrieved memory often diverge
+\cite{tao2026memconflict}, and it is why we, like the base study, measure the memory block directly.
+
+\paragraph{Limitations.}
 
 \textbf{Synthetic language.} PrefRev starts from templates. Disjoint phrase pools and rewording reduce the risk
 that a system learns them, but the language remains narrower than real conversation, and PersonaMem is also
@@ -587,16 +676,24 @@ gaps. \textbf{Tuning asymmetry.} Our extraction prompt received one documented r
 the baselines ran as published; the go/no-go result held on users not used for that revision, and the test split
 was generated afterwards and run once. \textbf{Retrieval ceiling.} With six facts per block, even gold keys reach
 only 0.815 clean retrieval on development; absolute numbers depend on this budget, but every system shares it.
-\textbf{Read-time rules} are evaluated only on generated stance probes. Finally, retiring a fact is not deleting
+\textbf{Clean mix.} The base study's clean mix omits keep-both probes, so it counts a false merge only when it
+removes a probed current value; we report keep-both clean alongside it. \textbf{Read-time rules} are evaluated only on generated stance probes. Finally, retiring a fact is not deleting
 it: a deployed system needs a separate deletion path for privacy requests, and better-keyed memory does not remove
 the risk that retrieved memories push an agent to over-align with its user \cite{xiang2026memsyco}.
 
 %=====================================================================================================
 \section{Conclusion}
 
-\RESULT{one sentence restating the problem; the H1 finding with its numbers; what the ablations say about the
-hierarchy and intent (H2); whether the gains held across wording, model and public data (H3); what is released
-(ontology, shapes, PrefRev generator, harness and recorded model calls).}
+Which stored preference a new statement revises is a question of slot identity, and a small ontology answers it
+better than keys a language model invents. In a pre-registered study, ontology-grounded keys retrieved clean memory
+for \CleanSFour{} of probes, against \CleanSTwo{} for model-written keys and \CleanSOne{} for a Mem0-style updater,
+and missed far fewer revisions than either. Against model-written keys they also made far fewer false merges;
+against the Mem0-style updater, which seldom changed memory at all, the false-merge difference was not
+significant. The gain comes from the concept layer, which recognises rephrasings that flat typed fields miss. Its
+costs are a chooser that sometimes prefers a broader concept, a small loss on preferences that should coexist, and
+a dependence on a capable model: the gain held across wordings but not with a 3B model, and it did not reach
+end-task accuracy on PersonaMem. We release the ontology, SHACL shapes, the PrefRev generator, the harness, the
+pre-registration and every recorded model call.
 
 \section*{Acknowledgment}
 
