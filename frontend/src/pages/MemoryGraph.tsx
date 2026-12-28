@@ -1,9 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import cytoscape, { type Core } from 'cytoscape'
-import { api, fmtDate, fmtDateTime } from '../api'
-import { ErrorBox, KeyView, Loading, PageHead, Pol, RuleTag, useApi } from '../ui'
+import { Link } from 'react-router-dom'
+import { fmtDate, fmtDateTime, plural } from '../api'
+import { revealWhenStacked, useApi, useDebounced } from '../hooks'
+import { Code, Empty, ErrorBox, KeyView, Loading, PageHead, Pol, RuleTag } from '../ui'
 
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+
+/** Width of a concept box: its text, measured in the font it is drawn with. */
+const ruler = document.createElement('canvas').getContext('2d')
+const textWidth = (px: number) => (n: any) => {
+  if (!ruler) return n.data('label').length * px * 0.55
+  ruler.font = `${px}px 'Atkinson Hyperlegible', sans-serif`
+  return Math.ceil(ruler.measureText(n.data('label')).width)
+}
 
 function style(): any[] {
   const pol = { likes: css('--likes'), dislikes: css('--dislikes'), avoids: css('--avoids'), neutral: css('--neutral') }
@@ -13,10 +23,10 @@ function style(): any[] {
       'border-width': 2, 'border-color': css('--rule-strong'), width: 22, height: 22 } },
     { selector: 'node[kind="user"]', style: { 'background-color': css('--ink'), 'border-color': css('--ink'), width: 34, height: 34, color: css('--ink'), 'font-weight': 700 } },
     { selector: 'node[kind="role"]', style: { 'background-color': css('--accent'), 'border-color': css('--accent'), width: 24, height: 24, shape: 'round-rectangle' } },
-    { selector: 'node[kind="concept"]', style: { shape: 'round-rectangle', width: 'label', height: 18, padding: 6, 'text-valign': 'center', 'text-margin-y': 0,
+    { selector: 'node[kind="concept"]', style: { shape: 'round-rectangle', width: textWidth(14), 'text-wrap': 'none', height: 18, padding: 6, 'text-valign': 'center', 'text-margin-y': 0,
       'background-color': css('--sunk'), 'border-width': 1, 'border-color': css('--rule-strong'), 'font-size': 14, 'text-background-opacity': 0 } },
     { selector: 'node[kind="concept"][?ancestor]', style: { color: css('--ink-3'), 'border-style': 'dashed' } },
-    { selector: 'node[kind="unmapped"]', style: { shape: 'round-rectangle', width: 'label', height: 18, padding: 6, 'text-valign': 'center', 'text-margin-y': 0,
+    { selector: 'node[kind="unmapped"]', style: { shape: 'round-rectangle', width: textWidth(12), 'text-wrap': 'none', height: 18, padding: 6, 'text-valign': 'center', 'text-margin-y': 0,
       'background-color': css('--dislikes-soft'), 'border-color': css('--dislikes'), 'border-style': 'dashed', 'font-size': 12, 'text-background-opacity': 0 } },
     ...Object.entries(pol).map(([k, c]) => ({ selector: `node[kind="preference"][polarity="${k}"]`, style: { 'background-color': c, 'border-color': c } })),
     { selector: 'node[kind="preference"][polarity="avoids"]', style: { shape: 'diamond', width: 26, height: 26 } },
@@ -33,59 +43,78 @@ function style(): any[] {
   ]
 }
 
+/** Two nodes can share polarity and concept ("likes sushi", "dislikes sushi" for its price): say what sets them apart. */
+const qualifier = (n: any) =>
+  [n.intent !== 'standing' && n.intent, n.context !== 'any' && n.context, n.aspect !== 'general' && n.aspect].filter(Boolean).join(', ')
+
 export default function MemoryGraph() {
   const mem = useApi<any>('/api/memory')
   const [t, setT] = useState(1000)
   const [history, setHistory] = useState(true)
   const [ancestors, setAncestors] = useState(false)
-  const [graph, setGraph] = useState<any>(null)
   const [selected, setSelected] = useState<string | null>(null)
-  const [detail, setDetail] = useState<any>(null)
-  const [error, setError] = useState<string | null>(null)
   const box = useRef<HTMLDivElement>(null)
+  const side = useRef<HTMLElement>(null)
   const cy = useRef<Core | null>(null)
 
   const range = useMemo(() => {
     const first = mem.data?.first_event ? new Date(mem.data.first_event).getTime() : null
     const last = mem.data?.last_event ? new Date(mem.data.last_event).getTime() : null
-    return first && last ? { first, last } : null
+    return first && last && last > first ? { first, last } : null
   }, [mem.data])
-  const asOf = range && t < 1000 ? new Date(range.first + (range.last - range.first) * t / 1000) : null
+  const at = (v: number) => (range && v < 1000 ? new Date(range.first + (range.last - range.first) * v / 1000) : null)
+  const asOf = at(t)
+  const fetchedAt = at(useDebounced(t, 120))
+  const { data: graph, error, loading, reload } = useApi<any>('/api/memory/graph', { as_of: fetchedAt ? toLocalIso(fetchedAt) : undefined, history, ancestors })
+  const detail = useApi<any>(selected ? `/api/memory/node/${encodeURIComponent(selected)}` : null)
+  const prefs: any[] = useMemo(() => (graph?.nodes ?? []).filter((n: any) => n.kind === 'preference'), [graph])
+
+  // The canvas has no CSS: create it once, and restyle it when the fonts arrive or the colour scheme changes.
+  useEffect(() => {
+    if (!box.current) return
+    const c = cytoscape({ container: box.current, style: style(), minZoom: 0.2, maxZoom: 3 })
+    cy.current = c
+    c.on('tap', e => {
+      if (e.target === c) setSelected(null)
+      else if (e.target.isNode() && e.target.data('kind') === 'preference') { setSelected(e.target.data('node_id')); revealWhenStacked(side.current) }
+    })
+    const restyle = () => { if (!c.destroyed()) c.style(style()) }
+    const dark = window.matchMedia('(prefers-color-scheme: dark)')
+    dark.addEventListener('change', restyle)
+    document.fonts.ready.then(restyle)
+    return () => { dark.removeEventListener('change', restyle); c.destroy(); cy.current = null }
+  }, [])
 
   useEffect(() => {
-    const id = setTimeout(() => {
-      api('/api/memory/graph', { params: { as_of: asOf ? toLocalIso(asOf) : undefined, history, ancestors } })
-        .then(g => setGraph({ ...g, full: ancestors })).catch(e => setError(e.message))
-    }, 120)
-    return () => clearTimeout(id)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [t, history, ancestors, mem.data])
-
-  useEffect(() => {
-    if (!box.current || !graph) return
-    const els = [...graph.nodes.map((n: any) => ({ data: n })), ...graph.edges.map((e: any) => ({ data: e }))]
-    if (!cy.current) {
-      cy.current = cytoscape({ container: box.current, style: style(), wheelSensitivity: 0.25, minZoom: 0.2, maxZoom: 3 })
-      cy.current.on('tap', 'node[kind="preference"]', e => setSelected(e.target.data('node_id')))
-    }
     const c = cy.current
+    if (!c || !graph) return
     c.elements().remove()
-    c.add(els)
+    c.add([
+      ...graph.nodes.map((n: any) => ({ data: n.kind === 'preference' && qualifier(n) ? { ...n, label: `${n.label} (${qualifier(n)})` } : n })),
+      ...graph.edges.map((e: any) => ({ data: e })),
+    ])
     const ring: Record<string, number> = { user: 4, role: 3, preference: 2, concept: 1, unmapped: 1 }
-    const layout = graph.full
+    const layout = graph.nodes.some((n: any) => n.ancestor)
       ? { name: 'cose', animate: false, nodeRepulsion: () => 14000, idealEdgeLength: () => 85, padding: 24, nodeDimensionsIncludeLabels: true, randomize: false }
       // you at the centre, preference nodes on the inner ring, the concepts they are about on the outer ring
-      : { name: 'concentric', animate: false, padding: 30, minNodeSpacing: 22, spacingFactor: 0.9, levelWidth: () => 1, startAngle: -Math.PI / 2,
+      : { name: 'concentric', animate: false, padding: 30, minNodeSpacing: graph.nodes.length < 14 ? 60 : 22, spacingFactor: 0.9, levelWidth: () => 1, startAngle: -Math.PI / 2,
           concentric: (n: any) => ring[n.data('kind')] ?? 1, nodeDimensionsIncludeLabels: false }
     c.layout(layout as any).run()
+    if (c.zoom() > 1.3) { c.zoom(1.3); c.center() }  // a graph of one or two nodes is not blown up to fill the space
   }, [graph])
 
-  useEffect(() => () => { cy.current?.destroy(); cy.current = null }, [])
+  useEffect(() => {  // the highlight in the graph follows the side panel
+    const c = cy.current
+    if (!c) return
+    c.nodes().unselect()
+    if (selected) c.nodes().filter(n => n.data('node_id') === selected).select()
+  }, [selected, graph])
 
-  useEffect(() => {
-    if (!selected) { setDetail(null); return }
-    api(`/api/memory/node/${selected}`).then(setDetail).catch(e => setError(e.message))
-  }, [selected])
+  const zoom = (by: number) => {
+    const c = cy.current
+    c?.zoom({ level: c.zoom() * by, renderedPosition: { x: c.width() / 2, y: c.height() / 2 } })
+  }
+  const label = asOf ? `As of ${fmtDateTime(asOf.toISOString())}` : 'Now'
 
   return (
     <>
@@ -93,13 +122,13 @@ export default function MemoryGraph() {
         Each dot is a reified preference node, linked to you (or the person it is about) and to its SKOS concept. Drag the
         slider to see what the memory believed at any earlier moment.
       </PageHead>
-      <ErrorBox error={error ?? mem.error} />
-      <div className="grid-chat" style={{ gridTemplateColumns: 'minmax(0, 8fr) minmax(300px, 4fr)' }}>
-        <section className="panel flush">
+      <ErrorBox error={error ?? mem.error} onRetry={() => { reload(); mem.reload() }} />
+      <div className="grid-chat main-aside">
+        <section className="panel flush" aria-label="Graph">
           <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--rule)' }} className="stack">
             <div className="time-ctl">
-              <label htmlFor="asof" className="small"><b>{asOf ? `As of ${fmtDateTime(asOf.toISOString())}` : 'Now'}</b></label>
-              <input id="asof" type="range" min={0} max={1000} value={t} onChange={e => setT(+e.target.value)} disabled={!range} />
+              <label htmlFor="asof" className="small"><b>{label}</b></label>
+              <input id="asof" type="range" min={0} max={1000} value={t} aria-valuetext={label} onChange={e => setT(+e.target.value)} disabled={!range} />
               <label className="row small"><input type="checkbox" checked={history} onChange={e => setHistory(e.target.checked)} /> show retired values</label>
               <label className="row small"><input type="checkbox" checked={ancestors} onChange={e => setAncestors(e.target.checked)} /> full SKOS hierarchy</label>
             </div>
@@ -113,18 +142,48 @@ export default function MemoryGraph() {
             </div>
           </div>
           <div className="graph-wrap">
-            {mem.loading && !graph && <Loading what="Loading memory" />}
-            <div ref={box} className="cy" role="img" aria-label="Memory graph. Use the side panel or the slot timeline for a text view." />
+            <div ref={box} className="cy" role="img" aria-label="Memory graph. The list beside it holds the same preferences as text." />
+            {loading && !graph && <Loading what="Loading memory" />}
+            <div className="graph-tools" role="group" aria-label="Graph view">
+              <button className="btn small" onClick={() => zoom(1.25)} aria-label="Zoom in">+</button>
+              <button className="btn small" onClick={() => zoom(0.8)} aria-label="Zoom out">−</button>
+              <button className="btn small" onClick={() => cy.current?.fit(undefined, 30)}>Fit</button>
+            </div>
           </div>
         </section>
-        <aside className="panel stack" aria-label="Selected preference">
-          {!detail && <div className="empty"><h3>Pick a preference</h3><p className="small">Click a coloured node to see its slot key, provenance, history and RDF.</p>
-            {mem.data && <div className="stat-line" style={{ justifyContent: 'center' }}>
-              <div><b>{mem.data.stats.active}</b><span>active</span></div>
-              <div><b>{mem.data.stats.retired}</b><span>retired</span></div>
-              <div><b>{mem.data.stats.needs_confirmation}</b><span>to confirm</span></div>
-            </div>}</div>}
-          {detail && <NodeDetail d={detail} onPick={setSelected} />}
+        <aside className="panel stack" aria-label="Selected preference" ref={side}>
+          {!selected && (
+            <>
+              <Empty title={mem.data && !mem.data.first_event ? 'Nothing remembered yet' : 'Pick a preference'}>
+                {mem.data && !mem.data.first_event
+                  ? <p>Tell the assistant what you like or avoid in <Link to="/chat">Chat</Link>, and it appears here.</p>
+                  : <p>Choose a coloured node, or an entry below, to see its slot key, provenance, history and RDF.</p>}
+                {mem.data && <div className="stat-line" style={{ justifyContent: 'center' }}>
+                  <div><b>{mem.data.stats.active}</b><span>active</span></div>
+                  <div><b>{mem.data.stats.retired}</b><span>retired</span></div>
+                  <div><b>{mem.data.stats.needs_confirmation}</b><span>to confirm</span></div>
+                </div>}
+              </Empty>
+              {prefs.length > 0 && (
+                <ul className="pref-list" aria-label="Preferences in the graph">
+                  {prefs.map(n => (
+                    <li key={n.id}><button onClick={() => setSelected(n.node_id)}>
+                      <span className={n.status === 'retired' ? 'retired' : ''}>{n.who !== 'self' && <b>{n.who}: </b>}{n.label}</span>
+                      {(qualifier(n) || n.status === 'retired') && <span className="tiny muted">{[qualifier(n), n.status === 'retired' && 'retired'].filter(Boolean).join(' · ')}</span>}
+                    </button></li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+          {selected && (
+            <>
+              <div><button className="btn small" onClick={() => setSelected(null)}>‹ All preferences</button></div>
+              <ErrorBox error={detail.error} onRetry={detail.reload} />
+              {detail.loading && !detail.data && <Loading />}
+              {detail.data && <NodeDetail d={detail.data} onPick={setSelected} />}
+            </>
+          )}
         </aside>
       </div>
     </>
@@ -143,7 +202,7 @@ function NodeDetail({ d, onPick }: { d: any; onPick: (id: string) => void }) {
         <dt>When</dt><dd>{fmtDate(n.stated_at)}{n.valid_to && ` - retired ${fmtDate(n.valid_to)}`}</dd>
         <dt>Concept</dt><dd>{n.path.join(' › ') || n.key.what}</dd>
         <dt>Strength</dt><dd>{n.strength} (confidence now {n.confidence})</dd>
-        <dt>Evidence</dt><dd>{n.evidence.length} statement(s)</dd>
+        <dt>Evidence</dt><dd>{plural(n.evidence.length, 'statement')}</dd>
         <dt>Created by</dt><dd><RuleTag r={n.created_by_rule} /> {n.rule_name}</dd>
         <dt>Reason</dt><dd>{n.reason}</dd>
       </dl>
@@ -152,7 +211,7 @@ function NodeDetail({ d, onPick }: { d: any; onPick: (id: string) => void }) {
           <h3>This slot over time</h3>
           <ol className="small" style={{ paddingLeft: 18 }}>
             {d.chain.map((c: any) => (
-              <li key={c.id}><button className="btn quiet small" onClick={() => onPick(c.id)}>
+              <li key={c.id}><button className="btn quiet small link" aria-current={c.id === n.id} onClick={() => onPick(c.id)}>
                 <span className={c.status === 'retired' ? 'retired' : ''}>{c.polarity}</span></button> {fmtDate(c.valid_from)} - “{c.source_text}”</li>
             ))}
           </ol>
@@ -166,7 +225,7 @@ function NodeDetail({ d, onPick }: { d: any; onPick: (id: string) => void }) {
       )}
       <details>
         <summary className="small">RDF (Turtle) for this node</summary>
-        <pre className="code">{d.turtle}</pre>
+        <Code label="RDF in Turtle">{d.turtle}</Code>
       </details>
     </>
   )

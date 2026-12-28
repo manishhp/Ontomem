@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Answer, Recommendation } from '../api'
-import { fmtDate } from '../api'
+import { fmtDate, plural } from '../api'
+import { Code } from '../ui'
 
 export function ProofTree({ proof }: { proof: any }) {
   if (!proof) return null
@@ -38,12 +39,12 @@ function Rec({ r }: { r: Recommendation }) {
   const [open, setOpen] = useState(false)
   return (
     <li style={{ padding: '10px 0', borderBottom: '1px solid var(--rule)' }}>
-      <div className="spread">
+      <div className="spread" style={{ flexWrap: 'nowrap' }}>
         <div>
           <b>{r.item.name}</b>
           <div className="small muted">{r.item.description}</div>
         </div>
-        <button className="btn quiet small" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide why' : 'Why?'}</button>
+        <button className="btn quiet small" aria-expanded={open} aria-label={`${open ? 'Hide why' : 'Why?'} ${r.item.name}`} onClick={() => setOpen(!open)}>{open ? 'Hide why' : 'Why?'}</button>
       </div>
       {r.reasons.length > 0 && <div className="small" style={{ marginTop: 4 }}>{r.reasons.join(' · ')}</div>}
       {open && (
@@ -63,7 +64,7 @@ export default function AnswerView({ a }: { a: Answer }) {
         <h3>Memory block sent to the model</h3>
         <p className="small muted">{a.memory_block.items.length} of {a.memory_block.candidates} relevant preferences fit the
           {' '}{a.memory_block.budget_tokens}-token budget ({a.memory_block.used_tokens} used). Superseded values never appear here.</p>
-        <pre className="code">{a.memory_block.block || '(nothing relevant in memory yet)'}</pre>
+        <Code label="Memory block">{a.memory_block.block || '(nothing relevant in memory yet)'}</Code>
       </div>
       <div>
         <h3>Suggestions</h3>
@@ -72,7 +73,7 @@ export default function AnswerView({ a }: { a: Answer }) {
       </div>
       {a.excluded_count > 0 && (
         <details>
-          <summary className="small">{a.excluded_count} option(s) left out because of things you avoid</summary>
+          <summary className="small">{plural(a.excluded_count, 'option')} left out because of things you avoid</summary>
           <ul className="small">{a.excluded.map(x => <li key={x.item.id}>{x.item.name} - {x.reasons.join(', ')}</li>)}</ul>
         </details>
       )}

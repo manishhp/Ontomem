@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api } from '../api'
-import { useAuth } from '../App'
+import { useAuth } from '../auth'
 import { ErrorBox } from '../ui'
 
 const STORY = [
@@ -11,7 +11,7 @@ const STORY = [
 ]
 
 export default function Login() {
-  const { signIn } = useAuth()
+  const { signIn, notice } = useAuth()
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -19,6 +19,7 @@ export default function Login() {
   const [busy, setBusy] = useState(false)
   const [demos, setDemos] = useState<{ username: string; display_name: string; password: string }[]>([])
 
+  useEffect(() => { document.title = 'Sign in · OntoMem' }, [])
   useEffect(() => { api('/api/auth/demo-accounts').then(setDemos).catch(() => {}) }, [])
 
   async function submit(e: FormEvent, creds?: { username: string; password: string }) {
@@ -26,7 +27,7 @@ export default function Login() {
     setBusy(true)
     setError(null)
     try {
-      const body = creds ?? { username, password }
+      const body = creds ?? { username: username.trim(), password }
       const r = await api<{ token: string; account: any }>(`/api/auth/${creds ? 'login' : mode}`, { method: 'POST', body })
       signIn(r.token, r.account)
     } catch (err: any) {
@@ -37,7 +38,7 @@ export default function Login() {
   }
 
   return (
-    <div className="login">
+    <main className="login">
       <section className="intro" aria-label="What OntoMem does">
         <h1>An assistant’s memory that knows what changed.</h1>
         <p>OntoMem keeps your preferences in a knowledge graph. When you change your mind, an ontology - not a guessing
@@ -51,20 +52,26 @@ export default function Login() {
           ))}
         </div>
       </section>
-      <section className="form">
+      <section className="form" aria-label="Sign in or create an account">
+        {notice && !error && <div className="sunk small" role="status">{notice}</div>}
         <h2>{mode === 'login' ? 'Sign in' : 'Create an account'}</h2>
         <form onSubmit={submit} className="stack">
           <label className="field">Username
-            <input className="input" autoComplete="username" value={username} onChange={e => setUsername(e.target.value)} required minLength={3} />
+            <input className="input" autoComplete="username" value={username} onChange={e => setUsername(e.target.value)} required minLength={3} maxLength={32}
+              autoCapitalize="none" spellCheck={false} aria-describedby={mode === 'register' ? 'username-hint' : undefined}
+              pattern={mode === 'register' ? '\\s*[A-Za-z0-9_.\\-]+\\s*' : undefined} title={mode === 'register' ? 'Letters, digits, _ . -' : undefined} />
+            {mode === 'register' && <span id="username-hint" className="tiny muted">3 to 32 letters, digits, or _ . -</span>}
           </label>
           <label className="field">Password
             <input className="input" type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-              value={password} onChange={e => setPassword(e.target.value)} required minLength={6} />
+              value={password} onChange={e => setPassword(e.target.value)} required minLength={6} maxLength={128}
+              aria-describedby={mode === 'register' ? 'password-hint' : undefined} />
+            {mode === 'register' && <span id="password-hint" className="tiny muted">At least 6 characters</span>}
           </label>
           <ErrorBox error={error} />
-          <button className="btn primary" disabled={busy}>{mode === 'login' ? 'Sign in' : 'Create account'}</button>
+          <button className="btn primary" disabled={busy}>{busy ? 'One moment…' : mode === 'login' ? 'Sign in' : 'Create account'}</button>
         </form>
-        <button className="btn quiet" onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>
+        <button className="btn quiet" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(null) }}>
           {mode === 'login' ? 'New here? Create an account' : 'Already have an account? Sign in'}
         </button>
         {demos.length > 0 && (
@@ -82,6 +89,6 @@ export default function Login() {
           </div>
         )}
       </section>
-    </div>
+    </main>
   )
 }

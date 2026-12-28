@@ -1,7 +1,8 @@
-import { Suspense, createContext, lazy, useContext, useEffect, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { api, getToken, setToken } from './api'
-import { Icon, Loading } from './ui'
+import { TOKEN_KEY, api, getToken, setToken, type ApiError } from './api'
+import { Ctx, type Account, type AuthCtx, type ChatLog } from './auth'
+import { Empty, ErrorBoundary, Icon, Loading } from './ui'
 import Login from './pages/Login'
 import Chat from './pages/Chat'
 // Pages other than chat load on first visit: the graph (Cytoscape) and charts (Recharts) are most of the bundle.
@@ -12,11 +13,6 @@ const Scenarios = lazy(() => import('./pages/Scenarios'))
 const Ontology = lazy(() => import('./pages/Ontology'))
 const Evaluation = lazy(() => import('./pages/Evaluation'))
 const DataPage = lazy(() => import('./pages/DataPage'))
-
-export interface Account { id: string; username: string; display_name: string; is_demo: number; is_admin?: boolean }
-interface AuthCtx { account: Account | null; signIn: (token: string, a: Account) => void; signOut: () => void }
-const Ctx = createContext<AuthCtx>({ account: null, signIn: () => {}, signOut: () => {} })
-export const useAuth = () => useContext(Ctx)
 
 const NAV = [
   { group: 'Use it' },
@@ -34,63 +30,132 @@ const NAV = [
 
 export default function App() {
   const [account, setAccount] = useState<Account | null>(null)
-  const [ready, setReady] = useState(false)
-  const [open, setOpen] = useState(false)
-  const loc = useLocation()
+  const [status, setStatus] = useState<'checking' | 'offline' | 'ready'>(() => (getToken() ? 'checking' : 'ready'))
+  const [notice, setNotice] = useState<string | null>(null)
+  const [chat, setChat] = useState<ChatLog>({ session: 0, msgs: [], selectedId: null })
+
+  const resetChat = useCallback(() => setChat(c => ({ session: c.session + 1, msgs: [], selectedId: null })), [])
+  const updateChat = useCallback<AuthCtx['updateChat']>((session, change) =>
+    setChat(c => (c.session === session ? { ...c, ...change(c) } : c)), [])
+
+  const loadAccount = useCallback(() => {
+    const tok = getToken()
+    api<Account>('/api/auth/me').then(
+      a => { if (getToken() === tok) { setAccount(a); setStatus('ready') } },
+      // Only a rejected token ends the session (api() has cleared it). A server that is down must not sign anyone out.
+      (e: ApiError) => setStatus(e.status === 401 ? 'ready' : 'offline'),
+    )
+  }, [])
 
   useEffect(() => {
-    const onLogout = () => setAccount(null)
+    const onLogout = () => { setAccount(null); resetChat(); setNotice('Your session has ended. Please sign in again.') }
+    // Another tab signed in or out: follow it, so this tab never writes to a different account than the one it shows.
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== TOKEN_KEY && e.key !== null) return
+      resetChat()
+      setAccount(null)
+      if (getToken()) { setStatus('checking'); loadAccount() } else setStatus('ready')
+    }
     window.addEventListener('ontomem:logout', onLogout)
-    if (getToken()) api<Account>('/api/auth/me').then(setAccount).catch(() => setToken(null)).finally(() => setReady(true))
-    else setReady(true)
-    return () => window.removeEventListener('ontomem:logout', onLogout)
-  }, [])
-  useEffect(() => setOpen(false), [loc.pathname])
+    window.addEventListener('storage', onStorage)
+    if (getToken()) loadAccount()
+    return () => {
+      window.removeEventListener('ontomem:logout', onLogout)
+      window.removeEventListener('storage', onStorage)
+    }
+  }, [loadAccount, resetChat])
 
   const ctx: AuthCtx = {
-    account,
-    signIn: (t, a) => { setToken(t); setAccount(a) },
-    signOut: () => { setToken(null); setAccount(null) },
+    account, notice, chat, updateChat, resetChat,
+    signIn: (t, a) => { setToken(t); resetChat(); setNotice(null); setAccount(a) },
+    signOut: () => { setToken(null); resetChat(); setNotice(null); setAccount(null); setStatus('ready') },
   }
-  if (!ready) return null
-  if (!account) return <Ctx.Provider value={ctx}><Login /></Ctx.Provider>
 
-  return (
-    <Ctx.Provider value={ctx}>
-      <div className="shell">
-        <aside className={`side ${open ? 'open' : ''}`} aria-label="Main navigation">
-          <NavLink to="/chat" className="brand">
-            <img src="/favicon.svg" width="30" height="30" alt="" />
-            <span>OntoMem<small>preference memory</small></span>
-          </NavLink>
-          <nav className="nav">
-            {NAV.map((n, i) => 'group' in n
-              ? <div key={i} className="group">{n.group}</div>
-              : <NavLink key={n.to} to={n.to}><Icon name={n.icon} />{n.label}</NavLink>)}
-          </nav>
-          <div className="who">
-            <strong>{account.display_name}</strong>
-            @{account.username}{account.is_demo ? ' · demo' : ''}
-            <div><button onClick={ctx.signOut}>Sign out</button></div>
+  if (status === 'checking') return <main className="center"><Loading what="Opening your memory" /></main>
+  if (status === 'offline') {
+    return (
+      <main className="center">
+        <Empty title="Can’t reach the server">
+          <p>You are still signed in. Check that the OntoMem server is running, then try again.</p>
+          <div className="row" style={{ justifyContent: 'center' }}>
+            <button className="btn primary" onClick={() => { setStatus('checking'); loadAccount() }}>Try again</button>
+            <button className="btn" onClick={ctx.signOut}>Sign out</button>
           </div>
-        </aside>
-        <main className="main">
-          <button className="btn menu-btn" onClick={() => setOpen(true)} aria-label="Open navigation"><Icon name="menu" /> Menu</button>
+        </Empty>
+      </main>
+    )
+  }
+  return <Ctx.Provider value={ctx}>{account ? <Shell account={account} signOut={ctx.signOut} /> : <Login />}</Ctx.Provider>
+}
+
+function Shell({ account, signOut }: { account: Account; signOut: () => void }) {
+  const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+  const side = useRef<HTMLElement>(null)
+  const main = useRef<HTMLElement>(null)
+  const menuBtn = useRef<HTMLButtonElement>(null)
+  const shownPath = useRef(pathname)
+
+  // A new page starts at its top, with focus on its content (so screen readers and Tab continue from there).
+  useEffect(() => {
+    if (shownPath.current === pathname) return
+    shownPath.current = pathname
+    window.scrollTo(0, 0)
+    main.current?.focus({ preventScroll: true })
+  }, [pathname])
+
+  // The slide-in menu (narrow screens only)
+  useEffect(() => {
+    if (!open) return
+    side.current?.querySelector<HTMLElement>('a')?.focus()
+    const wide = window.matchMedia('(min-width: 901px)')
+    const close = () => setOpen(false)
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); menuBtn.current?.focus() } }
+    wide.addEventListener('change', close)
+    window.addEventListener('keydown', onKey)
+    return () => { wide.removeEventListener('change', close); window.removeEventListener('keydown', onKey) }
+  }, [open])
+
+  const closeMenu = () => setOpen(false)
+  return (
+    <div className="shell">
+      <a className="skip" href="#main" onClick={e => { e.preventDefault(); main.current?.focus() }}>Skip to content</a>
+      <aside id="side" ref={side} className={`side ${open ? 'open' : ''}`} aria-label="Main navigation">
+        <NavLink to="/chat" className="brand" onClick={closeMenu}>
+          <img src="/favicon.svg" width="30" height="30" alt="" />
+          <span>OntoMem<small>preference memory</small></span>
+        </NavLink>
+        <nav className="nav" aria-label="Pages">
+          {NAV.map((n, i) => 'group' in n
+            ? <div key={i} className="group">{n.group}</div>
+            : <NavLink key={n.to} to={n.to} onClick={closeMenu}><Icon name={n.icon} />{n.label}</NavLink>)}
+        </nav>
+        <div className="who">
+          <strong>{account.display_name}</strong>
+          @{account.username}{account.is_demo ? ' · demo' : ''}
+          <div><button onClick={signOut}>Sign out</button></div>
+        </div>
+      </aside>
+      {open && <div className="backdrop" onClick={closeMenu} aria-hidden="true" />}
+      <main className="main" id="main" ref={main} tabIndex={-1} inert={open}>
+        <button ref={menuBtn} className="btn menu-btn" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="side"
+          aria-label="Open navigation"><Icon name="menu" /> Menu</button>
+        <ErrorBoundary key={pathname}>
           <Suspense fallback={<Loading />}>
-          <Routes>
-            <Route path="/chat" element={<Chat />} />
-            <Route path="/memory" element={<MemoryGraph />} />
-            <Route path="/timeline" element={<Timeline />} />
-            <Route path="/scenarios" element={<Scenarios />} />
-            <Route path="/compare" element={<Compare />} />
-            <Route path="/ontology" element={<Ontology />} />
-            <Route path="/evaluation" element={<Evaluation />} />
-            <Route path="/data" element={<DataPage />} />
-            <Route path="*" element={<Navigate to="/chat" replace />} />
-          </Routes>
+            <Routes>
+              <Route path="/chat" element={<Chat />} />
+              <Route path="/memory" element={<MemoryGraph />} />
+              <Route path="/timeline" element={<Timeline />} />
+              <Route path="/scenarios" element={<Scenarios />} />
+              <Route path="/compare" element={<Compare />} />
+              <Route path="/ontology" element={<Ontology />} />
+              <Route path="/evaluation" element={<Evaluation />} />
+              <Route path="/data" element={<DataPage />} />
+              <Route path="*" element={<Navigate to="/chat" replace />} />
+            </Routes>
           </Suspense>
-        </main>
-      </div>
-    </Ctx.Provider>
+        </ErrorBoundary>
+      </main>
+    </div>
   )
 }

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { Candidate, Trace } from '../api'
-import { KeyView, Pol, RuleTag } from '../ui'
+import { Empty, KeyView, Pol, RuleTag } from '../ui'
 
 const METHOD: Record<string, string> = {
   exact: 'exact label match',
@@ -74,24 +74,23 @@ function CandidateRail({ c, timings }: { c: Candidate; timings: Record<string, n
   )
 }
 
+/** Give it a `key` per message, so the selected candidate resets when another message is shown. */
 export default function PipelineRail({ trace }: { trace: Trace | null }) {
   const [i, setI] = useState(0)
-  useEffect(() => setI(0), [trace?.turn_id])
   if (!trace) {
     return (
-      <div className="empty">
-        <h3>Every message goes down the line</h3>
-        <p className="small">Say something you like or avoid. Each stop - extraction, concept mapping, SHACL, the slot key,
-          the conflict rules - will show exactly what it decided.</p>
-      </div>
+      <Empty title="Every message goes down the line">
+        Say something you like or avoid. Each stop - extraction, concept mapping, SHACL, the slot key,
+        the conflict rules - will show exactly what it decided.
+      </Empty>
     )
   }
   if (!trace.candidates.length) {
-    return <div className="empty"><h3>No preference in “{trace.text}”</h3><p className="small">Requests and small talk pass straight through to the read path.</p></div>
+    return <Empty title={`No preference in “${trace.text}”`}>Requests and small talk pass straight through to the read path.</Empty>
   }
-  const c = trace.candidates[Math.min(i, trace.candidates.length - 1)]
+  const c = trace.candidates[i]
   return (
-    <div key={trace.turn_id}>
+    <div>
       {trace.candidates.length > 1 && (
         <div className="cand-tabs" role="group" aria-label="Preferences found in this message">
           {trace.candidates.map((x, j) => (
@@ -99,7 +98,7 @@ export default function PipelineRail({ trace }: { trace: Trace | null }) {
           ))}
         </div>
       )}
-      <CandidateRail key={`${trace.turn_id}-${i}`} c={c} timings={trace.timings_ms} />
+      <CandidateRail key={i} c={c} timings={trace.timings_ms} />
     </div>
   )
 }
