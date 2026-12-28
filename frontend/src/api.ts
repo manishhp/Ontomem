@@ -72,7 +72,7 @@ export interface Answer {
   latency_ms: number
 }
 
-const TOKEN_KEY = 'ontomem.token'
+export const TOKEN_KEY = 'ontomem.token'
 
 export function getToken(): string | null {
   try { return localStorage.getItem(TOKEN_KEY) } catch { return null }
@@ -84,28 +84,47 @@ export function setToken(t: string | null) {
   } catch { /* storage unavailable */ }
 }
 
+/** `status` is 0 when the server could not be reached at all. */
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) { super(message); this.status = status }
 }
 
-export async function api<T = any>(path: string, opts: { method?: string; body?: any; params?: Record<string, any> } = {}): Promise<T> {
+/** Turn an error body into a sentence. FastAPI sends a string, or a list of field errors for a 422. */
+function errorMessage(status: number, body: any): string {
+  const d = body?.detail
+  if (typeof d === 'string') return d
+  if (Array.isArray(d) && d.length) {
+    return d.map((x: any) => {
+      const field = (x.loc ?? []).filter((l: any) => typeof l === 'string' && l !== 'body' && l !== 'query').pop()
+      return field ? `${String(field).replace(/_/g, ' ')}: ${x.msg}` : x.msg
+    }).join('. ')
+  }
+  return status >= 500 ? `The server had a problem (error ${status}). Please try again.` : `The request failed (error ${status}).`
+}
+
+interface ApiOptions { method?: string; body?: any; params?: Record<string, any>; signal?: AbortSignal }
+
+export async function api<T = any>(path: string, opts: ApiOptions = {}): Promise<T> {
   const url = new URL(path, window.location.origin)
   for (const [k, v] of Object.entries(opts.params ?? {})) if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, String(v))
   const headers: Record<string, string> = {}
   const tok = getToken()
   if (tok) headers.Authorization = `Bearer ${tok}`
   if (opts.body !== undefined) headers['Content-Type'] = 'application/json'
-  const res = await fetch(url, { method: opts.method ?? 'GET', headers, body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined })
-  if (res.status === 401 && tok) {
+  let res: Response
+  try {
+    res = await fetch(url, { method: opts.method ?? 'GET', headers, signal: opts.signal, body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined })
+  } catch (e) {
+    if (opts.signal?.aborted) throw e
+    throw new ApiError(0, 'Can’t reach the server. Check that it is running, then try again.')
+  }
+  // The session ended, unless this is a wrong password or an answer to a token that has since been replaced.
+  if (res.status === 401 && path !== '/api/auth/login' && getToken() === tok) {
     setToken(null)
     window.dispatchEvent(new Event('ontomem:logout'))
   }
-  if (!res.ok) {
-    let msg = res.statusText
-    try { const j = await res.json(); msg = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail ?? j) } catch { /* not json */ }
-    throw new ApiError(res.status, msg)
-  }
+  if (!res.ok) throw new ApiError(res.status, errorMessage(res.status, await res.json().catch(() => null)))
   const ct = res.headers.get('content-type') ?? ''
   return (ct.includes('json') ? res.json() : res.text()) as Promise<T>
 }
@@ -115,3 +134,5 @@ export const fmtDate = (s: string | null | undefined) =>
 export const fmtDateTime = (s: string | null | undefined) =>
   s ? new Date(s).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''
 export const pct = (x: number | null | undefined, d = 1) => (x === null || x === undefined ? '–' : `${(100 * x).toFixed(d)}%`)
+/** plural(1, 'option') → "1 option"; plural(3, 'option') → "3 options" */
+export const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`

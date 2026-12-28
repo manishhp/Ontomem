@@ -29,6 +29,16 @@ from typing import Any
 from .base import Extractor
 
 # ---------------------------------------------------------------- normalising
+# People often type contractions without the apostrophe ("i dont like", "im allergic"). Restore it first, so the
+# table below sees one spelling. Forms that are also ordinary words (its, were, well, ill) are left alone, and
+# "id" is only "I'd" in front of a verb.
+_APOSTROPHES = [
+    (re.compile(r"\b(do|does|did|ca|could|wo|would|is|are|was|were|have|has|had|should|ai)n(?: ?' ?| )?t\b"), r"\1n't"),
+    (re.compile(r"\b(?:dnt|donot|do'nt)\b"), "don't"),
+    (re.compile(r"\bim\b"), "i'm"), (re.compile(r"\b(i|we|they)ve\b"), r"\1've"),
+    (re.compile(r"\b(they|you)re\b"), r"\1're"), (re.compile(r"\b(she|he|that)s\b"), r"\1's"),
+    (re.compile(r"\bid(?= (?:never|love|like|hate|rather|prefer|avoid|not|really)\b)"), "i'd"),
+]
 _CONTRACTIONS = [
     (r"\bi'm\b", "i am"), (r"\bi've\b", "i have"), (r"\bi'd\b", "i would"), (r"\bi'll\b", "i will"),
     (r"\bwe're\b", "we are"), (r"\bwe've\b", "we have"), (r"\bwe'd\b", "we would"),
@@ -39,7 +49,7 @@ _CONTRACTIONS = [
     (r"\bcan't\b", "cannot"), (r"\bcouldn't\b", "could not"), (r"\bwon't\b", "will not"),
     (r"\bwouldn't\b", "would not"), (r"\bisn't\b", "is not"), (r"\baren't\b", "are not"),
     (r"\bwasn't\b", "was not"), (r"\bweren't\b", "were not"), (r"\bhaven't\b", "have not"),
-    (r"\bhasn't\b", "has not"), (r"\bshouldn't\b", "should not"), (r"\bain't\b", "is not"),
+    (r"\bhasn't\b", "has not"), (r"\bhadn't\b", "had not"), (r"\bshouldn't\b", "should not"), (r"\bain't\b", "is not"),
     (r"\bgonna\b", "going to"), (r"\bwanna\b", "want to"), (r"\bkinda\b", "kind of"),
     (r"\bsorta\b", "sort of"), (r"\bfav(?:e|ourite|orite)?\b", "favourite"),
 ]
@@ -48,7 +58,9 @@ _CONTRACTIONS_RE = [(re.compile(p), r) for p, r in _CONTRACTIONS]
 
 def normalise(text: str) -> str:
     t = re.sub(r"<[^<>]{0,200}>", " ", text)  # markup pasted into a message is not content
-    t = t.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    t = re.sub("[’‘´`ʼ′]", "'", t.lower()).replace("“", '"').replace("”", '"')
+    for rx, rep in _APOSTROPHES:
+        t = rx.sub(rep, t)
     for rx, rep in _CONTRACTIONS_RE:
         t = rx.sub(rep, t)
     t = re.sub(r"\s+", " ", t)
@@ -128,7 +140,7 @@ CUES: list[Cue] = [
              "not really into", "am not a fan of", "is not a fan of", "am not a big fan of", "is not a big fan of",
              "not a fan of", "not a big fan of", "not really a fan of", "am not keen on", "not keen on",
              "am sick of", "am tired of", "am bored of", "got bored of", "am fed up with", "have had enough of",
-             "no longer like", "no longer enjoy", "no longer love", "am over", "have gone off", "went off",
+             "no longer like", "no longer enjoy", "no longer love", "never liked", "never enjoyed", "never loved", "am over", "have gone off", "went off",
              "cut down on", "have cut down on", "am cutting down on", "am done with", "have gone off of"),
         "dislikes", 0.6, subject=False),
     # ---- neutral
@@ -188,8 +200,18 @@ ADVERBS = _alt(
     "does", "think i", "guess i", "feel like i", "suppose i", "have to say i", "must say i", "am", "is",
     "are", "have", "has", "probably", "maybe", "lately", "recently", "these days", "nowadays", "both",
     "all", "too", "secretly", "low-key", "lowkey", "officially",
+    "not", "never", "no longer", "hardly", "barely", "rarely", "even", "particularly", "especially", "exactly",
 )
 _PRE_ADV = r"(?:\s+" + ADVERBS + r")*"
+
+# A negation right before a cue that does not contain one itself ("my wife no longer | likes", "not a huge | fan of").
+# Without this check the cue alone would be stored: the opposite of what was said.
+NEGATED = re.compile(
+    r"\b(?:not|never|no longer|hardly|barely|rarely|cannot)"
+    r"(?P<fill>(?:\s+(?:a|an|the|that|even|really|particularly|especially|exactly|all|much|huge|big|great|real|"
+    r"always|usually|generally|mostly|just|only|totally|actually|truly|necessarily|have|been))*)\s*$")
+# "doesn't always like", "not only loves": not a dislike. Nothing certain was said, so nothing is stored for the former.
+PARTIAL = re.compile(r"\b(?:always|usually|generally|mostly|necessarily)\b")
 
 COMPILED: list[tuple[Cue, re.Pattern[str]]] = []
 for _c in CUES:
@@ -243,7 +265,7 @@ HEDGES = re.compile(
 )
 PAST_HINT = re.compile(r"\b(?:last (?:year|summer|winter|month|week|time|trip)|when we went|when i went|we went|i went|back in \d{4}|years ago|as a kid|in college|our trip|my trip)\b")
 PLAN_HINT = re.compile(r"\b(?:next (?:year|summer|winter|month|week|trip|holiday)|this (?:summer|winter|weekend|december|year)|upcoming|bucket list|someday|one day)\b")
-QUESTION = re.compile(r"^(?:what|which|any|can|could|should|would|do|does|is|are|how|where|when|who|why|recommend|suggest|got|tell me|give me|help|please)\b")
+QUESTION = re.compile(r"^(?:what|which|any|can|could|should|would|do(?! not (?:really |even )?(?:like|love|enjoy|care for)\b)|does|is|are|how|where|when|who|why|recommend|suggest|got|tell me|give me|help|please)\b")
 
 IDENTITY = [
     (re.compile(r"\b(?:i am|i have become|i have gone|i went|i turned|we are|we have gone) (?:now |fully |strictly |completely )?(?:a )?vegan\b"),
@@ -428,6 +450,13 @@ class RuleExtractor(Extractor):
             return results, carried_role
         cue, m = best
         cue_start, cue_end = m.start(1), m.end(1)
+        polarity, strength = cue.polarity, cue.strength
+        neg = NEGATED.search(clause[:cue_start]) if cue.mode == "post" else None
+        if neg and not re.search(r"\b(?:only|just)\b", neg.group("fill")):
+            if PARTIAL.search(neg.group("fill")):
+                return results, carried_role
+            # not liking is a dislike; not disliking or not avoiding is no more than "fine with it"
+            polarity, strength = ("dislikes", 0.6) if polarity == "likes" else ("neutral", 0.4)
 
         if cue.mode == "post":
             if REPORTED_ABOUT_ME.search(clause[:cue_start]):
@@ -453,13 +482,13 @@ class RuleExtractor(Extractor):
         if not obj:
             return results, carried_role
 
-        intent = cue.intent or ("past" if PAST_HINT.search(clause) and cue.polarity != "neutral" and "used to" not in clause and re.search(r"\b(?:was|were|went|had|did|loved|liked|enjoyed|hated)\b", clause) else None)
+        intent = cue.intent or ("past" if PAST_HINT.search(clause) and polarity != "neutral" and "used to" not in clause and re.search(r"\b(?:was|were|went|had|did|loved|liked|enjoyed|hated)\b", clause) else None)
         if intent is None and PLAN_HINT.search(clause) and cue.intent is None and re.search(r"\b(?:going|go|visit|travel|trip|plan|want)\b", clause):
             intent = "plan"
         intent = intent or "standing"
         aspect = cue.aspect or next((a for a, arx in ASPECT_RE if arx.search(clause)), "general")
-        reason = cue.reason or reason_hint or ("taste" if cue.polarity in ("likes", "dislikes") and intent == "standing" else "unspecified")
-        if reason == "budget" and aspect == "general" and cue.polarity != "likes":
+        reason = (cue.reason if not neg else None) or reason_hint or ("taste" if polarity in ("likes", "dislikes") and intent == "standing" else "unspecified")
+        if reason == "budget" and aspect == "general" and polarity != "likes":
             aspect = "price"
         for surface in [p for p in SPLIT_LIST.split(obj) if p]:
             surface = _clean_object(surface)
@@ -467,7 +496,7 @@ class RuleExtractor(Extractor):
             if surface in EVERYTHING or re.match(r"^(?:not|never|no longer)\b", surface):
                 continue
             if surface and len(surface) <= 60:
-                results.append(self._mk(surface, cue.polarity, cue.strength, who, aspect, intent, context, reason, hedged, cue.pattern[:40]))
+                results.append(self._mk(surface, polarity, strength, who, aspect, intent, context, reason, hedged, cue.pattern[:40]))
         return results, (who if who != "self" else carried_role)
 
     @staticmethod

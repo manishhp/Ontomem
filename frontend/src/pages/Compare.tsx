@@ -15,8 +15,9 @@ const PRESETS: Record<string, { label: string; turns: string[]; query: string }>
     turns: ['I love sushi.', 'Sushi is way too expensive though.'] },
 }
 
+const MAX_TURNS = 60  // the API's limit
+
 export default function Compare() {
-  const [preset, setPreset] = useState('wife')
   const [text, setText] = useState(PRESETS.wife.turns.join('\n'))
   const [query, setQuery] = useState(PRESETS.wife.query)
   const [baseline, setBaseline] = useState('S1')
@@ -25,17 +26,21 @@ export default function Compare() {
   const [error, setError] = useState<string | null>(null)
 
   function pick(k: string) {
-    setPreset(k)
+    setError(null)
     setText(PRESETS[k].turns.join('\n'))
     setQuery(PRESETS[k].query)
     setRes(null)
   }
 
+  const lines = text.split('\n').map(t => t.trim()).filter(Boolean)
+
   async function run() {
     setBusy(true)
     setError(null)
     try {
-      const turns = text.split('\n').map(t => t.trim()).filter(Boolean).map((t, i) => ({ text: t, ts: `2026-0${Math.min(9, i + 1)}-01T19:00:00` }))
+      // every message gets its own, later date: a month apart, or closer together in a long conversation
+      const gap = Math.min(30, Math.floor(240 / Math.max(1, lines.length - 1)))
+      const turns = lines.map((t, i) => ({ text: t, ts: new Date(Date.UTC(2026, 0, 1 + i * gap, 19)).toISOString().slice(0, 19) }))
       setRes(await api('/api/compare', { method: 'POST', body: { turns, baseline, query } }))
     } catch (e: any) { setError(e.message) } finally { setBusy(false) }
   }
@@ -45,12 +50,13 @@ export default function Compare() {
       <PageHead title="Compare">Run the same conversation through OntoMem and a baseline memory. Differences are highlighted at every step.</PageHead>
       <div className="panel stack" style={{ marginBottom: 18 }}>
         <div className="row" role="group" aria-label="Example conversations">
-          {Object.entries(PRESETS).map(([k, p]) => <button key={k} className="btn" aria-pressed={preset === k} onClick={() => pick(k)}
-            style={preset === k ? { borderColor: 'var(--ink)' } : undefined}>{p.label}</button>)}
+          {Object.entries(PRESETS).map(([k, p]) => <button key={k} className="btn" disabled={busy} onClick={() => pick(k)}
+            aria-pressed={text === p.turns.join('\n') && query === p.query}>{p.label}</button>)}
         </div>
         <div className="grid-2">
           <label className="field">Conversation, one message per line
-            <textarea className="input mono" rows={4} value={text} onChange={e => setText(e.target.value)} />
+            <textarea className="input mono" rows={6} value={text} onChange={e => setText(e.target.value)} />
+            {lines.length > MAX_TURNS && <span className="tiny" style={{ color: 'var(--avoids)' }}>At most {MAX_TURNS} messages; this has {lines.length}.</span>}
           </label>
           <div className="stack">
             <label className="field">Then ask
@@ -62,7 +68,7 @@ export default function Compare() {
                 <option value="S0">S0 - append-only (never resolves updates)</option>
               </select>
             </label>
-            <button className="btn primary" onClick={run} disabled={busy}>{busy ? 'Running…' : 'Run both'}</button>
+            <button className="btn primary" onClick={run} disabled={busy || !lines.length || lines.length > MAX_TURNS}>{busy ? 'Running…' : 'Run both'}</button>
           </div>
         </div>
         <ErrorBox error={error} />
@@ -80,8 +86,8 @@ export default function Compare() {
           ))}
           {res.query && (
             <div className="panel grid-2">
-              <div><h3>OntoMem suggests for “{res.query}”</h3><ol className="small">{res.ours_recommendations.map((r: string) => <li key={r}>{r}</li>)}</ol></div>
-              <div><h3>{res.baseline} suggests</h3><ol className="small">{res.base_recommendations.map((r: string) => <li key={r}>{r}</li>)}</ol></div>
+              <div><h2 className="h3">OntoMem suggests for “{res.query}”</h2><Suggestions names={res.ours_recommendations} /></div>
+              <div><h2 className="h3">{res.baseline} suggests</h2><Suggestions names={res.base_recommendations} /></div>
             </div>
           )}
         </div>
@@ -90,14 +96,19 @@ export default function Compare() {
   )
 }
 
+function Suggestions({ names }: { names: string[] }) {
+  return names.length ? <ol className="small">{names.map((r, i) => <li key={i}>{r}</li>)}</ol> : <p className="small muted">Nothing to suggest.</p>
+}
+
 function Side({ title, active, only, decisions }: { title: string; active: string[]; only: string[]; decisions: any[] }) {
   return (
     <div className="sunk">
       <div className="spread"><b>{title}</b><span className="small muted">{decisions.map(d => d.decision).join(', ') || 'no preference found'}</span></div>
       {decisions.filter(d => d.target).map((d, i) => <div key={i} className="small" style={{ color: 'var(--dislikes)' }}>retired “{d.target}”</div>)}
       <ul className="small" style={{ margin: '8px 0 0', paddingLeft: 18 }}>
-        {active.map(a => <li key={a} style={only.includes(a) ? { fontWeight: 700, color: 'var(--accent)' } : undefined}>{a}{only.includes(a) && ' - only here'}</li>)}
+        {active.map((a, i) => <li key={i} style={only.includes(a) ? { fontWeight: 700, color: 'var(--accent)' } : undefined}>{a}{only.includes(a) && ' - only here'}</li>)}
       </ul>
+      {!active.length && <div className="small muted">Nothing stored yet.</div>}
     </div>
   )
 }

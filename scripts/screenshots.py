@@ -1,6 +1,6 @@
 """Click through every screen in a real (headless) Chrome and save screenshots to docs/screenshots/.
 
-    python scripts/screenshots.py --base http://localhost:8000 [--dark] [--mobile]
+    python scripts/screenshots.py --base http://localhost:8000 [--dark] [--mobile] [--out DIR]
 """
 
 from __future__ import annotations
@@ -19,12 +19,13 @@ def main() -> None:
     ap.add_argument("--dark", action="store_true")
     ap.add_argument("--mobile", action="store_true")
     ap.add_argument("--only", default="")
+    ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
+    a.out.mkdir(parents=True, exist_ok=True)
     suffix = ("-dark" if a.dark else "") + ("-mobile" if a.mobile else "")
     errors: list[str] = []
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = p.chromium.launch(channel="chrome")
         vp = {"width": 390, "height": 844} if a.mobile else {"width": 1440, "height": 900}
         ctx = b.new_context(viewport=vp, color_scheme="dark" if a.dark else "light", device_scale_factor=1)
         page = ctx.new_page()
@@ -35,17 +36,15 @@ def main() -> None:
             if a.only and a.only not in name:
                 return
             page.wait_for_timeout(700)
-            page.screenshot(path=str(OUT / f"{name}{suffix}.png"), full_page=False)
+            page.screenshot(path=str(a.out / f"{name}{suffix}.png"), full_page=False)
             print("saved", name + suffix)
 
         page.goto(a.base + "/")
         page.wait_for_selector("text=Continue as Asha Rao")
         shot("01-login")
         page.click("text=Continue as Asha Rao")
-        page.wait_for_selector("text=Write path")
+        page.wait_for_selector("text=Memory update result")
 
-        if a.mobile:
-            pass
         page.fill("textarea[aria-label=Message]", "I avoid seafood, but I love sushi.")
         page.keyboard.press("Enter")
         page.wait_for_selector("text=Conflict rules")
@@ -54,9 +53,9 @@ def main() -> None:
         page.fill("textarea[aria-label=Message]", "Any dinner ideas?")
         page.keyboard.press("Enter")
         page.wait_for_selector("text=Memory block sent to the model")
-        page.click("text=Why? >> nth=0")
+        page.get_by_role("button", name="Why?").first.click()
         page.wait_for_timeout(400)
-        page.get_by_role("heading", name="Read path").scroll_into_view_if_needed()
+        page.get_by_role("heading", name="What the answer used").scroll_into_view_if_needed()
         shot("03-chat-read-path")
 
         page.goto(a.base + "/memory")
@@ -95,7 +94,7 @@ def main() -> None:
         shot("12-failures")
         page.goto(a.base + "/data")
         page.click("text=Run query")
-        page.wait_for_selector("text=row(s) from a graph")
+        page.wait_for_selector("text=/rows? from a graph/")
         page.click("text=Validate my memory")
         page.wait_for_selector("text=triples checked")
         shot("13-data")

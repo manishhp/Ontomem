@@ -1,21 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { api } from './api'
-
-export function useApi<T>(path: string | null, params?: Record<string, any>, deps: any[] = []) {
-  const [data, setData] = useState<T | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
-  const key = JSON.stringify(params ?? {})
-  const reload = useCallback(async () => {
-    if (!path) return
-    setLoading(true)
-    setError(null)
-    try { setData(await api<T>(path, { params })) } catch (e: any) { setError(e.message) } finally { setLoading(false) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [path, key, ...deps])
-  useEffect(() => { reload() }, [reload])
-  return { data, error, loading, reload, setData }
-}
+import { Component, useEffect, type KeyboardEvent, type ReactNode } from 'react'
 
 export function Pol({ p }: { p: string }) {
   return <span className={`pol ${p}`}>{p}</span>
@@ -41,24 +24,85 @@ export function KeyView({ k }: { k: { who: string; what: string; aspect: string;
 }
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
-  return <div className="empty"><h3>{title}</h3>{children}</div>
+  return <div className="empty"><h2>{title}</h2>{children && <div className="small">{children}</div>}</div>
 }
 
 export function Loading({ what = 'Loading' }: { what?: string }) {
   return <div className="loading" role="status">{what}…</div>
 }
 
-export function ErrorBox({ error }: { error: string | null }) {
-  return error ? <div className="err" role="alert">{error}</div> : null
+export function ErrorBox({ error, onRetry }: { error: string | null; onRetry?: () => void }) {
+  if (!error) return null
+  return (
+    <div className="err spread" role="alert">
+      <span>{error}</span>
+      {onRetry && <button type="button" className="btn small" onClick={onRetry}>Try again</button>}
+    </div>
+  )
 }
 
 export function PageHead({ title, children, actions }: { title: string; children?: ReactNode; actions?: ReactNode }) {
+  useEffect(() => { document.title = `${title} · OntoMem` }, [title])
   return (
     <div className="page-head">
       <div><h1>{title}</h1>{children && <p>{children}</p>}</div>
       {actions && <div className="row">{actions}</div>}
     </div>
   )
+}
+
+/** Preformatted text; focusable for the same reason as ScrollX. */
+export function Code({ label, children }: { label: string; children: ReactNode }) {
+  // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+  return <pre className="code" role="region" aria-label={label} tabIndex={0}>{children}</pre>
+}
+
+/** Wide content (tables) scrolls inside its own box; the box takes focus so the keyboard can scroll it. */
+export function ScrollX({ label, children }: { label: string; children: ReactNode }) {
+  // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+  return <div className="scroll-x" role="region" aria-label={label} tabIndex={0}>{children}</div>
+}
+
+export function Tabs<K extends string>({ id, label, tabs, value, onChange }: {
+  id: string; label: string; tabs: readonly (readonly [K, string])[]; value: K; onChange: (k: K) => void
+}) {
+  function onKey(e: KeyboardEvent<HTMLDivElement>) {
+    const i = tabs.findIndex(([k]) => k === value)
+    const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key]
+    if (to === undefined) return
+    e.preventDefault()
+    onChange(tabs[to][0])
+    document.getElementById(`${id}-tab-${tabs[to][0]}`)?.focus()
+  }
+  return (
+    <div className="tabs" role="tablist" aria-label={label} onKeyDown={onKey}>
+      {tabs.map(([k, l]) => (
+        <button key={k} type="button" role="tab" id={`${id}-tab-${k}`} aria-selected={value === k} aria-controls={`${id}-panel`}
+          tabIndex={value === k ? 0 : -1} onClick={() => onChange(k)}>{l}</button>
+      ))}
+    </div>
+  )
+}
+
+export function TabPanel({ id, value, children }: { id: string; value: string; children: ReactNode }) {
+  return <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${value}`}>{children}</div>
+}
+
+/** Keeps one broken page (or a page file that failed to download) from blanking the whole app. */
+export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <div className="panel" role="alert">
+        <Empty title="This page could not be shown">
+          <p>The connection may have dropped, or the app was updated while it was open.</p>
+          <button type="button" className="btn primary" onClick={() => window.location.reload()}>Reload the page</button>
+        </Empty>
+      </div>
+    )
+  }
 }
 
 const ICON: Record<string, string> = {
